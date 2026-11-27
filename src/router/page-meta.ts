@@ -72,13 +72,13 @@ function getNotFoundMeta(): PageMeta {
 export function resolvePageMeta(pathname: string) {
 	const pages = getPageMeta()
 	const canonicalPath = stripLocale(pathname)
-	return Object.hasOwn(pages, canonicalPath) ? pages[canonicalPath] : getNotFoundMeta()
+	return Object.prototype.hasOwnProperty.call(pages, canonicalPath) ? pages[canonicalPath] : getNotFoundMeta()
 }
 
 export function applyPageMeta(pathname: string) {
 	const pages = getPageMeta()
 	const canonicalPath = stripLocale(pathname)
-	const isKnownPage = Object.hasOwn(pages, canonicalPath)
+	const isKnownPage = Object.prototype.hasOwnProperty.call(pages, canonicalPath)
 	const meta = isKnownPage ? pages[canonicalPath] : getNotFoundMeta()
 	const locale = getLocale() as Locale
 	const canonicalUrl = `${siteOrigin}${localizedPath(canonicalPath, locale)}`
