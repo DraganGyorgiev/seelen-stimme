@@ -3,6 +3,16 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/gallery"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/en/gallery"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

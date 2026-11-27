@@ -7,9 +7,9 @@ import { getLocale, localizedPath, type Locale } from '../i18n/locale.ts'
  * no component has to know about the URL layout.
  */
 export function currentLocalePath(path: string) {
-	const [pathname, query] = path.split('?')
-	const localized = localizedPath(pathname, getLocale() as Locale)
-	return query ? `${localized}?${query}` : localized
+	const url = new URL(path, 'http://n')
+	const localized = localizedPath(url.pathname, getLocale() as Locale)
+	return `${localized}${url.search}${url.hash}`
 }
 
 export function navigateTo(path: string) {

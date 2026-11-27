@@ -28,7 +28,7 @@ export class DatenschutzPage extends LitElement {
 							<h2 class="text-lg font-semibold text-gray-900">${msg('2. Verarbeitung personenbezogener Daten')}</h2>
 							<p class="mt-2">
 								${msg(
-									'Personenbezogene Daten werden nur erhoben, wenn Sie diese freiwillig über das Kontaktformular oder per E-Mail mitteilen.',
+									'Personenbezogene Daten werden nur erhoben, wenn Sie diese freiwillig über das Kontaktformular, per E-Mail, telefonisch oder über WhatsApp mitteilen. Beim Anklicken des WhatsApp-Links verlassen Sie diese Website; es gelten dann ergänzend die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited).',
 								)}
 							</p>
 						</section>
@@ -38,6 +38,11 @@ export class DatenschutzPage extends LitElement {
 							<p class="mt-2">
 								${msg(
 									'Wenn Sie uns per Formular kontaktieren, werden Ihre Angaben zwecks Bearbeitung der Anfrage gespeichert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sowie die Anbahnung eines Vertragsverhältnisses (Art. 6 Abs. 1 lit. b DSGVO). Sie können Ihre Einwilligung jederzeit per E-Mail widerrufen.',
+								)}
+							</p>
+							<p class="mt-2">
+								${msg(
+									'Ihre Angaben werden nur so lange gespeichert, wie dies für die Bearbeitung Ihrer Anfrage sowie zur Erfüllung gesetzlicher Aufbewahrungspflichten erforderlich ist.',
 								)}
 							</p>
 						</section>

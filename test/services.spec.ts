@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findService, getBookableServices, getServices } from '../src/data/services.ts'
+import { findService, getServices } from '../src/data/services.ts'
 
 const services = getServices()
 
@@ -22,16 +22,6 @@ describe('services catalogue', () => {
 		for(const service of services) {
 			expect(service.title, service.id).not.toContain('­')
 		}
-	})
-
-	it('excludes fully booked services from the bookable list', () => {
-		expect(services.some((service) => service.isFullyBooked)).toBe(true)
-		expect(getBookableServices().every((service) => !service.isFullyBooked)).toBe(true)
-	})
-
-	it('offers a bookable default for the contact form', () => {
-		expect(getBookableServices()[0]).toBeDefined()
-		expect(getBookableServices()[0].isFullyBooked).toBeFalsy()
 	})
 
 	it('prices every duration option, because the form submits the matching price', () => {

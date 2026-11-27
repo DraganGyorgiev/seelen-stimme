@@ -41,7 +41,6 @@ export class SiteHeader extends LitElement {
 			{ label: msg('Leistungen'), route: '/services' },
 			{ label: msg('FAQ'), route: '/faq' },
 			{ label: msg('Kontakt'), route: '/contact' },
-			{ label: msg('Galerie'), route: '/gallery' },
 		]
 
 		return html`

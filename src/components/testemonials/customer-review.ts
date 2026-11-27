@@ -68,7 +68,7 @@ export class CustomerReview extends LitElement {
 		const featuredTestimonial = getFeaturedTestimonial()
 
 		return html`
-			<div class="relative isolate bg-white pt-24 pb-32 sm:pt-32">
+			<div class="relative isolate bg-white pt-24 pb-24 sm:pt-32 sm:pb-32">
 				<div
 					class="absolute inset-x-0 top-0 -z-10 flex transform-gpu overflow-hidden pt-32 opacity-25 blur-3xl sm:pt-40 xl:justify-end"
 					aria-hidden="true"
@@ -108,7 +108,7 @@ export class CustomerReview extends LitElement {
 
 					<div class="mx-auto mt-8 max-w-2xl columns-1 gap-8 text-sm/6 text-gray-900 sm:columns-2 xl:max-w-none xl:columns-3">
 						${getTestimonials().map(
-							(testimonial) => html`
+			(testimonial) => html`
 								<figure class="mb-8 break-inside-avoid rounded-2xl bg-white shadow-lg ring-1 ring-gray-900/5">
 									<blockquote class="p-6 text-gray-900"><p>“${testimonial.quote}”</p></blockquote>
 									<figcaption class="border-t border-gray-900/10 px-6 py-4 font-semibold text-gray-900">
@@ -116,7 +116,7 @@ export class CustomerReview extends LitElement {
 									</figcaption>
 								</figure>
 							`,
-						)}
+		)}
 					</div>
 				</div>
 			</div>

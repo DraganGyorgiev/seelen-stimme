@@ -39,9 +39,14 @@ export class SiteFooter extends LitElement {
 						</footer-social-link>
 					</div>
 
-					<p class="mt-10 text-center text-sm/6 text-gray-600">
-						&copy; ${new Date().getFullYear()} Seelen-Stimme. ${msg('Alle Rechte vorbehalten.')}
-					</p>
+					<div class="mt-10 space-y-1.5 text-center">
+						<p class="text-sm/6 text-gray-600">
+							&copy; ${new Date().getFullYear()} Seelen-Stimme. ${msg('Alle Rechte vorbehalten.')}
+						</p>
+						<p class="text-xs/5 text-gray-500">
+							${msg('Webdesign & Entwicklung:')} Dipl.-Ing. Dragan Gyorgiev
+						</p>
+					</div>
 				</div>
 			</footer>
 		`

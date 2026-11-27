@@ -61,21 +61,6 @@ Relock deletes `node_modules`, so **stop the dev server first**, and close any e
 binary open — WebStorm's Tailwind language server keeps `@tailwindcss/oxide` locked and causes `EPERM`
 partway through, leaving the tree half-deleted.
 
-## Images
-
-Every image under `src/assets/` is WebP, resized to the largest size the layout can actually show. Drop
-a new JPEG or PNG in and run `npm run images:optimize`: it converts the file, deletes the original, and
-for gallery images also writes a `-thumb` variant. Then point the import at the `.webp` name.
-
-The script is safe to run repeatedly — a WebP that already fits its size profile is skipped rather than
-re-compressed, so images do not degrade a little more on each run.
-
-Size profiles live at the top of `scripts/optimize-images.mjs`. The gallery grid uses the `-thumb`
-files and only the lightbox loads the full-size image, which is why `gallery-page.ts` imports both.
-
-**Master copies belong outside this repo.** The script replaces originals in place, so the only copy of
-a pre-WebP source is in git history.
-
 ## Languages
 
 The site ships in German (the source language) and English. **The URL decides the language**: German is

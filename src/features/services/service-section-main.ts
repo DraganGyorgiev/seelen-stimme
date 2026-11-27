@@ -9,51 +9,64 @@ import { navigateFromLinkClick } from '../../router/navigate.ts'
 @customElement('service-section-main')
 export class ServiceSectionMain extends LitElement {
 	override render() {
+		const services = getServices()
+		const lgGridCols = services.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+
 		return html`
-			<div class="bg-white py-32">
+			<section class="bg-gray-50/80 py-24 ring-1 ring-gray-900/5 sm:py-32">
 				<div class="mx-auto max-w-7xl px-6 text-center lg:px-8">
 					<div class="mx-auto max-w-2xl">
 						<h2 class="text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">
 							${msg('Meine Leistungen')}
 						</h2>
-						<p class="mt-6 text-lg/8 text-gray-600">
+						<p class="mt-4 text-lg/8 text-gray-600">
 							${msg('Entdecke meine Angebote für deine spirituelle Entwicklung.')}
 						</p>
 					</div>
 
 					<ul
 						role="list"
-						class="mx-auto mt-20 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-4"
+						class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 sm:grid-cols-2 lg:mx-0 lg:max-w-none ${lgGridCols}"
 					>
-						${getServices().map(
+						${services.map(
 							(service) => html`
-								<li>
+								<li class="flex">
 									<a
 										href=${`/services#${service.id}`}
 										@click=${(event: MouseEvent) => navigateFromLinkClick(event, `/services#${service.id}`)}
 										class="
-											group block cursor-pointer rounded-2xl
-											transform transition duration-300
-											hover:scale-105 hover:drop-shadow-lg
-											focus-visible:scale-105 focus-visible:outline-none
-											focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-4
+											group flex w-full flex-col items-center rounded-3xl bg-white p-8 text-center
+											shadow-sm ring-1 ring-gray-900/5 transition-all duration-300
+											hover:shadow-md hover:ring-teal-500/40 motion-safe:hover:-translate-y-1
+											focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2
 										"
 									>
 										<img
-											class="mx-auto size-48 rounded-full object-cover transition-shadow duration-300 group-focus-visible:shadow-xl lg:size-44"
+											class="mx-auto size-36 rounded-full object-cover shadow-md ring-4 ring-teal-50 transition-transform duration-300 motion-safe:group-hover:scale-105 lg:size-40"
 											src=${service.image}
-											alt=${service.title}
+											alt=""
 											loading="lazy"
 											decoding="async"
 										/>
-										<h3 class="mt-6 text-base/7 font-semibold tracking-tight text-gray-900">${service.title}</h3>
+										<h3 class="mt-6 text-lg/7 font-semibold tracking-tight text-gray-900">${service.title}</h3>
+										<p class="mt-2 text-sm/6 text-gray-600">${service.subtitle}</p>
+										<span
+											class="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-teal-700 transition-colors group-hover:text-teal-600"
+										>
+											${msg('Mehr erfahren')}
+											<span
+												aria-hidden="true"
+												class="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
+											>→</span
+											>
+										</span>
 									</a>
 								</li>
 							`,
 						)}
 					</ul>
 				</div>
-			</div>
+			</section>
 		`
 	}
 

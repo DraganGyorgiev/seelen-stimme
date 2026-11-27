@@ -2,18 +2,15 @@ import { LitElement, html, css, nothing } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 import { localized, msg, str } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
-import { findService, getBookableServices, getServices } from '../../data/services.ts'
+import {defaultService, findService, getServices} from '../../data/services.ts'
 import { getLocale } from '../../i18n/locale.ts'
 import '../../components/ui/app-toast.ts'
+import {currentLocalePath} from "../../router/navigate.ts";
 
 const netlifyFormName = 'contact'
-
 const whatsAppLink = 'https://wa.me/436602562563'
-
 const toastDurationMs = 8000
-
-const inputClasses =
-	'block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-sky-600'
+const inputClasses = 'block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-sky-600'
 
 const showRequiredMessage = (event: Event, message: string) =>
 	(event.currentTarget as HTMLInputElement).setCustomValidity(message)
@@ -36,6 +33,7 @@ export class ContactPage extends LitElement {
 	@state() private selectedDuration = ''
 	@state() private isSubmitting = false
 	@state() private toastOpen = false
+	@state() private privacyError = false
 	@state() private toastType: 'success' | 'error' = 'success'
 
 	private toastTimer?: ReturnType<typeof setTimeout>
@@ -43,8 +41,8 @@ export class ContactPage extends LitElement {
 	override connectedCallback() {
 		super.connectedCallback()
 
-		const requested = findService(new URLSearchParams(window.location.search).get('service'))
-		this.selectService(requested && !requested.isFullyBooked ? requested.id : getBookableServices()[0].id)
+		const requested = findService(new URLSearchParams(window.location.search).get('service')) ?? defaultService()
+		this.selectService(requested.id)
 	}
 
 	override disconnectedCallback() {
@@ -53,7 +51,7 @@ export class ContactPage extends LitElement {
 	}
 
 	private get selectedService() {
-		return findService(this.selectedServiceId) ?? getBookableServices()[0]
+		return findService(this.selectedServiceId)
 	}
 
 	private selectService(id: string) {
@@ -80,8 +78,9 @@ export class ContactPage extends LitElement {
 		}
 
 		this.showToast('success')
+		this.privacyError = false
 		form.reset()
-		this.selectService(getBookableServices()[0].id)
+		this.selectService(defaultService().id)
 	}
 
 	private showToast(type: 'success' | 'error') {
@@ -93,7 +92,7 @@ export class ContactPage extends LitElement {
 	}
 
 	override render() {
-		const service = this.selectedService
+		const service = this.selectedService!
 		const durationOptions = service.durationOptions
 
 		return html`
@@ -199,12 +198,9 @@ export class ContactPage extends LitElement {
 												(option) => html`
 													<option
 														value=${option.id}
-														?disabled=${option.isFullyBooked}
 														.selected=${option.id === this.selectedServiceId}
 													>
-														${option.isFullyBooked
-															? msg(str`${option.title} — zurzeit ausgebucht`)
-															: option.title}
+														${option.title}
 													</option>
 												`,
 											)}
@@ -272,27 +268,43 @@ export class ContactPage extends LitElement {
 									</div>
 								</div>
 
-								<div class="sm:col-span-2 flex gap-x-3">
-									<div class="flex h-6 items-center">
-										<input
-											required
-											type="checkbox"
-											id="privacy-consent"
-											name="datenschutz-zustimmung"
-											value="Zugestimmt"
-											class="size-4 rounded border-gray-300 text-teal-600 focus:ring-teal-500"
-											@invalid=${(event: Event) =>
-												showRequiredMessage(event, msg('Bitte stimme der Datenschutzerklärung zu!'))}
-											@change=${clearRequiredMessage}
-										/>
+								<div class="sm:col-span-2">
+									<div class="flex gap-x-3">
+										<div class="flex h-6 items-center">
+											<input
+												required
+												type="checkbox"
+												id="privacy-consent"
+												name="datenschutz-zustimmung"
+												value="Zugestimmt"
+												aria-invalid=${this.privacyError ? 'true' : 'false'}
+												class="size-4 rounded text-teal-600 focus:ring-teal-500 ${this.privacyError
+													? 'border-red-500 ring-2 ring-red-500/40'
+													: 'border-gray-300'}"
+												@invalid=${(event: Event) => {
+													this.privacyError = true
+													showRequiredMessage(event, msg('Bitte stimme der Datenschutzerklärung zu!'))
+												}}
+												@change=${(event: Event) => {
+													this.privacyError = false
+													clearRequiredMessage(event)
+												}}
+											/>
+										</div>
+										<label
+											for="privacy-consent"
+											class="required-field text-sm/6 ${this.privacyError ? 'text-red-600' : 'text-gray-600'}"
+										>
+											${msg(html`Ich habe die
+											<a href=${currentLocalePath('/datenschutz')} target="_blank" rel="noopener" class="font-semibold text-teal-700 underline">Datenschutzerklärung</a>
+											 gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.`)}
+										</label>
 									</div>
-									<label for="privacy-consent" class="text-sm/6 text-gray-600">
-										${msg(html`Ich habe die
-											<a href="/datenschutz" target="_blank" rel="noopener" class="font-semibold text-teal-700 underline"
-												>Datenschutzerklärung</a
-											>
-											gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.`)}
-									</label>
+										${this.privacyError ? html`
+											<p role="alert" class="mt-1.5 text-sm text-red-600">
+												${msg('Bitte stimme der Datenschutzerklärung zu, um die Nachricht zu senden.')}
+											</p>`
+										: nothing}
 								</div>
 							</div>
 

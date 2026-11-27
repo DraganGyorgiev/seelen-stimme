@@ -2,46 +2,6 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
 <file target-language="en" source-language="de" original="lit-localize-inputs" datatype="plaintext">
 <body>
-<trans-unit id="s89d2ccab25dbf2e2">
-  <source>Wie gehe ich bei einem Jenseitskontakt vor?</source>
-  <target>How does a mediumship reading work?</target>
-</trans-unit>
-<trans-unit id="sb45aeea3754aaf5a">
-  <source>Als beweisführendes Medium möchte ich keinerlei Vorinformationen von dir oder deinen Lieben erhalten – so stelle ich sicher, dass ich alle Informationen ausschließlich von deinem Lieben erhalte.
-
-Zuallererst beschreibe ich dir deinen Lieben, damit du sicher sein kannst, dass es sich um die richtige Seele handelt. Danach erhältst du eine persönliche Botschaft oder auch mehrere Botschaften.
-
-Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder auch an mich, falls noch Unklarheiten bestehen.</source>
-  <target>As an evidential medium, I prefer not to know anything about you or your loved one beforehand – that way you can be certain that everything I pass on comes from them, and not from me. I begin by describing your loved one, so you can be sure it’s the right person coming through. You’ll then receive a personal message, or several. Afterwards you’re welcome to ask them two or three questions – or to ask me, if anything is still unclear.</target>
-</trans-unit>
-<trans-unit id="s5cadb4149cf791e7">
-  <source>Wo findet die Jenseitssitzung statt?</source>
-  <target>Where do sessions take place?</target>
-</trans-unit>
-<trans-unit id="s85df3f8cae9bfa49">
-  <source>Die Jenseitssitzung findet ausschließlich über Zoom oder WhatsApp statt. Bitte beachte, dass nur über Zoom eine Aufzeichnung der Sitzung möglich ist.</source>
-  <target>Sessions take place over Zoom or WhatsApp only. Please note that a recording is possible on Zoom alone.</target>
-</trans-unit>
-<trans-unit id="s4400c39239d95ff6">
-  <source>Was ist ein Seelenweg?</source>
-  <target>What is a Soul Path reading?</target>
-</trans-unit>
-<trans-unit id="s1e44e5975527516d">
-  <source>Findet ein Vorgespräch statt?</source>
-  <target>Do we speak beforehand?</target>
-</trans-unit>
-<trans-unit id="s400655a000b83d42">
-  <source>Ein Vorgespräch ist nicht unbedingt erforderlich. Du kannst mir deine Fragen, die du bereits im Vorfeld hast, aber gerne mitteilen – so lasse ich diese in mein Channeling einfließen.</source>
-  <target>A conversation beforehand isn’t essential. You are very welcome to send me any questions you already have, though, and I’ll let them flow into the channelling.</target>
-</trans-unit>
-<trans-unit id="sa6eb8f1648543c45">
-  <source>Was bekomme ich in der Sitzung?</source>
-  <target>What do I take away from the session?</target>
-</trans-unit>
-<trans-unit id="sc85305d28d3d7196">
-  <source>Am Ende unserer Sitzung erhältst du die gesamte Sitzung als Video und den Bericht der Sitzung in schriftlicher Form per E-Mail zugeschickt.</source>
-  <target>Afterwards I email you a video of the whole session, together with a written summary of what came through.</target>
-</trans-unit>
 <trans-unit id="s5129322d3f9f4162">
   <source>Häufig gestellte Fragen</source>
   <target>Frequently asked questions</target>
@@ -106,10 +66,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>Kontakt</source>
   <target>Contact</target>
 </trans-unit>
-<trans-unit id="s4bd8b1e7a8147b62">
-  <source>Galerie</source>
-  <target>Gallery</target>
-</trans-unit>
 <trans-unit id="sbd4575edfbf5c84f">
   <source>Hauptnavigation</source>
   <target>Main navigation</target>
@@ -162,39 +118,13 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>Herzlich willkommen,<x id="0" equiv-text="&lt;br&gt;"/>schön, dass du hier bist.</source>
   <target>Welcome —<x id="0" equiv-text="&lt;br&gt;"/>I’m so glad you’re here.</target>
 </trans-unit>
-<trans-unit id="h03006cdf727a8c37">
-  <source>Mein Name ist <x id="0" equiv-text="&lt;strong&gt;"/>Stefana Gyorgiev<x id="1" equiv-text="&lt;/strong&gt;"/> und ich begleite Menschen auf ihrem
-									spirituellen Weg – mit medialer Wahrnehmung, Einfühlungsvermögen und viel Respekt für deine
-									persönliche Situation.</source>
-  <target>My name is <x id="0" equiv-text="&lt;strong&gt;"/>Stefana Gyorgiev<x id="1" equiv-text="&lt;/strong&gt;"/>, and I walk alongside people on their spiritual path – with mediumship, empathy, and real respect for wherever you find yourself right now.</target>
-</trans-unit>
-<trans-unit id="s1de0656f543ff251">
-  <source>In einem geschützten und achtsamen Rahmen stelle ich eine Verbindung zur Geistigen Welt her, um Botschaften, Zeichen und liebevolle Impulse deiner Verstorbenen weiterzugeben. Für viele Menschen kann dies Trost, Klarheit und neue Zuversicht in Zeiten der Trauer bringen.</source>
-  <target>In a safe, unhurried space I connect with the Spirit World to pass on messages, signs and loving words from those you’ve lost. For many people this brings comfort, clarity and a renewed sense of hope in their grief.</target>
-</trans-unit>
 <trans-unit id="sb0d26205dbb5039f">
   <source>Darüber hinaus biete ich verschiedene spirituelle Begleitungen an, die dich dabei unterstützen können, dich selbst besser zu verstehen, neue Perspektiven zu gewinnen und deinen eigenen Weg mit mehr Vertrauen zu gehen.</source>
   <target>Alongside that, I offer other forms of spiritual guidance to help you understand yourself better, see things from a new angle, and walk your own path with more confidence.</target>
 </trans-unit>
-<trans-unit id="s35053082138f49bb">
-  <source>Jede Sitzung ist so individuell wie der Mensch selbst. Mir ist es wichtig, dir auf Augenhöhe zu begegnen und einen Raum zu schaffen, in dem du dich sicher und angenommen fühlen darfst.</source>
-  <target>Every session is as individual as the person sitting with me. What matters to me is meeting you as an equal, in a space where you feel safe and accepted exactly as you are.</target>
-</trans-unit>
 <trans-unit id="sa865d8630de09852">
   <source>Stefana Gyorgiev – Spirituelle Begleiterin</source>
   <target>Stefana Gyorgiev – spiritual guide</target>
-</trans-unit>
-<trans-unit id="sfaa832f9a3be4dc8">
-  <source>Jenseitskontakt</source>
-  <target>Mediumship Reading</target>
-</trans-unit>
-<trans-unit id="s136e10962ba2e7b5">
-  <source>Nehmen Sie Kontakt mit Ihren Lieben im Jenseits auf.</source>
-  <target>Reconnect with your loved ones in spirit.</target>
-</trans-unit>
-<trans-unit id="sd1bb42eb4fa43abf">
-  <source>In einem geschützten und achtsamen Raum verbinde ich mich mit der Geistigen Welt, um Botschaften Ihrer Lieben aus dem Jenseits zu übermitteln. Diese Sitzung kann Trost, Klarheit und neue Perspektiven schenken.</source>
-  <target>In a safe, gentle space I connect with the Spirit World to bring you messages from your loved ones in spirit. A session can offer comfort, clarity and a new perspective.</target>
 </trans-unit>
 <trans-unit id="s8603043ec8339159">
   <source>60 Minuten</source>
@@ -216,38 +146,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>Aura-Reading basiert auf der Wahrnehmung des energetischen Feldes eines Menschen.</source>
   <target>An aura reading works with the energy field that surrounds every person.</target>
 </trans-unit>
-<trans-unit id="sbd7c295642177a78">
-  <source>Seelenweg</source>
-  <target>Soul Path</target>
-</trans-unit>
-<trans-unit id="sbe5f38746195d57d">
-  <source>Tiefe, einfühlsame Begleitung, die über das Alltägliche hinausgeht: In respektvoller Verbindung mit der Seele selbst entstehen Klarheit, Heilung und Ausrichtung – ein Gespräch, das nicht nur den Verstand, sondern das innerste Wesen berührt und erinnert.</source>
-  <target>Deep, gentle guidance that reaches past the everyday. In respectful connection with the soul itself, clarity, healing and direction emerge – a conversation that speaks not only to the mind, but to something far older in you.</target>
-</trans-unit>
-<trans-unit id="s0c6e2ac709769959">
-  <source>In der Seelenweg-Begleitung findest du klare Antworten auf die tiefsten Fragen deiner Seele. Gemeinsam schauen wir auf deine aktuellen Lebensthemen, Seelenaufgaben und nächsten Entwicklungsschritte – einfühlsam, tiefgehend und immer lösungsorientiert.</source>
-  <target>A Soul Path reading brings clear answers to your soul’s deepest questions. Together we look at what you’re living through now, what your soul came here to do, and the next steps in front of you – gently, deeply, and always with a way forward.</target>
-</trans-unit>
-<trans-unit id="s5f2a4a00ba07b574">
-  <source>250 EUR</source>
-  <target>250 EUR</target>
-</trans-unit>
-<trans-unit id="s46962b21b12fde2b">
-  <source>Krafttierbilder</source>
-  <target>Power Animal Paintings</target>
-</trans-unit>
-<trans-unit id="scec0f37e72f69bd0">
-  <source>Dein spiritueller Begleiter in Bildform.</source>
-  <target>Your spiritual companion, captured in a painting.</target>
-</trans-unit>
-<trans-unit id="s9aa4ce5288949266">
-  <source>Krafttierbilder zeigen dein persönliches Krafttier und dessen Botschaft. Sie stärken deine Verbindung zu deiner inneren Kraft und unterstützen dich auf deinem Weg.</source>
-  <target>A power animal painting reveals your own power animal and the message it carries for you. It strengthens the connection to your inner strength and supports you on your way.</target>
-</trans-unit>
-<trans-unit id="s8e6fb6923fd2b463">
-  <source>ab 50 EUR</source>
-  <target>from 50 EUR</target>
-</trans-unit>
 <trans-unit id="sa3ddb952ad7f98b2">
   <source>Medialer Übungszirkel</source>
   <target>Mediumship Development Circle</target>
@@ -260,33 +158,9 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>Der mediale Übungszirkel bietet Raum, um die eigene Wahrnehmung zu schulen, sich auszutauschen und gemeinsam spirituell zu wachsen. Dieser Zirkel ist sowohl für Einsteiger als auch für Fortgeschrittene geeignet.</source>
   <target>The development circle is a space to build your own awareness, share experiences and grow together. It’s open to complete beginners and to those further along the path alike.</target>
 </trans-unit>
-<trans-unit id="sad800da140c453da">
-  <source>2 Stunden</source>
-  <target>2 hours</target>
-</trans-unit>
 <trans-unit id="s3cf4dae27023aa7f">
   <source>20 EUR</source>
   <target>20 EUR</target>
-</trans-unit>
-<trans-unit id="s8eb6c12e408c54b0">
-  <source>Einzelcoaching</source>
-  <target>One-to-One Coaching</target>
-</trans-unit>
-<trans-unit id="s22693d5e5633963c">
-  <source>Individuelle Begleitung auf deinem Weg.</source>
-  <target>Personal guidance, shaped around you.</target>
-</trans-unit>
-<trans-unit id="s81035a2a0e7c1f58">
-  <source>Im Einzelcoaching widmen wir uns gezielt deinen persönlichen Themen. Die Sitzung wird individuell auf dich und deine Bedürfnisse abgestimmt.</source>
-  <target>In one-to-one coaching we work on whatever you’re carrying at the moment. Every session is shaped entirely around you and what you need.</target>
-</trans-unit>
-<trans-unit id="sdf3f768f4d0a59e1">
-  <source>60 – 90 Minuten</source>
-  <target>60 – 90 minutes</target>
-</trans-unit>
-<trans-unit id="sd471e8aa33e09789">
-  <source>ab 100 EUR</source>
-  <target>from 100 EUR</target>
 </trans-unit>
 <trans-unit id="s1f75fd52e557376e">
   <source>90 Minuten</source>
@@ -340,10 +214,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>Bitte wähle eine Leistung aus!</source>
   <target>Please choose a service!</target>
 </trans-unit>
-<trans-unit id="s36b2300aa1eadf9f">
-  <source><x id="0" equiv-text="${option.title}"/> — zurzeit ausgebucht</source>
-  <target><x id="0" equiv-text="${option.title}"/> — currently fully booked</target>
-</trans-unit>
 <trans-unit id="s89208746d63e788d">
   <source>Bitte wähle eine Dauer aus!</source>
   <target>Please choose a duration!</target>
@@ -371,12 +241,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
 <trans-unit id="s5f0b96bf7a2b1c7a">
   <source>Bitte stimme der Datenschutzerklärung zu!</source>
   <target>Please agree to the privacy policy!</target>
-</trans-unit>
-<trans-unit id="hde27001df2496403">
-  <source>Ich habe die
-											<x id="0" equiv-text="&lt;a href=&quot;/datenschutz&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-semibold text-teal-700 underline&quot;&gt;"/>Datenschutzerklärung<x id="1" equiv-text="&lt;/a&gt;"/>
-											gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.</source>
-  <target>I have read the <x id="0" equiv-text="&lt;a href=&quot;/datenschutz&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-semibold text-teal-700 underline&quot;&gt;"/>privacy policy<x id="1" equiv-text="&lt;/a&gt;"/> and agree to my details being used to answer this enquiry.</target>
 </trans-unit>
 <trans-unit id="s04efbe8c5d89b034">
   <source>Wird gesendet …</source>
@@ -415,10 +279,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
 <trans-unit id="s4f3605e1b53bf087">
   <source>Dieses Feld ist erforderlich!</source>
   <target>This field is required!</target>
-</trans-unit>
-<trans-unit id="s89b1385897c9b1b1">
-  <source>Zurzeit ausgebucht</source>
-  <target>Currently fully booked</target>
 </trans-unit>
 <trans-unit id="s5b97a3b933c21a72">
   <source>Dauer</source>
@@ -459,39 +319,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
 <trans-unit id="sa35ecc566c18b943">
   <source>Ich ließ mich medial ausbilden, besuchte zahlreiche Kurse und vertiefte meine Fähigkeiten in enger Verbindung mit der Geistigen Welt. Dieser Weg war für mich nicht nur eine Ausbildung, sondern ein innerer Entwicklungsprozess, der mich bis heute begleitet.</source>
   <target>I trained as a medium, took course after course, and deepened my abilities in close connection with the Spirit World. That path was never only a training for me; it was an inner journey, and it’s one I’m still on.</target>
-</trans-unit>
-<trans-unit id="s9f491ea15e997cf9">
-  <source>Heute folge ich diesem Ruf mit großer Hingabe und Dankbarkeit. Es ist mir eine Herzensangelegenheit, Menschen, die einen geliebten Menschen verloren haben, Trost zu schenken und ihnen die Möglichkeit zu geben, wieder in Kontakt zu treten. Besonders wichtig ist mir dabei, Unausgesprochenes, offene Fragen und innere Unruhe in liebevoller Weise aufzulösen.</source>
-  <target>Today I follow this calling with great devotion and gratitude. Bringing comfort to people who have lost someone they love, and giving them the chance to make contact again, is close to my heart. What matters most to me is gently resolving what was left unsaid – the open questions, and the restlessness that comes with them.</target>
-</trans-unit>
-<trans-unit id="s08519cd30b65a25e">
-  <source>Den Hinterbliebenen zu zeigen, dass ihre Liebsten weiterhin auf seelischer Ebene bei ihnen sind und sie begleiten, empfinde ich als eine sehr erfüllende und sinnstiftende Aufgabe.</source>
-  <target>Showing the bereaved that the people they love are still with them in spirit, still walking alongside them, is the most fulfilling work I know.</target>
-</trans-unit>
-<trans-unit id="s8a3daa3e915d7836">
-  <source>Meine Galerie</source>
-  <target>My gallery</target>
-</trans-unit>
-<trans-unit id="sd27f9c3427fb334e">
-  <source>Jedes Bild erhält ein Echtheitssiegel, das die Originalität und Einzigartigkeit deines Kunstwerks bestätigt.</source>
-  <target>Every painting comes with a certificate of authenticity, confirming that your artwork is original and one of a kind.</target>
-</trans-unit>
-<trans-unit id="h6dc1a783e7289b52">
-  <source><x id="0" equiv-text="&lt;strong&gt;"/>Hinweis:<x id="1" equiv-text="&lt;/strong&gt;"/> Die Bilder entstehen auf medialem Weg und stellen keine fotografische
-							oder objektive Darstellung dar, sondern eine künstlerisch-mediale Interpretation.</source>
-  <target><x id="0" equiv-text="&lt;strong&gt;"/>Please note:<x id="1" equiv-text="&lt;/strong&gt;"/> these paintings come through mediumship. They aren’t photographs or literal likenesses, but an artistic impression of what I’m shown.</target>
-</trans-unit>
-<trans-unit id="sb2246a8686ca9805">
-  <source>Schließen</source>
-  <target>Close</target>
-</trans-unit>
-<trans-unit id="s637376fd03047144">
-  <source>Vorheriges Bild</source>
-  <target>Previous image</target>
-</trans-unit>
-<trans-unit id="sf592e9ad59fde6e8">
-  <source>Nächstes Bild</source>
-  <target>Next image</target>
 </trans-unit>
 <trans-unit id="s8a22dd04b506a647">
   <source>Allgemeine Geschäftsbedingungen</source>
@@ -582,10 +409,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>2. Verarbeitung personenbezogener Daten</source>
   <target>2. Processing of personal data</target>
 </trans-unit>
-<trans-unit id="sed12dc8b0a6a591e">
-  <source>Personenbezogene Daten werden nur erhoben, wenn Sie diese freiwillig über das Kontaktformular oder per E-Mail mitteilen.</source>
-  <target>Personal data is only collected when you provide it voluntarily via the contact form or by email.</target>
-</trans-unit>
 <trans-unit id="s9c45a6fa0721d2c1">
   <source>3. Zweck und Rechtsgrundlage</source>
   <target>3. Purpose and legal basis</target>
@@ -642,10 +465,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>Unternehmensbezeichnung</source>
   <target>Trading name</target>
 </trans-unit>
-<trans-unit id="s95ef101333b3e304">
-  <source>Jenseitsmedium und spirituelle Begleitung</source>
-  <target>Medium and spiritual guide</target>
-</trans-unit>
 <trans-unit id="s7ae64181372627ec">
   <source>Obere Hauptstrasse 109, 7537 Neuberg im Burgenland, Österreich</source>
   <target>Obere Hauptstrasse 109, 7537 Neuberg im Burgenland, Austria</target>
@@ -694,10 +513,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>Kontakt aufnehmen</source>
   <target>Get in touch</target>
 </trans-unit>
-<trans-unit id="sdfed1e428d1182d6">
-  <source>Wie ich zur medialen Arbeit gekommen bin: mein Weg als Jenseitsmedium und spirituelle Begleiterin.</source>
-  <target>How I came to this work: my path as a medium and spiritual guide in Burgenland, Austria.</target>
-</trans-unit>
 <trans-unit id="s9eaf9fd6faeb1328">
   <source>Anbieterkennzeichnung gemäß § 5 ECG: Name, Adresse und Kontaktdaten der Betreiberin von seelen-stimme.at.</source>
   <target>Provider identification pursuant to § 5 ECG: name, address and contact details of the owner of seelen-stimme.at.</target>
@@ -705,10 +520,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
 <trans-unit id="s226b6ace061a9d5c">
   <source>Welche personenbezogenen Daten seelen-stimme.at verarbeitet, zu welchem Zweck, auf welcher Rechtsgrundlage und welche Rechte dir dabei zustehen.</source>
   <target>What personal data seelen-stimme.at processes, why, on what legal basis, and what rights you have.</target>
-</trans-unit>
-<trans-unit id="sfcc8ffae5ff05b7f">
-  <source>Allgemeine Geschäftsbedingungen für Sitzungen und Bilder: Leistungsumfang, Terminvereinbarung, Stornofristen, Zahlung und Haftung.</source>
-  <target>Terms and conditions for sessions and paintings: what is included, booking, cancellation, payment and liability.</target>
 </trans-unit>
 <trans-unit id="s1c69dd4b34299566">
   <source>Diese Seite existiert nicht oder wurde verschoben.</source>
@@ -734,14 +545,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>30 – 90 Minuten</source>
   <target>30 – 90 minutes</target>
 </trans-unit>
-<trans-unit id="s8a023e9b474521dc">
-  <source>ab 60 EUR</source>
-  <target>from 60 EUR</target>
-</trans-unit>
-<trans-unit id="s4df29127f45d3ea2">
-  <source>50 Minuten</source>
-  <target>50 minutes</target>
-</trans-unit>
 <trans-unit id="se296d35f656b9e5a">
   <source>Direkt über WhatsApp schreiben</source>
   <target>Message me on WhatsApp</target>
@@ -752,22 +555,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
 										absagen, wird der volle Preis der gebuchten Leistung als Ausfallgebühr in Rechnung gestellt.</source>
   <target><x id="0" equiv-text="&lt;strong&gt;"/>Important note on cancellations:<x id="1" equiv-text="&lt;/strong&gt;"/> booked appointments are binding. If you do not attend an agreed appointment and have not cancelled at least 24 hours beforehand, the full price of the booked service will be charged as a cancellation fee.</target>
 </trans-unit>
-<trans-unit id="se4bff42a04e37820">
-  <source>Hier findest du eine Auswahl meiner medial empfangenen Krafttierbilder – mit viel Liebe, Achtsamkeit und in Verbindung mit der Geistigen Welt gestaltet.</source>
-  <target>Here you will find a selection of the power animal paintings I have received through mediumship – each one made with care, in connection with the Spirit World.</target>
-</trans-unit>
-<trans-unit id="s28be17afba0e69ac">
-  <source>Krafttierbild <x id="0" equiv-text="${index + 1}"/> vergrößern</source>
-  <target>Enlarge power animal painting <x id="0" equiv-text="${index + 1}"/></target>
-</trans-unit>
-<trans-unit id="s6d94eafe4e0630eb">
-  <source>Krafttierbild <x id="0" equiv-text="${index + 1}"/> von <x id="1" equiv-text="${images.length}"/></source>
-  <target>Power animal painting <x id="0" equiv-text="${index + 1}"/> of <x id="1" equiv-text="${images.length}"/></target>
-</trans-unit>
-<trans-unit id="s477a0521b1f195de">
-  <source>Krafttierbild <x id="0" equiv-text="${index + 1}"/></source>
-  <target>Power animal painting <x id="0" equiv-text="${index + 1}"/></target>
-</trans-unit>
 <trans-unit id="h0e187cf8da088fd0">
   <source><x id="0" equiv-text="&lt;strong&gt;"/>Wichtiger Hinweis zur Terminabsage:<x id="1" equiv-text="&lt;/strong&gt;"/> Gebuchte Termine sind verbindlich.
 									Sollten Sie einen vereinbarten Termin nicht wahrnehmen und nicht mindestens 24 Stunden vorher
@@ -777,26 +564,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
 <trans-unit id="s87102e510e0cf149">
   <source>Die Stornierung hat per E-Mail zu erfolgen.</source>
   <target>Cancellations must be made by email.</target>
-</trans-unit>
-<trans-unit id="s1ab5803c93a46c95">
-  <source>Stefana Gyorgiev begleitet dich medial und einfühlsam: Jenseitskontakte, Aura-Reading, Seelenweg, Krafttierbilder und mediale Beratung im Burgenland und online.</source>
-  <target>Mediumship readings, aura readings, Soul Path sessions, power animal paintings and psychic guidance with Stefana Gyorgiev – in Burgenland, Austria, and online.</target>
-</trans-unit>
-<trans-unit id="s4c5d74cc0c24a0d6">
-  <source>Jenseitskontakt, Aura-Reading, Seelenweg, Krafttierbilder, medialer Übungszirkel, Einzelcoaching und mediale Beratung – mit Dauer und Preisen.</source>
-  <target>Mediumship readings, aura readings, Soul Path sessions, power animal paintings, development circle, one-to-one coaching and psychic guidance – with times and prices.</target>
-</trans-unit>
-<trans-unit id="s59146ef83632b333">
-  <source>Galerie – Krafttierbilder</source>
-  <target>Gallery – Power Animal Paintings</target>
-</trans-unit>
-<trans-unit id="sb709a907ee7ff5dd">
-  <source>Eine Auswahl medial empfangener Krafttierbilder – jedes Bild individuell gestaltet und mit Echtheitssiegel.</source>
-  <target>A selection of power animal paintings received through mediumship – each one made individually for the person it belongs to, with a certificate of authenticity.</target>
-</trans-unit>
-<trans-unit id="s2c0fc7bd66a8f3d2">
-  <source>Sende eine unverbindliche Terminanfrage für Jenseitskontakt, Aura-Reading, Seelenweg oder mediale Beratung – ich melde mich in Kürze bei dir.</source>
-  <target>Send a no-obligation request for a mediumship reading, aura reading, Soul Path session or psychic guidance – I will get back to you shortly.</target>
 </trans-unit>
 <trans-unit id="sc7d14c64c7b30d51">
   <source>2. Keine Speicherung auf Ihrem Gerät</source>
@@ -835,10 +602,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
 									<x id="0" equiv-text="&lt;strong&gt;"/>Seelen-Stimme<x id="1" equiv-text="&lt;/strong&gt;"/>.</source>
   <target>These Terms and Conditions apply to all services provided by <x id="0" equiv-text="&lt;strong&gt;"/>Seelen-Stimme<x id="1" equiv-text="&lt;/strong&gt;"/>.</target>
 </trans-unit>
-<trans-unit id="sc3c5826cbea94596">
-  <source>Seelen-Stimme – Spirituelle Begleitung &amp; Jenseitskontakte</source>
-  <target>Seelen-Stimme – Mediumship Readings and Spiritual Guidance</target>
-</trans-unit>
 <trans-unit id="sd8be9f23f7ff3402">
   <source>Über mich – Seelen-Stimme</source>
   <target>About me – Seelen-Stimme</target>
@@ -875,34 +638,6 @@ Im Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder 
   <source>FAQ</source>
   <target>FAQ</target>
 </trans-unit>
-<trans-unit id="sa67111f975e76bd9">
-  <source>Was ist, wenn sich keine Verbindung zeigt?</source>
-  <target>What if no connection comes through?</target>
-</trans-unit>
-<trans-unit id="se7ec6706417db85b">
-  <source>Ich arbeite beweisführend: Zuerst beschreibe ich die Person, die sich zeigt, damit du selbst erkennen kannst, um wen es geht. In aller Regel kommt eine Verbindung zustande – versprechen lässt sich das aus der Natur dieser Arbeit heraus jedoch nicht. Sollte sich wider Erwarten keine Verbindung einstellen, finden wir gemeinsam eine Lösung.</source>
-  <target>I work evidentially: I begin by describing the person who comes through, so that you can recognise who it is yourself. A connection almost always comes about – though by the nature of this work it cannot be promised. If against expectation no connection comes through, we will find a solution together.</target>
-</trans-unit>
-<trans-unit id="sf5dba1a33b2571be">
-  <source>Der Seelenweg ist eine gechannelte Sitzung, in der ich mich mit deiner Seele verbinde und weitergebe, was sich zeigt: welche Themen dich gerade prägen, welche Aufgaben zu deinem Weg gehören und welcher Schritt als Nächstes ansteht.
-
-Im Unterschied zum Jenseitskontakt geht es dabei nicht um Verstorbene, sondern um dich – um deine Situation, deine Muster und deine Richtung.
-
-Am Ende hast du Antworten auf die Fragen, die dich beschäftigen, und ein klareres Bild davon, wohin dein Weg führt.</source>
-  <target>A Soul Path reading is a channelled session in which I connect with your soul and pass on what comes through: the themes shaping your life right now, the tasks that belong to your path, and the step that comes next. Unlike a mediumship reading, it isn’t about someone who has died – it’s about you: your situation, your patterns and your direction. By the end you have answers to the questions on your mind, and a clearer picture of where your path is leading.</target>
-</trans-unit>
-<trans-unit id="se4054cd91d5c4832">
-  <source>Ist der Seelenweg das Richtige für mich?</source>
-  <target>Is a Soul Path reading right for me?</target>
-</trans-unit>
-<trans-unit id="scd93736b870a5e44">
-  <source>Vermutlich ja, wenn du in einer Situation steckst, in der du nicht weiterweißt, wenn sich bestimmte Muster in deinem Leben immer wiederholen, oder wenn du spürst, dass etwas Grundsätzliches nicht stimmig ist.
-
-Geht es dir dagegen um eine konkrete Frage zu einer aktuellen Situation, ist die mediale Beratung meist die passendere Wahl. Und wenn du Kontakt zu einer verstorbenen Person suchst, ist der Jenseitskontakt der richtige Weg.
-
-Wenn du unsicher bist, schreib mir einfach – ich sage dir ehrlich, was zu deinem Anliegen passt.</source>
-  <target>Most likely yes, if you are stuck in a situation with no way forward, if the same patterns keep repeating in your life, or if you sense that something fundamental is out of step. If instead you have one specific question about a current situation, psychic guidance is usually the better fit. And if you are looking to make contact with someone who has died, a mediumship reading is the right choice. If you are not sure, just write to me – I will tell you honestly which one suits what you are bringing.</target>
-</trans-unit>
 <trans-unit id="sab57976947438246">
   <source>Ablauf &amp; Organisation</source>
   <target>How it works</target>
@@ -910,12 +645,6 @@ Wenn du unsicher bist, schreib mir einfach – ich sage dir ehrlich, was zu dein
 <trans-unit id="sd5ff5a748d033b86">
   <source>Wie vereinbare ich einen Termin?</source>
   <target>How do I book an appointment?</target>
-</trans-unit>
-<trans-unit id="s2ed5725fd08d3aab">
-  <source>Schreib mir über das Kontaktformular, per E-Mail oder direkt über WhatsApp und nenne mir die gewünschte Leistung. Ich melde mich mit möglichen Terminen bei dir zurück.
-
-Für den Jenseitskontakt sind die Termine zeitweise ausgebucht – melde dich trotzdem gerne, dann sage ich dir Bescheid, sobald wieder etwas frei wird.</source>
-  <target>Write to me through the contact form, by email or directly on WhatsApp, and tell me which service you would like. I will come back to you with possible dates. Mediumship readings are fully booked from time to time – do get in touch anyway, and I will let you know as soon as something opens up.</target>
 </trans-unit>
 <trans-unit id="s3ed76849157a926d">
   <source>Wie und wann bezahle ich?</source>
@@ -951,21 +680,223 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
   <source>Ja. Bitte sage mindestens 24 Stunden vorher per E-Mail ab, dann finden wir einen neuen Termin. Bei kurzfristigeren Absagen wird der volle Preis der gebuchten Leistung als Ausfallgebühr fällig – die Details stehen in den AGB.</source>
   <target>Yes. Please cancel by email at least 24 hours beforehand and we will find a new date. For later cancellations the full price of the booked service is charged as a cancellation fee – the details are in the terms and conditions.</target>
 </trans-unit>
-<trans-unit id="s820a84cd30eb2037">
-  <source>Häufige Fragen – Seelen-Stimme</source>
-  <target>Frequently Asked Questions – Seelen-Stimme</target>
+<trans-unit id="s0b4ad87075ed7f01">
+  <source>Die Sitzungen finden auf Deutsch oder auf Englisch statt. Sag mir bei der Terminanfrage einfach, was dir lieber ist.</source>
+  <target>Sessions are held in German or in English. Just tell me which you would prefer when you request an appointment.</target>
 </trans-unit>
-<trans-unit id="s02132bbadbcb188a">
-  <source>Wie ein Jenseitskontakt abläuft, wo die Sitzungen stattfinden, wie du einen Termin bekommst und was du vorbereiten musst – die häufigsten Fragen beantwortet.</source>
-  <target>How a mediumship reading works, where sessions take place, how to book an appointment and what you need to prepare – the most common questions answered.</target>
+<trans-unit id="sb8221bf9b9459fee">
+  <source>Durch die vielen intensiven Jenseitskontakte, die ich bisher herstellen durfte, habe ich tiefe Einblicke in die Geistige Welt gewonnen. Heute schlage ich ein neues Kapitel auf: Ich möchte dieses wertvolle Wissen von Herzen weitergeben und dir in herausfordernden Lebensphasen eine helfende Hand reichen, damit du wieder in deine eigene Kraft findest.</source>
+  <target>Through the many profound spirit connections I have been privileged to facilitate, I have gained deep insights into the spirit world. Today, I am opening a new chapter: I want to share this valuable knowledge from the heart and offer you a helping hand during challenging phases of life, so you can reconnect with your own inner strength.</target>
+</trans-unit>
+<trans-unit id="s88d1d1cec973e394">
+  <source>Jede Begegnung ist so individuell wie du selbst. Mir ist es eine Herzensangelegenheit, dir auf Augenhöhe zu begegnen und einen Raum zu schaffen, in dem du dich sicher, verstanden und vollkommen angenommen fühlst.</source>
+  <target>Every encounter is as unique as you are. It is close to my heart to meet you as an equal and create a space where you feel safe, understood, and completely accepted.</target>
+</trans-unit>
+<trans-unit id="s509812c645980942">
+  <source>Energieheilung</source>
+  <target>Energy Healing</target>
+</trans-unit>
+<trans-unit id="s534a86ab24e25913">
+  <source>Blockaden lösen und neue Kraft schöpfen.</source>
+  <target>Release blockages and restore your inner strength.</target>
+</trans-unit>
+<trans-unit id="sdfe1161c6fee50fa">
+  <source>Bei der Energieheilung wird dein energetisches Gleichgewicht sanft harmonisiert, um innere Blockaden zu lösen und deine Selbstheilungskräfte zu aktivieren.</source>
+  <target>During an energy healing session, your energetic balance is gently harmonized to release inner blockages and activate your natural self-healing abilities.</target>
+</trans-unit>
+<trans-unit id="sdbfc8fb2bd599c1a">
+  <source>ab 75 EUR</source>
+  <target>from 75 EUR</target>
 </trans-unit>
 <trans-unit id="s8e30e84ac8fc76d4">
   <source>In welcher Sprache finden die Sitzungen statt?</source>
   <target>What language are sessions held in?</target>
 </trans-unit>
-<trans-unit id="s0b4ad87075ed7f01">
-  <source>Die Sitzungen finden auf Deutsch oder auf Englisch statt. Sag mir bei der Terminanfrage einfach, was dir lieber ist.</source>
-  <target>Sessions are held in German or in English. Just tell me which you would prefer when you request an appointment.</target>
+<trans-unit id="s84e657bf9f9d9995">
+  <source>Bitte stimme der Datenschutzerklärung zu, um die Nachricht zu senden.</source>
+  <target>Please agree to the privacy policy to send your message.</target>
+</trans-unit>
+<trans-unit id="s857798d3db26151a">
+  <source>Bereit für den ersten Schritt?</source>
+  <target>Ready to take the first step?</target>
+</trans-unit>
+<trans-unit id="s0ee0357d585538c8">
+  <source>Schreib mir unverbindlich über das Kontaktformular oder direkt per WhatsApp – gemeinsam schauen wir, wie ich dich am besten begleiten kann.</source>
+  <target>Send me a no-obligation message via the contact form or directly on WhatsApp – together we’ll see how I can best support you.</target>
+</trans-unit>
+<trans-unit id="h88b5a33a812470bd">
+  <source>Mein Name ist <x id="0" equiv-text="&lt;strong&gt;"/>Stefana Gyorgiev<x id="1" equiv-text="&lt;/strong&gt;"/> und ich begleite Menschen auf ihrem
+								spirituellen Weg – mit medialer Wahrnehmung, Einfühlungsvermögen und viel Respekt für deine
+								persönliche Situation.</source>
+  <target>My name is <x id="0" equiv-text="&lt;strong&gt;"/>Stefana Gyorgiev<x id="1" equiv-text="&lt;/strong&gt;"/>, and I walk alongside people on their spiritual path – with mediumship, empathy, and real respect for wherever you find yourself right now.</target>
+</trans-unit>
+<trans-unit id="s28d4540eb8bddeb8">
+  <source>Mehr erfahren</source>
+  <target>Learn more</target>
+</trans-unit>
+<trans-unit id="s5186cb508b59ea79">
+  <source>Wie ich zur medialen Arbeit gekommen bin: mein Weg als spirituelle Begleiterin.</source>
+  <target>How I came to this work: my path as a spiritual guide.</target>
+</trans-unit>
+<trans-unit id="sb4cf38e1527df278">
+  <source>Seelen-Stimme – Stefana Gyorgiev</source>
+  <target>Seelen-Stimme – Stefana Gyorgiev</target>
+</trans-unit>
+<trans-unit id="s4e20c8ae9cfcde10">
+  <source>Stefana Gyorgiev begleitet dich medial und einfühlsam: Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung.</source>
+  <target>Stefana Gyorgiev offers compassionate spiritual guidance: aura readings, mediumship development circle, energy healing and psychic guidance.</target>
+</trans-unit>
+<trans-unit id="sae432d180eea3ed0">
+  <source>Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung – mit Dauer und Preisen.</source>
+  <target>Aura readings, mediumship development circle, energy healing and psychic guidance – with times and prices.</target>
+</trans-unit>
+<trans-unit id="se7a0eafeeb08b9ce">
+  <source>Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung oder mediale Beratung – ich melde mich in Kürze bei dir.</source>
+  <target>Send a no-obligation request for an aura reading, the mediumship development circle, energy healing or psychic guidance – I will get back to you shortly.</target>
+</trans-unit>
+<trans-unit id="sab5fb25873e41173">
+  <source>Hier findest du Antworten rund um Ablauf, Leistungen und Rahmenbedingungen.</source>
+  <target>Here you will find answers about how sessions work, my services and what to expect.</target>
+</trans-unit>
+<trans-unit id="secda007031a34ae3">
+  <source>Deine Frage war nicht dabei?</source>
+  <target>Didn’t find your question?</target>
+</trans-unit>
+<trans-unit id="sf7d1d4a7df788e16">
+  <source>Schreib mir gerne direkt – ich beantworte dein Anliegen persönlich und unverbindlich.</source>
+  <target>Feel free to message me directly – I will answer your question personally and with no obligation.</target>
+</trans-unit>
+<trans-unit id="sb954b80e37e31ee4">
+  <source>Webdesign &amp; Entwicklung:</source>
+  <target>Web design and development:</target>
+</trans-unit>
+<trans-unit id="sa855b88a2e3b1fbf">
+  <source>Schreib mir über das Kontaktformular, per E-Mail oder direkt über WhatsApp und nenne mir die gewünschte Leistung. Ich melde mich mit möglichen Terminen bei dir zurück.</source>
+  <target>Write to me through the contact form, by email or directly on WhatsApp, and tell me which service you would like. I will come back to you with possible dates.</target>
+</trans-unit>
+<trans-unit id="s565abd21799191c6">
+  <source>Wie finden die Sitzungen statt – online oder vor Ort?</source>
+  <target>How do sessions take place – online or in person?</target>
+</trans-unit>
+<trans-unit id="sbe0075a03b64d69b">
+  <source>Die Sitzungen und der Übungszirkel finden bequem online statt, sodass du ganz entspannt von zu Hause aus teilnehmen kannst. Wenn du aus der Nähe kommst und dir einen Termin vor Ort wünschst, sprich mich bei deiner Anfrage gerne darauf an.</source>
+  <target>Sessions and the development circle take place comfortably online, so you can join from the peace of your own home. If you live nearby and would prefer an in-person appointment, feel free to mention it in your enquiry.</target>
+</trans-unit>
+<trans-unit id="sc3d1d43017bf9aab">
+  <source>Darf ich mir während der Sitzung Notizen machen?</source>
+  <target>May I take notes during the session?</target>
+</trans-unit>
+<trans-unit id="s47eeb24d12e358cd">
+  <source>Ja, sehr gerne. Viele Klientinnen und Klienten schreiben sich wichtige Impulse während oder direkt nach der Sitzung auf. Bitte hab Verständnis, dass Video- oder Tonaufzeichnungen nur nach vorheriger Absprache möglich sind.</source>
+  <target>Yes, of course. Many clients like to jot down key insights during or right after a session. Please understand that audio or video recordings are only possible by prior arrangement.</target>
+</trans-unit>
+<trans-unit id="s03579c4aa4aad5fc">
+  <source>Leistungen &amp; Auswahl</source>
+  <target>Services and guidance</target>
+</trans-unit>
+<trans-unit id="sbee76da88140a711">
+  <source>Ich bin unsicher, welche Leistung gerade zu mir passt. Was kann ich tun?</source>
+  <target>I’m not sure which service is right for me right now. What can I do?</target>
+</trans-unit>
+<trans-unit id="se61119a737747a9e">
+  <source>Schreib mir einfach kurz über das Kontaktformular oder per WhatsApp, worum es dir geht. Wir schauen dann gemeinsam und ganz unverbindlich, welche Begleitung in deiner aktuellen Situation am sinnvollsten ist.</source>
+  <target>Simply send me a brief message via the contact form or on WhatsApp about what is on your mind. Together we will look at which form of support makes the most sense for your situation, with no obligation.</target>
+</trans-unit>
+<trans-unit id="s40b0d3b659ca53d1">
+  <source>Brauche ich Vorkenntnisse für den medialen Übungszirkel?</source>
+  <target>Do I need prior experience for the development circle?</target>
+</trans-unit>
+<trans-unit id="seb928eff07797916">
+  <source>Nein, überhaupt nicht. Der Übungszirkel ist sowohl für neugierige Einsteiger als auch für Fortgeschrittene offen. Du wirst Schritt für Schritt begleitet und übst in einer wertschätzenden, geschützten Gruppe.</source>
+  <target>Not at all. The development circle is open both to curious beginners and to those with more experience. You are guided step by step and practise in a supportive, safe group.</target>
+</trans-unit>
+<trans-unit id="sc3b2eb8fd48ad92b">
+  <source>Wie oft ist eine Sitzung oder Energieheilung sinnvoll?</source>
+  <target>How often does it make sense to book a session or energy healing?</target>
+</trans-unit>
+<trans-unit id="s0a277f1dd8be9bf3">
+  <source>Das entscheidest immer du selbst nach deinem eigenen Gefühl. Manchmal reicht schon ein einzelner Termin für einen klaren Impuls, manchmal tut eine Begleitung über mehrere Sitzungen gut. Es gibt keinerlei Verpflichtung zu Folgeterminen.</source>
+  <target>That is always entirely up to you and what feels right. Sometimes a single session is enough to bring clarity, while at other times ongoing support over several sessions feels helpful. There is never any obligation to book follow-up appointments.</target>
+</trans-unit>
+<trans-unit id="s486d66ca3935043d">
+  <source>Kann ich eine Sitzung für eine andere Person buchen?</source>
+  <target>Can I book a session for someone else?</target>
+</trans-unit>
+<trans-unit id="s15c624d204a48b1b">
+  <source>Eine Sitzung setzt immer das eigene Einverständnis und die Offenheit der teilnehmenden Person voraus. Du kannst mein Angebot gerne weiterempfehlen – die Terminvereinbarung und Teilnahme sollte aber immer freiwillig durch die Person selbst erfolgen.</source>
+  <target>A session always requires the consent and openness of the person taking part. You are very welcome to recommend my work, but booking and attending should always be a voluntary choice made by the person themselves.</target>
+</trans-unit>
+<trans-unit id="sbf3f27d714090ff2">
+  <source>Vertraulichkeit &amp; Rahmen</source>
+  <target>Confidentiality and boundaries</target>
+</trans-unit>
+<trans-unit id="s548f16e2099b84d5">
+  <source>Bleiben unsere Gespräche vertraulich?</source>
+  <target>Are our conversations kept confidential?</target>
+</trans-unit>
+<trans-unit id="s22836e280860985f">
+  <source>Ja, selbstverständlich. Alles, was du vor, während und nach einer Sitzung mit mir teilst, bleibt streng vertraulich in einem geschützten Rahmen.</source>
+  <target>Yes, completely. Everything you share with me before, during and after a session remains strictly confidential within a safe space.</target>
+</trans-unit>
+<trans-unit id="s0436910923f33840">
+  <source>Ersetzt eine Sitzung eine ärztliche oder therapeutische Behandlung?</source>
+  <target>Does a session replace medical or therapeutic treatment?</target>
+</trans-unit>
+<trans-unit id="sedfc32cee36d862f">
+  <source>Nein. Meine Arbeit dient der spirituellen und persönlichen Begleitung. Sie ersetzt keine medizinische, psychologische oder psychotherapeutische Diagnose oder Behandlung.</source>
+  <target>No. My work offers spiritual and personal guidance. It is not a substitute for medical, psychological or psychotherapeutic diagnosis or treatment.</target>
+</trans-unit>
+<trans-unit id="s1d29a9829568879f">
+  <source>Gibt es ein Mindestalter für die Teilnahme?</source>
+  <target>Is there a minimum age to take part?</target>
+</trans-unit>
+<trans-unit id="s4f48379a1879da96">
+  <source>Meine Angebote richten sich grundsätzlich an volljährige Personen ab 18 Jahren.</source>
+  <target>My services are intended for adults aged 18 and over.</target>
+</trans-unit>
+<trans-unit id="sf64748ccf1aa9d27">
+  <source>Kurze Antworten auf die wichtigsten Fragen vor deiner ersten Sitzung.</source>
+  <target>Quick answers to the most important questions before your first session.</target>
+</trans-unit>
+<trans-unit id="s73c1b1a0f79ae31a">
+  <source>Alle Fragen im FAQ ansehen</source>
+  <target>See all questions in the FAQ</target>
+</trans-unit>
+<trans-unit id="hed32375198090d80">
+  <source>Ich habe die <x id="0" equiv-text="&lt;a href=&quot;${currentLocalePath('/datenschutz')}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-semibold text-teal-700 underline&quot;&gt;"/>Datenschutzerklärung<x id="1" equiv-text="&lt;/a&gt;"/> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.</source>
+  <target>I have read the <x id="0" equiv-text="&lt;a href=&quot;${currentLocalePath('/datenschutz')}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-semibold text-teal-700 underline&quot;&gt;"/>privacy policy<x id="1" equiv-text="&lt;/a&gt;"/> and agree to my details being used to answer this enquiry.</target>
+</trans-unit>
+<trans-unit id="sd9fc7b6a71dbbbfc">
+  <source>Über viele Jahre durfte ich zahlreiche berührende Jenseitskontakte begleiten, die mein Vertrauen und meine Verbindung zur Geistigen Welt tief geprägt haben. Heute fließt all diese Erfahrung in ein neues Kapitel ein: Ich begleite Menschen mitten im Leben dabei, Klarheit bei persönlichen Fragen zu gewinnen, energetische Blockaden zu lösen und die eigene Intuition sowie innere Kraft zu stärken.</source>
+  <target>Over many years I was privileged to facilitate countless moving spirit contacts, which deeply shaped my trust in and connection with the Spirit World. Today, all of that experience flows into a new chapter: supporting people right in the midst of life to find clarity on personal questions, release energetic blockages, and strengthen their own intuition and inner resilience.</target>
+</trans-unit>
+<trans-unit id="s13d13cab16457726">
+  <source>Ob im Aura-Reading, in der Energieheilung, in der medialen Beratung oder gemeinsam im Übungszirkel – mir ist es eine Herzensangelegenheit, dir bodenständig, ehrlich und auf Augenhöhe zu begegnen, damit du deinen eigenen Weg gestärkt und mit Vertrauen weitergehen kannst.</source>
+  <target>Whether in an aura reading, energy healing, psychic guidance or together in the development circle, what matters most to me is meeting you with honesty, warmth and groundedness – so you can continue on your own path feeling strengthened and confident.</target>
+</trans-unit>
+<trans-unit id="s61551cf67cc01d31">
+  <source>Personenbezogene Daten werden nur erhoben, wenn Sie diese freiwillig über das Kontaktformular, per E-Mail, telefonisch oder über WhatsApp mitteilen. Beim Anklicken des WhatsApp-Links verlassen Sie diese Website; es gelten dann ergänzend die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited).</source>
+  <target>Personal data is only collected when you provide it voluntarily via the contact form, by email, by telephone or via WhatsApp. Clicking the WhatsApp link takes you away from this website, where WhatsApp’s privacy policy (WhatsApp Ireland Limited) applies in addition.</target>
+</trans-unit>
+<trans-unit id="sb82d5c8e417170bf">
+  <source>Ihre Angaben werden nur so lange gespeichert, wie dies für die Bearbeitung Ihrer Anfrage sowie zur Erfüllung gesetzlicher Aufbewahrungspflichten erforderlich ist.</source>
+  <target>Your details are stored only for as long as necessary to handle your enquiry and to comply with statutory retention obligations.</target>
+</trans-unit>
+<trans-unit id="sc2bbe23b3abb344d">
+  <source>Mediale und spirituelle Begleitung</source>
+  <target>Psychic and spiritual guidance</target>
+</trans-unit>
+<trans-unit id="sf41b5b71e99d9a09">
+  <source>Häufig gestellte Fragen – Seelen-Stimme</source>
+  <target>Frequently Asked Questions – Seelen-Stimme</target>
+</trans-unit>
+<trans-unit id="sc6f8235a648aa0db">
+  <source>Antworten auf häufige Fragen rund um Ablauf, Vorbereitung, Bezahlung und Rahmenbedingungen deiner Sitzung bei Seelen-Stimme.</source>
+  <target>Answers to common questions about how sessions work, preparation, payment and what to expect at Seelen-Stimme.</target>
+</trans-unit>
+<trans-unit id="s997f0b5c20dd38b6">
+  <source>Allgemeine Geschäftsbedingungen für Sitzungen: Leistungsumfang, Terminvereinbarung, Stornofristen, Zahlung und Haftung.</source>
+  <target>Terms and conditions for sessions: what is included, booking, cancellation, payment and liability.</target>
 </trans-unit>
 </body>
 </file>

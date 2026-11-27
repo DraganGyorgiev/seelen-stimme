@@ -14,67 +14,19 @@ export type FaqTopic = {
 export function getFaqTopics(): FaqTopic[] {
 	return [
 		{
-			id: 'jk',
-			label: msg('Jenseitskontakt'),
-			entries: [
-				{
-					question: msg('Wie gehe ich bei einem Jenseitskontakt vor?'),
-					answer: msg(
-						'Als beweisführendes Medium möchte ich keinerlei Vorinformationen von dir oder deinen Lieben erhalten – so stelle ich sicher, dass ich alle Informationen ausschließlich von deinem Lieben erhalte.\n\nZuallererst beschreibe ich dir deinen Lieben, damit du sicher sein kannst, dass es sich um die richtige Seele handelt. Danach erhältst du eine persönliche Botschaft oder auch mehrere Botschaften.\n\nIm Anschluss kannst du gerne 2–3 Fragen an deine liebe Seele stellen – oder auch an mich, falls noch Unklarheiten bestehen.',
-					),
-				},
-				{
-					question: msg('Wo findet die Jenseitssitzung statt?'),
-					answer: msg(
-						'Die Jenseitssitzung findet ausschließlich über Zoom oder WhatsApp statt. Bitte beachte, dass nur über Zoom eine Aufzeichnung der Sitzung möglich ist.',
-					),
-				},
-				{
-					question: msg('Was ist, wenn sich keine Verbindung zeigt?'),
-					answer: msg(
-						'Ich arbeite beweisführend: Zuerst beschreibe ich die Person, die sich zeigt, damit du selbst erkennen kannst, um wen es geht. In aller Regel kommt eine Verbindung zustande – versprechen lässt sich das aus der Natur dieser Arbeit heraus jedoch nicht. Sollte sich wider Erwarten keine Verbindung einstellen, finden wir gemeinsam eine Lösung.',
-					),
-				},
-			],
-		},
-		{
-			id: 'sw',
-			label: msg('Seelenweg'),
-			entries: [
-				{
-					question: msg('Was ist ein Seelenweg?'),
-					answer: msg(
-						'Der Seelenweg ist eine gechannelte Sitzung, in der ich mich mit deiner Seele verbinde und weitergebe, was sich zeigt: welche Themen dich gerade prägen, welche Aufgaben zu deinem Weg gehören und welcher Schritt als Nächstes ansteht.\n\nIm Unterschied zum Jenseitskontakt geht es dabei nicht um Verstorbene, sondern um dich – um deine Situation, deine Muster und deine Richtung.\n\nAm Ende hast du Antworten auf die Fragen, die dich beschäftigen, und ein klareres Bild davon, wohin dein Weg führt.',
-					),
-				},
-				{
-					question: msg('Ist der Seelenweg das Richtige für mich?'),
-					answer: msg(
-						'Vermutlich ja, wenn du in einer Situation steckst, in der du nicht weiterweißt, wenn sich bestimmte Muster in deinem Leben immer wiederholen, oder wenn du spürst, dass etwas Grundsätzliches nicht stimmig ist.\n\nGeht es dir dagegen um eine konkrete Frage zu einer aktuellen Situation, ist die mediale Beratung meist die passendere Wahl. Und wenn du Kontakt zu einer verstorbenen Person suchst, ist der Jenseitskontakt der richtige Weg.\n\nWenn du unsicher bist, schreib mir einfach – ich sage dir ehrlich, was zu deinem Anliegen passt.',
-					),
-				},
-				{
-					question: msg('Findet ein Vorgespräch statt?'),
-					answer: msg(
-						'Ein Vorgespräch ist nicht unbedingt erforderlich. Du kannst mir deine Fragen, die du bereits im Vorfeld hast, aber gerne mitteilen – so lasse ich diese in mein Channeling einfließen.',
-					),
-				},
-				{
-					question: msg('Was bekomme ich in der Sitzung?'),
-					answer: msg(
-						'Am Ende unserer Sitzung erhältst du die gesamte Sitzung als Video und den Bericht der Sitzung in schriftlicher Form per E-Mail zugeschickt.',
-					),
-				},
-			],
-		},
-		{
 			id: 'ablauf',
 			label: msg('Ablauf & Organisation'),
 			entries: [
 				{
 					question: msg('Wie vereinbare ich einen Termin?'),
 					answer: msg(
-						'Schreib mir über das Kontaktformular, per E-Mail oder direkt über WhatsApp und nenne mir die gewünschte Leistung. Ich melde mich mit möglichen Terminen bei dir zurück.\n\nFür den Jenseitskontakt sind die Termine zeitweise ausgebucht – melde dich trotzdem gerne, dann sage ich dir Bescheid, sobald wieder etwas frei wird.',
+						'Schreib mir über das Kontaktformular, per E-Mail oder direkt über WhatsApp und nenne mir die gewünschte Leistung. Ich melde mich mit möglichen Terminen bei dir zurück.',
+					),
+				},
+				{
+					question: msg('Wie finden die Sitzungen statt – online oder vor Ort?'),
+					answer: msg(
+						'Die Sitzungen und der Übungszirkel finden bequem online statt, sodass du ganz entspannt von zu Hause aus teilnehmen kannst. Wenn du aus der Nähe kommst und dir einen Termin vor Ort wünschst, sprich mich bei deiner Anfrage gerne darauf an.',
 					),
 				},
 				{
@@ -96,6 +48,12 @@ export function getFaqTopics(): FaqTopic[] {
 					),
 				},
 				{
+					question: msg('Darf ich mir während der Sitzung Notizen machen?'),
+					answer: msg(
+						'Ja, sehr gerne. Viele Klientinnen und Klienten schreiben sich wichtige Impulse während oder direkt nach der Sitzung auf. Bitte hab Verständnis, dass Video- oder Tonaufzeichnungen nur nach vorheriger Absprache möglich sind.',
+					),
+				},
+				{
 					question: msg('Was ist, wenn ich während der Sitzung sehr emotional werde?'),
 					answer: msg(
 						'Das ist völlig in Ordnung und kommt häufig vor. Wir machen so lange Pause, wie du brauchst, und du bestimmst das Tempo. Es gibt nichts, was du „richtig“ machen musst.',
@@ -109,5 +67,62 @@ export function getFaqTopics(): FaqTopic[] {
 				},
 			],
 		},
+		{
+			id: 'angebote',
+			label: msg('Leistungen & Auswahl'),
+			entries: [
+				{
+					question: msg('Ich bin unsicher, welche Leistung gerade zu mir passt. Was kann ich tun?'),
+					answer: msg(
+						'Schreib mir einfach kurz über das Kontaktformular oder per WhatsApp, worum es dir geht. Wir schauen dann gemeinsam und ganz unverbindlich, welche Begleitung in deiner aktuellen Situation am sinnvollsten ist.',
+					),
+				},
+				{
+					question: msg('Brauche ich Vorkenntnisse für den medialen Übungszirkel?'),
+					answer: msg(
+						'Nein, überhaupt nicht. Der Übungszirkel ist sowohl für neugierige Einsteiger als auch für Fortgeschrittene offen. Du wirst Schritt für Schritt begleitet und übst in einer wertschätzenden, geschützten Gruppe.',
+					),
+				},
+				{
+					question: msg('Wie oft ist eine Sitzung oder Energieheilung sinnvoll?'),
+					answer: msg(
+						'Das entscheidest immer du selbst nach deinem eigenen Gefühl. Manchmal reicht schon ein einzelner Termin für einen klaren Impuls, manchmal tut eine Begleitung über mehrere Sitzungen gut. Es gibt keinerlei Verpflichtung zu Folgeterminen.',
+					),
+				},
+				{
+					question: msg('Kann ich eine Sitzung für eine andere Person buchen?'),
+					answer: msg(
+						'Eine Sitzung setzt immer das eigene Einverständnis und die Offenheit der teilnehmenden Person voraus. Du kannst mein Angebot gerne weiterempfehlen – die Terminvereinbarung und Teilnahme sollte aber immer freiwillig durch die Person selbst erfolgen.',
+					),
+				},
+			],
+		},
+		{
+			id: 'vertrauen',
+			label: msg('Vertraulichkeit & Rahmen'),
+			entries: [
+				{
+					question: msg('Bleiben unsere Gespräche vertraulich?'),
+					answer: msg(
+						'Ja, selbstverständlich. Alles, was du vor, während und nach einer Sitzung mit mir teilst, bleibt streng vertraulich in einem geschützten Rahmen.',
+					),
+				},
+				{
+					question: msg('Ersetzt eine Sitzung eine ärztliche oder therapeutische Behandlung?'),
+					answer: msg(
+						'Nein. Meine Arbeit dient der spirituellen und persönlichen Begleitung. Sie ersetzt keine medizinische, psychologische oder psychotherapeutische Diagnose oder Behandlung.',
+					),
+				},
+				{
+					question: msg('Gibt es ein Mindestalter für die Teilnahme?'),
+					answer: msg('Meine Angebote richten sich grundsätzlich an volljährige Personen ab 18 Jahren.'),
+				},
+			],
+		},
 	]
+}
+
+export function getTeaserFaqs(): FaqEntry[] {
+	const ablauf = getFaqTopics()[0]?.entries ?? []
+	return ablauf.slice(0, 3)
 }

@@ -19,9 +19,9 @@ export class ImpressumPage extends LitElement {
 							<p class="mt-2">
 								<strong>${msg('Name')}:</strong> Stefana Gyorgiev<br />
 								<strong>${msg('Unternehmensbezeichnung')}:</strong>
-								${msg('Jenseitsmedium und spirituelle Begleitung')}<br />
+								Seelen-Stimme – ${msg('Mediale und spirituelle Begleitung')}<br />
 								<strong>${msg('Adresse')}:</strong>
-								${msg('Obere Hauptstrasse 109, 7537 Neuberg im Burgenland, Österreich')}
+								${msg('Obere Hauptstrasse 109, 7537 Neuberg im Burgenland, Österreich')}<br />
 							</p>
 						</section>
 
@@ -45,18 +45,14 @@ export class ImpressumPage extends LitElement {
 						<section>
 							<h2 class="text-lg font-semibold text-gray-900">${msg('4. Haftung für Inhalte')}</h2>
 							<p class="mt-2">
-								${msg(
-									'Alle Inhalte wurden sorgfältig erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.',
-								)}
+								${msg('Alle Inhalte wurden sorgfältig erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.',)}
 							</p>
 						</section>
 
 						<section>
 							<h2 class="text-lg font-semibold text-gray-900">${msg('5. Urheberrecht')}</h2>
 							<p class="mt-2">
-								${msg(
-									'Die durch die Seitenbetreiberin erstellten Inhalte und Werke auf dieser Website unterliegen dem österreichischen Urheberrecht.',
-								)}
+								${msg('Die durch die Seitenbetreiberin erstellten Inhalte und Werke auf dieser Website unterliegen dem österreichischen Urheberrecht.',)}
 							</p>
 						</section>
 					</div>
