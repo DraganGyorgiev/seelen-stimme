@@ -68,10 +68,9 @@ export class CustomerReview extends LitElement {
 		const featuredTestimonial = getFeaturedTestimonial()
 
 		return html`
-			<div class="relative isolate bg-white pt-24 pb-24 sm:pt-32 sm:pb-32">
+			<div class="relative isolate overflow-hidden bg-white pt-24 pb-24 sm:pt-32 sm:pb-32">
 				<div
-					class="absolute inset-x-0 top-0 -z-10 flex transform-gpu overflow-hidden pt-32 opacity-25 blur-3xl sm:pt-40 xl:justify-end"
-					aria-hidden="true"
+					class="pointer-events-none absolute inset-x-0 top-0 -z-10 flex transform-gpu overflow-hidden pt-32 opacity-25 blur-3xl sm:pt-40 xl:justify-end"					aria-hidden="true"
 				>
 					<div
 						class="ml-[-22rem] aspect-1313/771 w-[82.0625rem] flex-none origin-top-right rotate-[30deg] bg-linear-to-tr from-[#008080] to-[#4bc0f2] xl:mr-[calc(50%-12rem)] xl:ml-0"
@@ -79,8 +78,7 @@ export class CustomerReview extends LitElement {
 					></div>
 				</div>
 				<div
-					class="absolute inset-y-0 bottom-40 -z-10 translate-y-1/4 transform-gpu overflow-hidden opacity-30 blur-3xl"
-					aria-hidden="true"
+					class="pointer-events-none absolute inset-y-0 bottom-40 -z-10 translate-y-1/4 transform-gpu overflow-hidden opacity-30 blur-3xl"					aria-hidden="true"
 				>
 					<div
 						class="mr-[max(50%,38rem)] aspect-1313/771 w-[82.0625rem] bg-linear-to-tr from-[#008080] to-[#4bc0f2]"
@@ -95,9 +93,7 @@ export class CustomerReview extends LitElement {
 						</h2>
 					</div>
 
-					<figure
-						class="mx-auto mt-16 max-w-2xl rounded-2xl bg-white shadow-lg ring-1 ring-gray-900/5 sm:mt-20 xl:max-w-3xl"
-					>
+					<figure class="mx-auto mt-16 max-w-2xl rounded-2xl bg-white shadow-lg ring-1 ring-gray-900/5 sm:mt-20 xl:max-w-3xl">
 						<blockquote class="p-6 text-lg font-semibold tracking-tight text-gray-900 sm:p-12 sm:text-xl/8">
 							<p>“${featuredTestimonial.quote}”</p>
 						</blockquote>
@@ -107,15 +103,14 @@ export class CustomerReview extends LitElement {
 					</figure>
 
 					<div class="mx-auto mt-8 max-w-2xl columns-1 gap-8 text-sm/6 text-gray-900 sm:columns-2 xl:max-w-none xl:columns-3">
-						${getTestimonials().map(
-			(testimonial) => html`
-								<figure class="mb-8 break-inside-avoid rounded-2xl bg-white shadow-lg ring-1 ring-gray-900/5">
-									<blockquote class="p-6 text-gray-900"><p>“${testimonial.quote}”</p></blockquote>
-									<figcaption class="border-t border-gray-900/10 px-6 py-4 font-semibold text-gray-900">
-										${testimonial.author}
-									</figcaption>
-								</figure>
-							`,
+						${getTestimonials().map((testimonial) => html`
+							<figure class="mb-8 break-inside-avoid rounded-2xl bg-white shadow-lg ring-1 ring-gray-900/5">
+								<blockquote class="p-6 text-gray-900"><p>“${testimonial.quote}”</p></blockquote>
+								<figcaption class="border-t border-gray-900/10 px-6 py-4 font-semibold text-gray-900">
+									${testimonial.author}
+								</figcaption>
+							</figure>
+						`,
 		)}
 					</div>
 				</div>

@@ -118,7 +118,7 @@ export class SiteHeader extends LitElement {
 									<app-link
 										to=${page.route}
 										.active=${this.currentPath === page.route}
-										class="block text-lg py-2"
+										class="block text-lg py-2 font-medium"
 										@click=${() => (this.isMenuOpen = false)}
 									>
 										${page.label}

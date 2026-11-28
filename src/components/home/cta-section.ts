@@ -3,8 +3,7 @@ import {customElement, property} from 'lit/decorators.js';
 import {msg} from "@lit/localize";
 import {currentLocalePath, navigateFromLinkClick} from "../../router/navigate.ts";
 import tailwindCss from "../../tailwind/tailwindCss.ts";
-
-const whatsAppLink = 'https://wa.me/436602562563'
+import { buildWhatsAppUrl } from '../../utils/whatsapp.ts'
 
 @customElement('cta-section')
 export class CtaSection extends LitElement {
@@ -32,7 +31,7 @@ export class CtaSection extends LitElement {
 						${msg('Termin anfragen')}
 					</a>
 					<a
-						href=${whatsAppLink}
+						href=${buildWhatsAppUrl()}
 						target="_blank"
 						rel="noopener"
 						class="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1da851] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"

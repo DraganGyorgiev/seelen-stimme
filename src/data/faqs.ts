@@ -3,6 +3,7 @@ import { msg } from '@lit/localize'
 export type FaqEntry = {
 	question: string
 	answer: string
+	teaserOrder?: number
 }
 
 export type FaqTopic = {
@@ -24,6 +25,7 @@ export function getFaqTopics(): FaqTopic[] {
 					),
 				},
 				{
+					teaserOrder: 1,
 					question: msg('Wie finden die Sitzungen statt – online oder vor Ort?'),
 					answer: msg(
 						'Die Sitzungen und der Übungszirkel finden bequem online statt, sodass du ganz entspannt von zu Hause aus teilnehmen kannst. Wenn du aus der Nähe kommst und dir einen Termin vor Ort wünschst, sprich mich bei deiner Anfrage gerne darauf an.',
@@ -36,12 +38,14 @@ export function getFaqTopics(): FaqTopic[] {
 					),
 				},
 				{
+					teaserOrder: 4,
 					question: msg('Wie und wann bezahle ich?'),
 					answer: msg(
 						'Die Bezahlung erfolgt vor der Sitzung über die Zahlungsmethode, die wir gemeinsam vereinbaren. Die Details bekommst du von mir, sobald der Termin feststeht.',
 					),
 				},
 				{
+					teaserOrder: 3,
 					question: msg('Muss ich mich auf die Sitzung vorbereiten?'),
 					answer: msg(
 						'Nein. Du brauchst nichts vorzubereiten und nichts mitzubringen. Sorge nur dafür, dass du während der Sitzung ungestört bist und eine stabile Internetverbindung hast.\n\nWenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nicht.',
@@ -72,6 +76,7 @@ export function getFaqTopics(): FaqTopic[] {
 			label: msg('Leistungen & Auswahl'),
 			entries: [
 				{
+					teaserOrder: 2,
 					question: msg('Ich bin unsicher, welche Leistung gerade zu mir passt. Was kann ich tun?'),
 					answer: msg(
 						'Schreib mir einfach kurz über das Kontaktformular oder per WhatsApp, worum es dir geht. Wir schauen dann gemeinsam und ganz unverbindlich, welche Begleitung in deiner aktuellen Situation am sinnvollsten ist.',
@@ -123,6 +128,8 @@ export function getFaqTopics(): FaqTopic[] {
 }
 
 export function getTeaserFaqs(): FaqEntry[] {
-	const ablauf = getFaqTopics()[0]?.entries ?? []
-	return ablauf.slice(0, 3)
+	return getFaqTopics()
+	.flatMap((topic) => topic.entries)
+	.filter((entry): entry is FaqEntry & { teaserOrder: number } => entry.teaserOrder !== undefined)
+	.sort((a, b) => a.teaserOrder - b.teaserOrder)
 }

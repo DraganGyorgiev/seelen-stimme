@@ -1,6 +1,8 @@
 import { LitElement, html, css } from 'lit'
+import { customElement } from 'lit/decorators.js'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 
+@customElement('full-layout')
 export class FullLayout extends LitElement {
 	override render() {
 		return html`
@@ -24,8 +26,4 @@ declare global {
 	interface HTMLElementTagNameMap {
 		'full-layout': FullLayout;
 	}
-}
-
-if (!customElements.get('full-layout')) {
-	customElements.define('full-layout', FullLayout)
 }
