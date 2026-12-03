@@ -38,9 +38,6 @@ export class SiteFooter extends LitElement {
 							<span class="sr-only">${msg('Seelen-Stimme – zur Startseite')}</span>
 							<img class="h-16 w-auto" src=${Logo} alt="Seelen-Stimme" width="192" height="80" loading="lazy" />
 						</app-link>
-						<p class="mt-3 max-w-md text-sm/6 text-gray-600">
-							${msg('Mediale Begleitung & 1:1-Ausbildungen · Online')}
-						</p>
 					</div>
 
 					<div class="mt-8 flex justify-center gap-x-4 sm:gap-x-5">
