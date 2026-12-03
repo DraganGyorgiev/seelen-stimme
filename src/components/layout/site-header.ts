@@ -19,7 +19,7 @@ export class SiteHeader extends LitElement {
 	}
 
 	private readonly onKeyDown = (event: KeyboardEvent) => {
-		if(event.key === 'Escape') this.isMenuOpen = false
+		if (event.key === 'Escape') this.isMenuOpen = false
 	}
 
 	override connectedCallback() {
@@ -39,18 +39,19 @@ export class SiteHeader extends LitElement {
 			{ label: msg('Home'), route: '/' },
 			{ label: msg('Über mich'), route: '/about' },
 			{ label: msg('Leistungen'), route: '/services' },
+			{ label: msg('Ausbildungen'), route: '/trainings' },
 			{ label: msg('FAQ'), route: '/faq' },
 			{ label: msg('Kontakt'), route: '/contact' },
 		]
 
 		return html`
-			<header class="shadow-sm sticky inset-x-0 top-0 z-50 bg-white">
+			<header class="sticky inset-x-0 top-0 z-50 bg-white shadow-sm">
 				<nav class="flex items-center justify-between p-5 lg:px-5 lg:py-5" aria-label=${msg('Hauptnavigation')}>
 					<div class="flex flex-1">
 						<app-link to="/" variant="logo">
 							<span class="sr-only">${msg('Seelen-Stimme – zur Startseite')}</span>
 							<img
-								class="xl:h-25 h-18 w-auto pr-3"
+								class="h-18 w-auto pr-3 xl:h-25"
 								src=${Logo}
 								alt="Seelen-Stimme"
 								width="240"
@@ -74,15 +75,16 @@ export class SiteHeader extends LitElement {
 						</button>
 					</div>
 
-					<div class="hidden items-center gap-x-6 lg:flex">
+					<div class="hidden items-center lg:flex lg:gap-x-5 xl:gap-x-6">
 						${pages.map(
 							(page) => html`
 								<app-link
 									to=${page.route}
+									class="box-border px-1 pt-1 pb-2 text-lg font-medium whitespace-nowrap xl:text-xl"
 									.active=${this.currentPath === page.route}
-									class="py-2 text-xl px-1 pt-1 box-border font-medium"
-									>${page.label}</app-link
 								>
+									${page.label}
+								</app-link>
 							`,
 						)}
 
@@ -90,7 +92,13 @@ export class SiteHeader extends LitElement {
 					</div>
 				</nav>
 
-				<div id="mobile-menu" class="lg:hidden ${this.isMenuOpen ? '' : 'hidden'}" role="dialog" aria-modal="true" aria-label=${msg('Menü')}>
+				<div
+					id="mobile-menu"
+					class="lg:hidden ${this.isMenuOpen ? '' : 'hidden'}"
+					role="dialog"
+					aria-modal="true"
+					aria-label=${msg('Menü')}
+				>
 					<div class="fixed inset-0 z-10 bg-black/20" @click=${() => (this.isMenuOpen = false)}></div>
 
 					<div class="fixed inset-y-0 right-0 z-20 w-full max-w-sm overflow-y-auto bg-white px-6 py-6 ring-1 ring-gray-900/10">
@@ -118,7 +126,7 @@ export class SiteHeader extends LitElement {
 									<app-link
 										to=${page.route}
 										.active=${this.currentPath === page.route}
-										class="block text-lg py-2 font-medium"
+										class="block py-2 text-lg font-medium"
 										@click=${() => (this.isMenuOpen = false)}
 									>
 										${page.label}
@@ -151,6 +159,6 @@ export class SiteHeader extends LitElement {
 
 declare global {
 	interface HTMLElementTagNameMap {
-		'site-header': SiteHeader;
+		'site-header': SiteHeader
 	}
 }

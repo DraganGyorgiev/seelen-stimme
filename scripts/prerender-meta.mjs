@@ -7,40 +7,44 @@ const distDir = join(projectRoot, 'dist')
 const siteOrigin = 'https://seelen-stimme.at'
 
 const localeTags = { de: 'de_AT', en: 'en_GB' }
+const permanentRedirects = [
+	['/gallery', '/services'],
+	['/en/gallery', '/en/services'],
+]
 
 /**
- * Titles and descriptions are applied by the app at runtime, which crawlers that do not execute
- * JavaScript never see -- social scrapers in particular. This writes a real HTML file per route with
- * those tags already in place, so a shared link previews correctly. The SPA still boots and takes over.
+- Titles and descriptions are applied by the app at runtime, which crawlers that do not execute
+- JavaScript never see -- social scrapers in particular. This writes a real HTML file per route with
+- those tags already in place, so a shared link previews correctly. The SPA still boots and takes over.
  */
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'warn' })
 
 try {
 	const { getPageMeta } = await vite.ssrLoadModule('/src/router/page-meta.ts')
 	const { localizedPath } = await vite.ssrLoadModule('/src/i18n/locale.ts')
-
+	
 	const germanMeta = getPageMeta()
 	const english = await loadEnglishTranslations()
 	const template = await readFile(join(distDir, 'index.html'), 'utf8')
-
+	
 	const routes = []
 	const untranslated = new Set()
-
-	for(const [path, meta] of Object.entries(germanMeta)) {
-		for(const locale of ['de', 'en']) {
+	
+	for (const [path, meta] of Object.entries(germanMeta)) {
+		for (const locale of ['de', 'en']) {
 			const title = translate(meta.title, locale, english, untranslated)
 			const description = translate(meta.description, locale, english, untranslated)
 			const routePath = localizedPath(path, locale)
 			const url = `${siteOrigin}${routePath}`
-
+			
 			await writePage(routePath, render(template, { locale, title, description, url, path, localizedPath }))
 			routes.push(routePath)
 		}
 	}
-
+	
 	await writeRedirects(routes)
-
-	for(const source of untranslated) console.warn(`No English translation for: ${source.slice(0, 70)}`)
+	
+	for (const source of untranslated) console.warn(`No English translation for: ${source.slice(0, 70)}`)
 	console.log(`Prerendered ${routes.length} pages with per-route metadata.`)
 } finally {
 	await vite.close()
@@ -53,27 +57,29 @@ async function loadEnglishTranslations() {
 }
 
 function translate(germanText, locale, english, untranslated) {
-	if(locale === 'de') return germanText
-
+	if (locale === 'de') return germanText
+	
 	const translated = english.get(germanText)
-	if(translated === undefined) untranslated.add(germanText)
+	if (translated === undefined) untranslated.add(germanText)
 	return translated ?? germanText
 }
 
 function render(template, { locale, title, description, url, path, localizedPath }) {
+	const deUrl = `${siteOrigin}${localizedPath(path, 'de')}`
+	const enUrl = `${siteOrigin}${localizedPath(path, 'en')}`
 	const alternates = [
-		`<link rel="alternate" hreflang="de" href="${siteOrigin}${path}" />`,
-		`<link rel="alternate" hreflang="en" href="${siteOrigin}${localizedPath(path, 'en')}" />`,
-		`<link rel="alternate" hreflang="x-default" href="${siteOrigin}${path}" />`,
+		`<link rel="alternate" hreflang="de" href="${deUrl}" />`,
+		`<link rel="alternate" hreflang="en" href="${enUrl}" />`,
+		`<link rel="alternate" hreflang="x-default" href="${deUrl}" />`,
 	].join('\n    ')
-
+	
 	let html = template
 		.replace(/<html lang="[^"]*"/, `<html lang="${locale}"`)
 		.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeText(title)}</title>`)
 		.replace(/(<link rel="canonical"[^>]*href=)"[^"]*"/, `$1"${url}"`)
 		.replace('</head>', `  ${alternates}\n  </head>`)
-
-	for(const [selector, value] of [
+	
+	for (const [selector, value] of [
 		['name="description"', description],
 		['property="og:title"', title],
 		['property="og:description"', description],
@@ -82,7 +88,7 @@ function render(template, { locale, title, description, url, path, localizedPath
 	]) {
 		html = replaceMetaContent(html, selector, value)
 	}
-
+	
 	return html
 }
 
@@ -95,17 +101,19 @@ function replaceMetaContent(html, selector, value) {
 }
 
 /**
- * Point each route at its prerendered file explicitly rather than relying on the host resolving
- * /services to /services/index.html. The SPA fallback stays last so unknown paths still reach the
- * client-side 404.
+- Permanent 301s must sit above the SPA fallback so /* doesn't swallow them.
+- Point each route at its prerendered file explicitly rather than relying on the host resolving
+- /services to /services/index.html. The SPA fallback stays last so unknown paths still reach the
+- client-side 404.
  */
 async function writeRedirects(routes) {
-	const rules = routes
+	const redirectRules = permanentRedirects.map(([from, to]) => `${from}    ${to}    301`)
+	const rewriteRules = routes
 		.filter((route) => route !== '/')
 		.sort()
 		.map((route) => `${route}    ${route}/index.html    200`)
-
-	const content = [...rules, '/*    /index.html    200', ''].join('\n')
+	
+	const content = [...redirectRules, ...rewriteRules, '/*    /index.html    200', ''].join('\n')
 	await writeFile(join(distDir, '_redirects'), content)
 }
 

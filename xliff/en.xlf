@@ -114,14 +114,6 @@
   <source>Was sagen die Klienten</source>
   <target>What my clients say</target>
 </trans-unit>
-<trans-unit id="h52cf05fff4f692b0">
-  <source>Herzlich willkommen,<x id="0" equiv-text="&lt;br&gt;"/>schön, dass du hier bist.</source>
-  <target>Welcome —<x id="0" equiv-text="&lt;br&gt;"/>I’m so glad you’re here.</target>
-</trans-unit>
-<trans-unit id="sb0d26205dbb5039f">
-  <source>Darüber hinaus biete ich verschiedene spirituelle Begleitungen an, die dich dabei unterstützen können, dich selbst besser zu verstehen, neue Perspektiven zu gewinnen und deinen eigenen Weg mit mehr Vertrauen zu gehen.</source>
-  <target>Alongside that, I offer other forms of spiritual guidance to help you understand yourself better, see things from a new angle, and walk your own path with more confidence.</target>
-</trans-unit>
 <trans-unit id="sa865d8630de09852">
   <source>Stefana Gyorgiev – Spirituelle Begleiterin</source>
   <target>Stefana Gyorgiev – spiritual guide</target>
@@ -250,15 +242,9 @@
   <source>Nachricht senden</source>
   <target>Send message</target>
 </trans-unit>
-<trans-unit id="h140f5737ed301b8f">
-  <source><x id="0" equiv-text="&lt;strong&gt;"/>Hinweis<x id="1" equiv-text="&lt;/strong&gt;"/>: Meine Angebote dienen der spirituellen Begleitung und ersetzen
-										keine medizinische, psychologische oder therapeutische Behandlung. Es werden keine Diagnosen
-										gestellt und keine Heilversprechen gegeben.</source>
-  <target><x id="0" equiv-text="&lt;strong&gt;"/>Please note<x id="1" equiv-text="&lt;/strong&gt;"/>: my work is spiritual guidance. It is not a substitute for medical, psychological or therapeutic treatment, and I do not make diagnoses or promise healing.</target>
-</trans-unit>
 <trans-unit id="s40631610bd91dba0">
-  <source>Neue Anfrage: <x id="0" equiv-text="${service.title}"/></source>
-  <target>New enquiry: <x id="0" equiv-text="${service.title}"/></target>
+  <source>Neue Anfrage: <x id="0" equiv-text="${activeTitle}"/></source>
+  <target>New enquiry: <x id="0" equiv-text="${activeTitle}"/></target>
 </trans-unit>
 <trans-unit id="sd72cac450c159603">
   <source>Vorname</source>
@@ -322,7 +308,7 @@
 </trans-unit>
 <trans-unit id="s8a22dd04b506a647">
   <source>Allgemeine Geschäftsbedingungen</source>
-  <target>Terms and Conditions</target>
+  <target>Terms and conditions</target>
 </trans-unit>
 <trans-unit id="s8dfab11c91defea5">
   <source>1. Geltungsbereich</source>
@@ -395,7 +381,7 @@
 </trans-unit>
 <trans-unit id="s66a8ea9d4609abf8">
   <source>Datenschutzerklärung</source>
-  <target>Privacy Policy</target>
+  <target>Privacy policy</target>
 </trans-unit>
 <trans-unit id="s25b26fa94113c6f0">
   <source>1. Verantwortliche Stelle</source>
@@ -549,12 +535,6 @@
   <source>Direkt über WhatsApp schreiben</source>
   <target>Message me on WhatsApp</target>
 </trans-unit>
-<trans-unit id="h926d1ccd78972b4e">
-  <source><x id="0" equiv-text="&lt;strong&gt;"/>Wichtiger Hinweis zur Terminabsage:<x id="1" equiv-text="&lt;/strong&gt;"/> Gebuchte Termine sind verbindlich.
-										Sollten Sie einen vereinbarten Termin nicht wahrnehmen und nicht mindestens 24 Stunden vorher
-										absagen, wird der volle Preis der gebuchten Leistung als Ausfallgebühr in Rechnung gestellt.</source>
-  <target><x id="0" equiv-text="&lt;strong&gt;"/>Important note on cancellations:<x id="1" equiv-text="&lt;/strong&gt;"/> booked appointments are binding. If you do not attend an agreed appointment and have not cancelled at least 24 hours beforehand, the full price of the booked service will be charged as a cancellation fee.</target>
-</trans-unit>
 <trans-unit id="h0e187cf8da088fd0">
   <source><x id="0" equiv-text="&lt;strong&gt;"/>Wichtiger Hinweis zur Terminabsage:<x id="1" equiv-text="&lt;/strong&gt;"/> Gebuchte Termine sind verbindlich.
 									Sollten Sie einen vereinbarten Termin nicht wahrnehmen und nicht mindestens 24 Stunden vorher
@@ -600,11 +580,11 @@
 <trans-unit id="h23898625cea252ba">
   <source>Diese Allgemeinen Geschäftsbedingungen gelten für alle Dienstleistungen von
 									<x id="0" equiv-text="&lt;strong&gt;"/>Seelen-Stimme<x id="1" equiv-text="&lt;/strong&gt;"/>.</source>
-  <target>These Terms and Conditions apply to all services provided by <x id="0" equiv-text="&lt;strong&gt;"/>Seelen-Stimme<x id="1" equiv-text="&lt;/strong&gt;"/>.</target>
+  <target>These terms and conditions apply to all services provided by <x id="0" equiv-text="&lt;strong&gt;"/>Seelen-Stimme<x id="1" equiv-text="&lt;/strong&gt;"/>.</target>
 </trans-unit>
 <trans-unit id="sd8be9f23f7ff3402">
   <source>Über mich – Seelen-Stimme</source>
-  <target>About me – Seelen-Stimme</target>
+  <target>About Me – Seelen-Stimme</target>
 </trans-unit>
 <trans-unit id="sb7cae6916b25101e">
   <source>Leistungen – Seelen-Stimme</source>
@@ -632,7 +612,7 @@
 </trans-unit>
 <trans-unit id="s1bbaca7310fea3e4">
   <source>Seite nicht gefunden – Seelen-Stimme</source>
-  <target>Page not found – Seelen-Stimme</target>
+  <target>Page Not Found – Seelen-Stimme</target>
 </trans-unit>
 <trans-unit id="sf32ec7199cf4745b">
   <source>FAQ</source>
@@ -684,14 +664,6 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
   <source>Die Sitzungen finden auf Deutsch oder auf Englisch statt. Sag mir bei der Terminanfrage einfach, was dir lieber ist.</source>
   <target>Sessions are held in German or in English. Just tell me which you would prefer when you request an appointment.</target>
 </trans-unit>
-<trans-unit id="sb8221bf9b9459fee">
-  <source>Durch die vielen intensiven Jenseitskontakte, die ich bisher herstellen durfte, habe ich tiefe Einblicke in die Geistige Welt gewonnen. Heute schlage ich ein neues Kapitel auf: Ich möchte dieses wertvolle Wissen von Herzen weitergeben und dir in herausfordernden Lebensphasen eine helfende Hand reichen, damit du wieder in deine eigene Kraft findest.</source>
-  <target>Through the many profound spirit connections I have been privileged to facilitate, I have gained deep insights into the spirit world. Today, I am opening a new chapter: I want to share this valuable knowledge from the heart and offer you a helping hand during challenging phases of life, so you can reconnect with your own inner strength.</target>
-</trans-unit>
-<trans-unit id="s88d1d1cec973e394">
-  <source>Jede Begegnung ist so individuell wie du selbst. Mir ist es eine Herzensangelegenheit, dir auf Augenhöhe zu begegnen und einen Raum zu schaffen, in dem du dich sicher, verstanden und vollkommen angenommen fühlst.</source>
-  <target>Every encounter is as unique as you are. It is close to my heart to meet you as an equal and create a space where you feel safe, understood, and completely accepted.</target>
-</trans-unit>
 <trans-unit id="s509812c645980942">
   <source>Energieheilung</source>
   <target>Energy Healing</target>
@@ -702,7 +674,7 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
 </trans-unit>
 <trans-unit id="sdfe1161c6fee50fa">
   <source>Bei der Energieheilung wird dein energetisches Gleichgewicht sanft harmonisiert, um innere Blockaden zu lösen und deine Selbstheilungskräfte zu aktivieren.</source>
-  <target>During an energy healing session, your energetic balance is gently harmonized to release inner blockages and activate your natural self-healing abilities.</target>
+  <target>During an energy healing session, your energetic balance is gently harmonised to release inner blockages and activate your natural self-healing abilities.</target>
 </trans-unit>
 <trans-unit id="sdbfc8fb2bd599c1a">
   <source>ab 75 EUR</source>
@@ -724,12 +696,6 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
   <source>Schreib mir unverbindlich über das Kontaktformular oder direkt per WhatsApp – gemeinsam schauen wir, wie ich dich am besten begleiten kann.</source>
   <target>Send me a no-obligation message via the contact form or directly on WhatsApp – together we’ll see how I can best support you.</target>
 </trans-unit>
-<trans-unit id="h88b5a33a812470bd">
-  <source>Mein Name ist <x id="0" equiv-text="&lt;strong&gt;"/>Stefana Gyorgiev<x id="1" equiv-text="&lt;/strong&gt;"/> und ich begleite Menschen auf ihrem
-								spirituellen Weg – mit medialer Wahrnehmung, Einfühlungsvermögen und viel Respekt für deine
-								persönliche Situation.</source>
-  <target>My name is <x id="0" equiv-text="&lt;strong&gt;"/>Stefana Gyorgiev<x id="1" equiv-text="&lt;/strong&gt;"/>, and I walk alongside people on their spiritual path – with mediumship, empathy, and real respect for wherever you find yourself right now.</target>
-</trans-unit>
 <trans-unit id="s28d4540eb8bddeb8">
   <source>Mehr erfahren</source>
   <target>Learn more</target>
@@ -749,10 +715,6 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
 <trans-unit id="sae432d180eea3ed0">
   <source>Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung – mit Dauer und Preisen.</source>
   <target>Aura readings, mediumship development circle, energy healing and psychic guidance – with times and prices.</target>
-</trans-unit>
-<trans-unit id="se7a0eafeeb08b9ce">
-  <source>Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung oder mediale Beratung – ich melde mich in Kürze bei dir.</source>
-  <target>Send a no-obligation request for an aura reading, the mediumship development circle, energy healing or psychic guidance – I will get back to you shortly.</target>
 </trans-unit>
 <trans-unit id="sab5fb25873e41173">
   <source>Hier findest du Antworten rund um Ablauf, Leistungen und Rahmenbedingungen.</source>
@@ -862,10 +824,6 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
   <source>Alle Fragen im FAQ ansehen</source>
   <target>See all questions in the FAQ</target>
 </trans-unit>
-<trans-unit id="hed32375198090d80">
-  <source>Ich habe die <x id="0" equiv-text="&lt;a href=&quot;${currentLocalePath('/datenschutz')}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-semibold text-teal-700 underline&quot;&gt;"/>Datenschutzerklärung<x id="1" equiv-text="&lt;/a&gt;"/> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.</source>
-  <target>I have read the <x id="0" equiv-text="&lt;a href=&quot;${currentLocalePath('/datenschutz')}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-semibold text-teal-700 underline&quot;&gt;"/>privacy policy<x id="1" equiv-text="&lt;/a&gt;"/> and agree to my details being used to answer this enquiry.</target>
-</trans-unit>
 <trans-unit id="sd9fc7b6a71dbbbfc">
   <source>Über viele Jahre durfte ich zahlreiche berührende Jenseitskontakte begleiten, die mein Vertrauen und meine Verbindung zur Geistigen Welt tief geprägt haben. Heute fließt all diese Erfahrung in ein neues Kapitel ein: Ich begleite Menschen mitten im Leben dabei, Klarheit bei persönlichen Fragen zu gewinnen, energetische Blockaden zu lösen und die eigene Intuition sowie innere Kraft zu stärken.</source>
   <target>Over many years I was privileged to facilitate countless moving spirit contacts, which deeply shaped my trust in and connection with the Spirit World. Today, all of that experience flows into a new chapter: supporting people right in the midst of life to find clarity on personal questions, release energetic blockages, and strengthen their own intuition and inner resilience.</target>
@@ -897,6 +855,850 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
 <trans-unit id="s997f0b5c20dd38b6">
   <source>Allgemeine Geschäftsbedingungen für Sitzungen: Leistungsumfang, Terminvereinbarung, Stornofristen, Zahlung und Haftung.</source>
   <target>Terms and conditions for sessions: what is included, booking, cancellation, payment and liability.</target>
+</trans-unit>
+<trans-unit id="s9ed1f863e654e81a">
+  <source>Mediale Begleitung &amp; 1:1-Ausbildungen · Online</source>
+  <target>Spiritual guidance and 1:1 training · Online</target>
+</trans-unit>
+<trans-unit id="s8dc8e345d544bbe9">
+  <source>Seelen-Stimme auf Instagram</source>
+  <target>Seelen-Stimme on Instagram</target>
+</trans-unit>
+<trans-unit id="s69815939b75eece1">
+  <source>Seelen-Stimme auf Google Maps ansehen</source>
+  <target>View Seelen-Stimme on Google Maps</target>
+</trans-unit>
+<trans-unit id="sb049f12fb8de9881">
+  <source>Nachricht über das Kontaktformular senden</source>
+  <target>Send a message via the contact form</target>
+</trans-unit>
+<trans-unit id="s7072ec356efa33f5">
+  <source>Seitennavigation</source>
+  <target>Site navigation</target>
+</trans-unit>
+<trans-unit id="s48e5fb7bd464a420">
+  <source>Ausbildungen</source>
+  <target>Training</target>
+</trans-unit>
+<trans-unit id="s4bff8b0bf0156477">
+  <source>Kostenloses Kennenlerngespräch (Mediale Ausbildung)</source>
+  <target>Free introductory call (Mediumship Training)</target>
+</trans-unit>
+<trans-unit id="sd2762e409d8da318">
+  <source>0 EUR (Kostenloses Kennenlerngespräch)</source>
+  <target>0 EUR (Free introductory call)</target>
+</trans-unit>
+<trans-unit id="s04af3d2af7f64ca4">
+  <source>Aquarell-Illustration zweier Personen im vertrauensvollen 1:1-Gespräch mit warmem Licht</source>
+  <target>Watercolour illustration of two people seated in a trusting 1:1 conversation surrounded by warm light</target>
+</trans-unit>
+<trans-unit id="sb560518752aad7ac">
+  <source>100 % persönlicher 1:1-Einzelunterricht · Online · Mit Zertifikat</source>
+  <target>100% personal 1:1 tuition · Online · Certified</target>
+</trans-unit>
+<trans-unit id="s900d0696c8e67646">
+  <source>Mediale Ausbildung im 1:1-Einzelunterricht</source>
+  <target>1:1 Mediumship Training</target>
+</trans-unit>
+<trans-unit id="s1dc15c840689ebc1">
+  <source>Entfalte und vertiefe deine Hellsinne – für jeden offen, praxisnah und in deinem eigenen Tempo.</source>
+  <target>Awaken and deepen your clairsenses – open to everyone, practical and at your own pace.</target>
+</trans-unit>
+<trans-unit id="sb6f35d61f9b45193">
+  <source>Du spürst, dass da mehr ist als das Sichtbare? Vielleicht stehst du noch ganz am Anfang und möchtest deine Intuition sowie deine Hellsinne entdecken – oder du hast bereits erste Erfahrungen gesammelt und wünschst dir jetzt ein klares Fundament, mehr Sicherheit und tiefe Praxis im Jenseitskontakt sowie in der medialen Arbeit.</source>
+  <target>Do you sense there is more to life than what meets the eye? Perhaps you are right at the beginning and want to discover your intuition and clairsenses – or you already have some experience and now want a clear foundation, greater confidence and deep practical experience in spirit contact and mediumship.</target>
+</trans-unit>
+<trans-unit id="sd0c5e49612365d7c">
+  <source>Kostenloses Kennenlerngespräch vereinbaren</source>
+  <target>Schedule a free introductory call</target>
+</trans-unit>
+<trans-unit id="sacbc6fcc28a784c0">
+  <source>25 Module à 60 Min. (6 oder 12 Monate)</source>
+  <target>25 modules × 60 min (6 or 12 months)</target>
+</trans-unit>
+<trans-unit id="s443d47a7d28713e5">
+  <source>für alle 25 Einzelmodule inkl. Live-Praxis, persönlicher 1:1-Begleitung und Zertifikat</source>
+  <target>for all 25 individual modules incl. live practice, personal 1:1 mentoring and certificate</target>
+</trans-unit>
+<trans-unit id="sc7afd91ff963a24c">
+  <source>Da ich im reinen 1:1-Einzelunterricht arbeite, kann ich immer nur eine begrenzte Anzahl an Ausbildungsplätzen gleichzeitig vergeben.</source>
+  <target>Because I work exclusively in 1:1 tuition, I can only take on a limited number of students at any one time.</target>
+</trans-unit>
+<trans-unit id="sdb2a2a6567e24ddf">
+  <source>2.500 EUR (Einführungsangebot: 2.250 EUR)</source>
+  <target>2,500 EUR (Introductory offer: 2,250 EUR)</target>
+</trans-unit>
+<trans-unit id="s2212ff00f1193660">
+  <source>Für wen ist diese Ausbildung geeignet?</source>
+  <target>Who is this training for?</target>
+</trans-unit>
+<trans-unit id="sc71ac264df7635c6">
+  <source>Diese Ausbildung ist für jeden geeignet, der seinen medialen Weg ehrlich, geerdet und praxisnah gehen möchte:</source>
+  <target>This training is suited to anyone who wants to walk their mediumship path honestly, groundedly and practically:</target>
+</trans-unit>
+<trans-unit id="s6076615c0eb53534">
+  <source>Für Einsteiger</source>
+  <target>For beginners</target>
+</trans-unit>
+<trans-unit id="s76ccd4049dc38c20">
+  <source>Für Fortgeschrittene &amp; Praktizierende</source>
+  <target>For advanced and practising students</target>
+</trans-unit>
+<trans-unit id="s0df722e076ded92c">
+  <source>Für alle, die persönliche Begleitung suchen</source>
+  <target>For anyone seeking personal guidance</target>
+</trans-unit>
+<trans-unit id="s46d5297f13e7af64">
+  <source>Keine anonymen Gruppen, sondern volle Aufmerksamkeit und individuelle Anpassung an dein persönliches Tempo und deine Hellsinne.</source>
+  <target>No anonymous groups – just undivided attention and individual adaptation to your personal pace and clairsenses.</target>
+</trans-unit>
+<trans-unit id="s7f840c957935a4fd">
+  <source>Umfang</source>
+  <target>Scope</target>
+</trans-unit>
+<trans-unit id="sbb8c1ff97c1cf2be">
+  <source>25 Praxis-Module</source>
+  <target>25 practical modules</target>
+</trans-unit>
+<trans-unit id="sa3c9339de23c1752">
+  <source>Format</source>
+  <target>Format</target>
+</trans-unit>
+<trans-unit id="sf45cfdcd5dafe4e8">
+  <source>100 % 1:1 Online</source>
+  <target>100% 1:1 online</target>
+</trans-unit>
+<trans-unit id="s9e1cf39f88954e05">
+  <source>Ausbildungsdauer</source>
+  <target>Duration</target>
+</trans-unit>
+<trans-unit id="s9a3b6aa24913dda4">
+  <source>6 oder 12 Monate</source>
+  <target>6 or 12 months</target>
+</trans-unit>
+<trans-unit id="s960c031e61876e39">
+  <source>Abschluss</source>
+  <target>Completion</target>
+</trans-unit>
+<trans-unit id="sfff0ee6176f02686">
+  <source>Mit Zertifikat</source>
+  <target>Certified</target>
+</trans-unit>
+<trans-unit id="sd439e03c46091b61">
+  <source>Option A: 6 Monate</source>
+  <target>Option A: 6 months</target>
+</trans-unit>
+<trans-unit id="sd211f1b9f2984737">
+  <source>ca. 1 Sitzung pro Woche</source>
+  <target>approx. 1 session per week</target>
+</trans-unit>
+<trans-unit id="s77e215e46a7e5497">
+  <source>Option B: 12 Monate</source>
+  <target>Option B: 12 months</target>
+</trans-unit>
+<trans-unit id="s44ab0cfd33ef10e6">
+  <source>5 Min.</source>
+  <target>5 min</target>
+</trans-unit>
+<trans-unit id="sd87b09ec6823ea34">
+  <source>Ankommen &amp; Rückblick</source>
+  <target>Arrival and review</target>
+</trans-unit>
+<trans-unit id="s40c3b0ff7ed06612">
+  <source>Kurzes Einchecken und Besprechen deiner Erfahrungen aus der Wochenübung.</source>
+  <target>A brief check-in and reflection on your experiences with the weekly practice.</target>
+</trans-unit>
+<trans-unit id="s18a154805b81eddf">
+  <source>15 Min.</source>
+  <target>15 min</target>
+</trans-unit>
+<trans-unit id="sa1d6c1faae4894e2">
+  <source>Theorie-Input</source>
+  <target>Theory input</target>
+</trans-unit>
+<trans-unit id="sfbb0e68f463d7781">
+  <source>Kompaktes, bodenständiges Hintergrundwissen zum jeweiligen Modulthema.</source>
+  <target>Concise, grounded background knowledge for each module topic.</target>
+</trans-unit>
+<trans-unit id="s9a16b09d153050e8">
+  <source>30 Min.</source>
+  <target>30 min</target>
+</trans-unit>
+<trans-unit id="s6100003c6bb315f6">
+  <source>Live-Praxis (2 Runden)</source>
+  <target>Live practice (2 rounds)</target>
+</trans-unit>
+<trans-unit id="sdced67987c90332a">
+  <source>10 Min.</source>
+  <target>10 min</target>
+</trans-unit>
+<trans-unit id="s0cf6b11b9b317de7">
+  <source>Erdung &amp; Wochenaufgabe</source>
+  <target>Grounding and weekly practice</target>
+</trans-unit>
+<trans-unit id="s6048007f30e2140b">
+  <source>Bewusstes Abschließen, Reflexion und eine alltagstaugliche Übung zum Vertiefen.</source>
+  <target>Conscious closing, reflection and an everyday exercise to deepen your skills.</target>
+</trans-unit>
+<trans-unit id="sc51c9e55f91a8bd0">
+  <source>Meine mediale Ausbildung dient der persönlichen und spirituellen Weiterentwicklung sowie der Schulung der eigenen Wahrnehmung. Sie ersetzt keine ärztliche, psychotherapeutische oder medizinische Ausbildung bzw. Behandlung. Es werden keine Diagnosen gestellt und keine Heilversprechen abgegeben.</source>
+  <target>My mediumship training is intended for personal and spiritual development and the cultivation of your own perception. It does not replace medical, psychotherapeutic or healthcare training or treatment. No diagnoses are made and no promises of healing are given.</target>
+</trans-unit>
+<trans-unit id="s1b38c0e01588bfa2">
+  <source>Module 1–5</source>
+  <target>Modules 1–5</target>
+</trans-unit>
+<trans-unit id="sb1c1918391021fb1">
+  <source>Fundament &amp; Energetische Basis</source>
+  <target>Foundation and energetic basis</target>
+</trans-unit>
+<trans-unit id="s9179ad1c2c6d5505">
+  <source>Einführung &amp; Aktivierung der Hellsinne</source>
+  <target>Introduction and activation of the clairsenses</target>
+</trans-unit>
+<trans-unit id="s2e93404bc417177c">
+  <source>Kennenlernen von Hellsehen, Hellhören, Hellfühlen und Hellwissen – und herausfinden, über welchen Kanal deine Wahrnehmung am natürlichsten anspringt.</source>
+  <target>Get to know clairvoyance, clairaudience, clairsentience and claircognizance – and discover which channel your perception responds through most naturally.</target>
+</trans-unit>
+<trans-unit id="sdc928c4daa9fe1df">
+  <source>Erdung, Energetischer Schutz &amp; Ethik-Basis</source>
+  <target>Grounding, energetic protection and ethical foundations</target>
+</trans-unit>
+<trans-unit id="scaa1be2cdb6fd80f">
+  <source>Warum Erdung immer vor dem Schutz steht, wie gesunde Abgrenzung ohne Angst gelingt und welche ethischen Grundsätze jede seriöse Arbeit tragen.</source>
+  <target>Why grounding always comes before protection, how healthy boundaries work without fear, and the core ethical principles behind all reputable mediumship.</target>
+</trans-unit>
+<trans-unit id="sac46edbe0bda459d">
+  <source>Das menschliche Energiefeld (Aura-Wahrnehmung)</source>
+  <target>The human energy field (aura perception)</target>
+</trans-unit>
+<trans-unit id="s7aee4e66ca29391d">
+  <source>Aufbau der Aura verstehen und Energiefelder entspannt über Bauchgefühl, Wärme und innere Stimmungsbilder wahrnehmen.</source>
+  <target>Understand the structure of the aura and perceive energy fields effortlessly through gut feeling, warmth and inner impressions.</target>
+</trans-unit>
+<trans-unit id="s7f9c88b0acdc3a23">
+  <source>Psychometrie – Energie von Gegenständen lesen</source>
+  <target>Psychometry – reading the energy of objects</target>
+</trans-unit>
+<trans-unit id="s26781b67c341a0c6">
+  <source>Über persönliche Gegenstände gespeicherte Stimmungen, Charakterzüge und Geschichten erspüren und erste Eindrücke frei aussprechen.</source>
+  <target>Sense moods, character traits and stories held within personal objects and voice initial impressions freely without guessing.</target>
+</trans-unit>
+<trans-unit id="sf74351d4ddc93719">
+  <source>Module 6–10</source>
+  <target>Modules 6–10</target>
+</trans-unit>
+<trans-unit id="sd223d1dee1199724">
+  <source>Sensitivität &amp; Das Lesen von Energie</source>
+  <target>Sensitivity and reading energy</target>
+</trans-unit>
+<trans-unit id="sdb2f08ea83ac1ec7">
+  <source>Du lernst, strukturierte Aura-Readings zu geben, trainierst Fernwahrnehmung (Remote Viewing), beschäftigst dich mit feinstofflicher Chakra-Wahrnehmung, entschlüsselst deine eigene mediale Bildersprache und festigst klare ethische Grenzen für jede Sitzung.</source>
+  <target>You learn to deliver structured aura readings, train remote viewing, explore subtle chakra perception, decode your own personal symbolic language and establish clear ethical boundaries for every session.</target>
+</trans-unit>
+<trans-unit id="s9efb5316fc9aaa56">
+  <source>Aufbau eines klaren, wertschätzenden Aura-Readings anhand von drei Leitfragen: Stärken, aktuelles Thema und nächster Entwicklungsschritt.</source>
+  <target>Structure a clear, appreciative aura reading around three guiding questions: strengths, current theme and next step in development.</target>
+</trans-unit>
+<trans-unit id="sa1e81556bf4f0dd7">
+  <source>Fernwahrnehmung &amp; Remote Viewing</source>
+  <target>Remote perception and remote viewing</target>
+</trans-unit>
+<trans-unit id="s7ff6bf74e8510e06">
+  <source>Erleben, warum Energie keinen räumlichen Abstand kennt, und unbekannte Räume von ersten groben Eindrücken bis zu feinen Details beschreiben.</source>
+  <target>Experience why energy knows no physical distance, and describe unfamiliar spaces from broad initial impressions down to fine details.</target>
+</trans-unit>
+<trans-unit id="s531bfb659e442506">
+  <source>Chakra-Wahrnehmung &amp; Energetische Balance</source>
+  <target>Chakra perception and energetic balance</target>
+</trans-unit>
+<trans-unit id="s513df742bd8cf93a">
+  <source>Symbole &amp; die eigene mediale Bildersprache</source>
+  <target>Symbols and your personal mediumistic imagery</target>
+</trans-unit>
+<trans-unit id="s5e4b31f0928ae94a">
+  <source>Aufbau deines persönlichen Symbol-Wörterbuchs und Übersetzen innerer Bildwelten in klare, mutmachende Botschaften.</source>
+  <target>Build your personal symbol dictionary and translate inner imagery into clear, encouraging messages.</target>
+</trans-unit>
+<trans-unit id="s8ab552a482274f16">
+  <source>Grenzüberschreitung vs. Ethik im Reading</source>
+  <target>Boundaries vs. ethics in a reading</target>
+</trans-unit>
+<trans-unit id="se380a6c3872e4e6b">
+  <source>Mitfühlend, aber klar in der eigenen Verantwortung bleiben – ohne Entscheidungen abzunehmen oder Gesundheits- und Zukunftsprognosen abzugeben.</source>
+  <target>Remain compassionate while staying clearly within your ethical responsibility – without making decisions for clients or giving health or fatalistic predictions.</target>
+</trans-unit>
+<trans-unit id="s560d4c52f2b4be28">
+  <source>Module 11–15</source>
+  <target>Modules 11–15</target>
+</trans-unit>
+<trans-unit id="s2275985bfdd0d050">
+  <source>Kontaktaufnahme zur Geistigen Welt</source>
+  <target>Connecting with the Spirit World</target>
+</trans-unit>
+<trans-unit id="s9ae9bc1e4d63d14f">
+  <source>Wir tauchen tief in das kraftvolle „Sitting in the Power“ ein. Du begegnest deinem persönlichen Geistführer (Guide), lernst mit ihm im Alltag zusammenzuarbeiten, feinstoffliche Energien sicher zu unterscheiden und behutsam das Tor für deinen Jenseitskontakt zu öffnen – und wieder sauber zu schließen.</source>
+  <target>We dive deeply into the transformative practice of “Sitting in the Power”. You meet your personal spirit guide, learn to collaborate with them in everyday life, reliably distinguish subtle energies and gently open the door to your first spirit contact – and close it cleanly afterwards.</target>
+</trans-unit>
+<trans-unit id="sded441f0f0bda0af">
+  <source>Der „Sitting in the Power“-Zustand</source>
+  <target>The “Sitting in the Power” state</target>
+</trans-unit>
+<trans-unit id="s12a92af51b574580">
+  <source>Die eigene Seelenkraft in ruhiger Meditation ausdehnen und eine stabile, hohe Schwingung aufbauen, ohne etwas zu erzwingen.</source>
+  <target>Expand your soul power in quiet meditation and build a steady, elevated vibration without forcing anything.</target>
+</trans-unit>
+<trans-unit id="sab77ade2e6d37407">
+  <source>Begegnung mit dem Geistführer (Guide)</source>
+  <target>Meeting your spirit guide</target>
+</trans-unit>
+<trans-unit id="sbde8b794a1d3d07e">
+  <source>Zusammenarbeit mit dem Geistführer im Alltag</source>
+  <target>Working with your spirit guide in daily life</target>
+</trans-unit>
+<trans-unit id="s979ae208ae4ce520">
+  <source>Geistige Eindrücke und Bilder in klare, verständliche und alltagstaugliche Orientierungshilfen zu realen Lebensfragen übersetzen.</source>
+  <target>Translate spiritual impressions and images into clear, accessible and practical guidance for real-life questions.</target>
+</trans-unit>
+<trans-unit id="s90f1b06a4f64b2b9">
+  <source>Unterscheidung feinstofflicher Energien</source>
+  <target>Distinguishing subtle energies</target>
+</trans-unit>
+<trans-unit id="s6ca012f153a75bd9">
+  <source>Verschiedene Energien – etwa Mensch, Tier, Geistführer oder hohe lichtvolle Ebenen – in ihrer Qualität, Dichte und Anmutung sicher zuordnen.</source>
+  <target>Accurately identify different energies – such as human, animal, spirit guide or high light frequencies – by their quality, density and feel.</target>
+</trans-unit>
+<trans-unit id="s3d34969d8a2e43b3">
+  <source>Das Tor öffnen – Der erste Jenseitskontakt</source>
+  <target>Opening the door – your first spirit contact</target>
+</trans-unit>
+<trans-unit id="sd82840f88d6f995a">
+  <source>Meilenstein</source>
+  <target>Milestone</target>
+</trans-unit>
+<trans-unit id="sf0e8595ab4a7bbd7">
+  <source>Module 16–20</source>
+  <target>Modules 16–20</target>
+</trans-unit>
+<trans-unit id="s6ec8c611cc1580ec">
+  <source>Evidentielle Jenseitskontakte &amp; Beweisführung</source>
+  <target>Evidential mediumship and evidence gathering</target>
+</trans-unit>
+<trans-unit id="s20d1c8bca1736b01">
+  <source>Evidentielle Medialität – Die Beweiskette</source>
+  <target>Evidential mediumship – building the chain of evidence</target>
+</trans-unit>
+<trans-unit id="s4cc98b3d21cea3fd">
+  <source>Den roten Faden im Jenseitskontakt halten</source>
+  <target>Holding the thread in spirit communication</target>
+</trans-unit>
+<trans-unit id="s419c725121cbf5aa">
+  <source>Module 21–25</source>
+  <target>Modules 21–25</target>
+</trans-unit>
+<trans-unit id="sa0b5828df4b1e109">
+  <source>60 Min. Live-Praxis</source>
+  <target>60 min live practice</target>
+</trans-unit>
+<trans-unit id="sf4abeca50160b6ec">
+  <source>Zertifikat</source>
+  <target>Certificate</target>
+</trans-unit>
+<trans-unit id="s1365d27bec3ba6e2">
+  <source>Unverbindlich über das Formular – oder</source>
+  <target>No-obligation via the form – or</target>
+</trans-unit>
+<trans-unit id="sd3a5760ef4db6513">
+  <source>direkt per WhatsApp &amp; Telefon ↓</source>
+  <target>directly via WhatsApp and phone ↓</target>
+</trans-unit>
+<trans-unit id="s58f79df6e9ead24c">
+  <source>Einzelsitzungen &amp; Zirkel</source>
+  <target>Individual sessions and circle</target>
+</trans-unit>
+<trans-unit id="s981c8cdbe83924b1">
+  <source>Gewünschtes Zeitmodell</source>
+  <target>Preferred pace</target>
+</trans-unit>
+<trans-unit id="sb5c596c06ed839ba">
+  <source>Bitte wähle ein Zeitmodell aus!</source>
+  <target>Please select a pace option!</target>
+</trans-unit>
+<trans-unit id="s54262b4104eb68ed">
+  <source>Noch offen – gerne im Kennenlerngespräch klären</source>
+  <target>Still open – happy to decide during the introductory call</target>
+</trans-unit>
+<trans-unit id="s99ebc5523aa1123d">
+  <source>Wichtige Hinweise:</source>
+  <target>Important notes:</target>
+</trans-unit>
+<trans-unit id="s89187de56dda9857">
+  <source>Terminabsage:</source>
+  <target>Cancellations:</target>
+</trans-unit>
+<trans-unit id="sdbfb8844b93481d2">
+  <source>Deine Anfrage über dieses Formular ist unverbindlich. Erst fest vereinbarte Termine sind verbindlich – falls du einen Termin nicht wahrnehmen kannst, gib mir bitte mindestens 24 Stunden vorher per E-Mail Bescheid, da sonst der volle Preis als Ausfallgebühr verrechnet wird.</source>
+  <target>Your enquiry through this form is non-binding. Only confirmed appointments are binding – if you cannot make a scheduled session, please let me know by email at least 24 hours in advance, otherwise the full fee will be charged as a cancellation fee.</target>
+</trans-unit>
+<trans-unit id="s5cb4d3b36176328b">
+  <source>Spirituelle Begleitung:</source>
+  <target>Spiritual guidance:</target>
+</trans-unit>
+<trans-unit id="s25586b8010433495">
+  <source>Meine Angebote ersetzen keine medizinische, psychologische oder therapeutische Behandlung. Es werden keine Diagnosen gestellt und keine Heilversprechen abgegeben.</source>
+  <target>My services do not replace medical, psychological or therapeutic treatment. No diagnoses are made and no promises of healing are given.</target>
+</trans-unit>
+<trans-unit id="sf26bf5a054afd0ef">
+  <source>Direkter Kontakt</source>
+  <target>Direct contact</target>
+</trans-unit>
+<trans-unit id="sf6664997d38fc2c8">
+  <source>Block <x id="0" equiv-text="${block.number}"/></source>
+  <target>Block <x id="0" equiv-text="${block.number}"/></target>
+</trans-unit>
+<trans-unit id="s0f333b1aa32dcc4e">
+  <source>Module ausblenden</source>
+  <target>Hide modules</target>
+</trans-unit>
+<trans-unit id="s9a7d2e6555b40de6">
+  <source>5 Module ansehen</source>
+  <target>View 5 modules</target>
+</trans-unit>
+<trans-unit id="s6a349a56c0cfa82e">
+  <source>Modul <x id="0" equiv-text="${mod.number}"/>:</source>
+  <target>Module <x id="0" equiv-text="${mod.number}"/>:</target>
+</trans-unit>
+<trans-unit id="s8e3ad2398f84d012">
+  <source>Zertifizierte 1:1-Begleitung</source>
+  <target>Certified 1:1 mentoring</target>
+</trans-unit>
+<trans-unit id="s7ab2fd15163e0f8c">
+  <source>Meine Ausbildungen</source>
+  <target>My training programmes</target>
+</trans-unit>
+<trans-unit id="se99a7a3f8bb89d1e">
+  <source>Entfalte und vertiefe deine eigene mediale Wahrnehmung – persönlich im 1:1-Einzelunterricht begleitet.</source>
+  <target>Awaken and deepen your own mediumistic awareness – personally guided in 1:1 tuition.</target>
+</trans-unit>
+<trans-unit id="s208445cddecc370a">
+  <source>Lehrplan &amp; alle 25 Module</source>
+  <target>Curriculum and all 25 modules</target>
+</trans-unit>
+<trans-unit id="saa0c8f838574963d">
+  <source>Lehrplan &amp; Details ansehen</source>
+  <target>View curriculum and details</target>
+</trans-unit>
+<trans-unit id="sb6cf7708c5644a86">
+  <source>Zertifizierte 1:1-Begleitung · Online</source>
+  <target>Certified 1:1 mentoring · Online</target>
+</trans-unit>
+<trans-unit id="sd2b597f5d09d7a9e">
+  <source>Fundierte mediale Ausbildungen im persönlichen Einzelunterricht – ehrlich, geerdet und ganz auf dein Tempo sowie deine Hellsinne abgestimmt.</source>
+  <target>Grounded mediumship training in personal one-to-one tuition – honest, practical and tailored to your pace and clairsenses.</target>
+</trans-unit>
+<trans-unit id="sfd6162ae48d86ee6">
+  <source>Ausbildungsprogramme</source>
+  <target>Training programmes</target>
+</trans-unit>
+<trans-unit id="s47e5ab344932dd5a">
+  <source>Alle 25 Module ansehen</source>
+  <target>View all 25 modules</target>
+</trans-unit>
+<trans-unit id="s13f86d6a338ff5a6">
+  <source>Ablauf, Dauer &amp; Zertifikat auf einen Blick</source>
+  <target>Structure, duration and certificate at a glance</target>
+</trans-unit>
+<trans-unit id="sd7e0f30a40dee861">
+  <source>Zwei Zeitmodelle – du wählst dein Tempo</source>
+  <target>Two pace options – you choose your rhythm</target>
+</trans-unit>
+<trans-unit id="s5fc20585b8a0d520">
+  <source>100 % persönlicher 1:1-Einzelunterricht online via Zoom oder WhatsApp – angepasst an deinen Alltag.</source>
+  <target>100% personal one-to-one tuition online via Zoom or WhatsApp – adapted to your everyday life.</target>
+</trans-unit>
+<trans-unit id="s355e8fdd7f83e76b">
+  <source>So ist jede 60-Minuten-Einheit aufgebaut</source>
+  <target>How each 60-minute session is structured</target>
+</trans-unit>
+<trans-unit id="s66c086eee2ab064b">
+  <source>Ein klarer, verlässlicher Ablauf sorgt für Ruhe, Sicherheit und viel Raum zum praktischen Üben.</source>
+  <target>A clear, reliable structure creates calm, confidence and ample space for hands-on practice.</target>
+</trans-unit>
+<trans-unit id="s63d62056554cdb4c">
+  <source>Das erwartet dich in den 5 Ausbildungsblöcken (25 Module)</source>
+  <target>What awaits you across the 5 training blocks (25 modules)</target>
+</trans-unit>
+<trans-unit id="sbeb0680c0385eb3c">
+  <source>Klicke auf einen Ausbildungsblock, um alle 5 enthaltenen Einzelmodule im Detail aufzuklappen.</source>
+  <target>Click any training block to expand all 5 individual modules inside.</target>
+</trans-unit>
+<trans-unit id="s2365b83a4092c8b6">
+  <source>Deine Investition</source>
+  <target>Your investment</target>
+</trans-unit>
+<trans-unit id="s4fc88e0345c1abaf">
+  <source>Regulärer Ausbildungspreis:</source>
+  <target>Regular tuition fee:</target>
+</trans-unit>
+<trans-unit id="s69250fc232cabaf7">
+  <source>Lass uns unverbindlich sprechen</source>
+  <target>Let’s talk without obligation</target>
+</trans-unit>
+<trans-unit id="sdd02d058cf0c8440">
+  <source>In einem kostenlosen Kennenlerngespräch schauen wir gemeinsam, wo du gerade stehst, welches Zeitmodell zu dir passt und wann dein Start möglich ist.</source>
+  <target>In a free introductory call, we look together at where you are right now, which pace suits you best and when you can begin.</target>
+</trans-unit>
+<trans-unit id="s43f55017c7baacc7">
+  <source>Ausbildungen – Seelen-Stimme</source>
+  <target>Training – Seelen-Stimme</target>
+</trans-unit>
+<trans-unit id="sf047347b7884cfe9">
+  <source>Zertifizierte mediale Ausbildung im 1:1-Einzelunterricht online: 25 Praxis-Module für Einsteiger &amp; Fortgeschrittene in 6 oder 12 Monaten.</source>
+  <target>Certified 1:1 online mediumship training: 25 practical modules for beginners and advanced students, completed in 6 or 12 months.</target>
+</trans-unit>
+<trans-unit id="s435cc0cc41f68e7a">
+  <source>Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung, mediale Beratung oder Ausbildungen.</source>
+  <target>Send a no-obligation enquiry for an aura reading, mediumship development circle, energy healing, psychic guidance or training.</target>
+</trans-unit>
+<trans-unit id="s59fc9de2a3cafd92">
+  <source>Hallo Stefana, ich interessiere mich für „<x id="0" equiv-text="${serviceTitle}"/>“ und würde gerne einen Termin anfragen.</source>
+  <target>Hello Stefana, I’m interested in “<x id="0" equiv-text="${serviceTitle}"/>” and would like to enquire about an appointment.</target>
+</trans-unit>
+<trans-unit id="sdef2411a4256fdec">
+  <source>Hallo Stefana, ich interessiere mich für dein Angebot und habe eine kurze Frage.</source>
+  <target>Hello Stefana, I’m interested in your services and have a quick question.</target>
+</trans-unit>
+<trans-unit id="sc178ecd678298a49">
+  <source>Gut zu wissen</source>
+  <target>Good to know</target>
+</trans-unit>
+<trans-unit id="sba51c8df7eb7fbc7">
+  <source>Klarheit &amp; neue Energie</source>
+  <target>Clarity and new energy</target>
+</trans-unit>
+<trans-unit id="s3a7bffeedd660c55">
+  <source>Hellsinne selbst entfalten</source>
+  <target>Awaken your clairsenses</target>
+</trans-unit>
+<trans-unit id="s9e8c6686424c02fd">
+  <source>1:1-Ausbildung mit Zertifikat</source>
+  <target>Certified 1:1 training</target>
+</trans-unit>
+<trans-unit id="sb520856f60d4e597">
+  <source>Echte Erfahrungen</source>
+  <target>Real experiences</target>
+</trans-unit>
+<trans-unit id="s939444b1be651c38">
+  <source>Kundenstimmen lesen</source>
+  <target>Read client testimonials</target>
+</trans-unit>
+<trans-unit id="sbd7f3833db011f3e">
+  <source>Mediale Begleitung &amp; 1:1-Ausbildungen</source>
+  <target>Spiritual guidance and 1:1 training</target>
+</trans-unit>
+<trans-unit id="sc3d0aa55811a4550">
+  <source>Klarheit, neue Kraft und Vertrauen auf deinem Seelenweg.</source>
+  <target>Clarity, renewed strength and trust on your soul’s path.</target>
+</trans-unit>
+<trans-unit id="h41c82a5a7e86e0d3">
+  <source>Schön, dass du hier bist. Ich bin <x id="0" equiv-text="&lt;strong&gt;"/>Stefana Gyorgiev<x id="1" equiv-text="&lt;/strong&gt;"/> und begleite dich einfühlsam,
+										bodenständig und auf Augenhöhe – bei persönlichen Lebensfragen, energetischer Balance und der
+										Entfaltung deiner eigenen Hellsinne.</source>
+  <target>I’m so glad you’re here. I’m <x id="0" equiv-text="&lt;strong&gt;"/>Stefana Gyorgiev<x id="1" equiv-text="&lt;/strong&gt;"/>, and I support you with warmth, groundedness and genuine respect – whether with personal life questions, energetic balance or awakening your own clairsenses.</target>
+</trans-unit>
+<trans-unit id="s88622002a92dc820">
+  <source>Aus der Erfahrung vieler berührender Jenseitskontakte und medialer Sitzungen biete ich dir einen geschützten Raum, in dem du dich sicher, verstanden und vollkommen angenommen fühlst.</source>
+  <target>Drawing on the experience of many moving spirit contacts and intuitive sessions, I offer you a safe space where you feel supported, understood and completely accepted.</target>
+</trans-unit>
+<trans-unit id="sb5c991666916908b">
+  <source>Mehr über mich</source>
+  <target>More about me</target>
+</trans-unit>
+<trans-unit id="s42b7ff3d4e309934">
+  <source>Mehr über meinen Weg erfahren</source>
+  <target>Learn more about my story</target>
+</trans-unit>
+<trans-unit id="s77f63a0c5fd5efb4">
+  <source>Es hat alles gestimmt – einfach magisch &amp; berührend.</source>
+  <target>Every bit of it fitted – simply magical and moving.</target>
+</trans-unit>
+<trans-unit id="s4a31dbfd2d42b71f">
+  <source>Stimmen lesen</source>
+  <target>Read reviews</target>
+</trans-unit>
+<trans-unit id="s41a41b106185809b">
+  <source>Was bewegt dich gerade?</source>
+  <target>What brings you here today?</target>
+</trans-unit>
+<trans-unit id="s237ddad8cfd8056c">
+  <source>Kontakt &amp; Terminanfrage</source>
+  <target>Contact and booking</target>
+</trans-unit>
+<trans-unit id="h99c4d927d230bf50">
+  <source>Ich habe die
+											<x id="0" equiv-text="&lt;a href=&quot;${currentLocalePath('/datenschutz')}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-semibold text-teal-700 underline&quot;&gt;"/>Datenschutzerklärung<x id="1" equiv-text="&lt;/a&gt;"/>
+											gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.</source>
+  <target>I have read the <x id="0" equiv-text="&lt;a href=&quot;${currentLocalePath('/datenschutz')}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-semibold text-teal-700 underline&quot;&gt;"/>privacy policy<x id="1" equiv-text="&lt;/a&gt;"/> and agree to my details being used to answer this enquiry.</target>
+</trans-unit>
+<trans-unit id="s4794cecc2f9bf73f">
+  <source>Einzelsitzungen &amp; Übungszirkel</source>
+  <target>Individual sessions and development circle</target>
+</trans-unit>
+<trans-unit id="s72d2d7cd2312d80c">
+  <source>Leistungen durchblättern</source>
+  <target>Browse services</target>
+</trans-unit>
+<trans-unit id="s6a6c401cb5504a98">
+  <source>Zu <x id="0" equiv-text="${service.title}"/> scrollen</source>
+  <target>Scroll to <x id="0" equiv-text="${service.title}"/></target>
+</trans-unit>
+<trans-unit id="se975118027550b0d">
+  <source>Direkt zu einer Leistung springen</source>
+  <target>Jump directly to a service</target>
+</trans-unit>
+<trans-unit id="s32ab92190fc4e3d7">
+  <source>Kindheit &amp; Ursprung</source>
+  <target>Childhood and beginnings</target>
+</trans-unit>
+<trans-unit id="sf2d4386a8b1edf27">
+  <source>Zeichen &amp; Entfaltung</source>
+  <target>Signs and awakening</target>
+</trans-unit>
+<trans-unit id="s60cb89599fec2bc3">
+  <source>Ausbildung &amp; innerer Weg</source>
+  <target>Training and inner journey</target>
+</trans-unit>
+<trans-unit id="sf2085153372d194a">
+  <source>Auf Augenhöhe</source>
+  <target>On equal footing</target>
+</trans-unit>
+<trans-unit id="sd3b3099619becb1f">
+  <source>Ehrlich, geerdet &amp; herzlich</source>
+  <target>Honest, grounded and warm</target>
+</trans-unit>
+<trans-unit id="s186adca23332550f">
+  <source>Geschützter Raum</source>
+  <target>Safe space</target>
+</trans-unit>
+<trans-unit id="s34e4c5d64ebbe10c">
+  <source>100 % vertraulich &amp; wertfrei</source>
+  <target>100% confidential and non-judgemental</target>
+</trans-unit>
+<trans-unit id="s780b97001bda1357">
+  <source>Wissen weitergeben</source>
+  <target>Sharing knowledge</target>
+</trans-unit>
+<trans-unit id="sca61922d0ce7510b">
+  <source>Sitzungen &amp; 1:1-Ausbildung</source>
+  <target>Sessions and 1:1 training</target>
+</trans-unit>
+<trans-unit id="s4a21a51d6f10f994">
+  <source>Jede Begegnung ist so individuell wie du selbst – ein Raum, in dem du dich sicher, verstanden und angenommen fühlst.</source>
+  <target>Every encounter is as unique as you are – a space where you feel safe, understood and completely accepted.</target>
+</trans-unit>
+<trans-unit id="sf5802e04c543c93c">
+  <source>Stefana Gyorgiev · Mein Weg</source>
+  <target>Stefana Gyorgiev · My path</target>
+</trans-unit>
+<trans-unit id="sc7e7304b4dba90b3">
+  <source>Heute · Ein neues Kapitel</source>
+  <target>Today · A new chapter</target>
+</trans-unit>
+<trans-unit id="s83f68b4402f70295">
+  <source>Oder entdecke meine zertifizierte 1:1-Ausbildung</source>
+  <target>Or explore my certified 1:1 training</target>
+</trans-unit>
+<trans-unit id="s3a49e71870a1324f">
+  <source>In meiner zertifizierten 25-teiligen Einzelausbildung hole ich dich genau dort ab, wo du geradestehst – egal ob Einsteiger oder Fortgeschrittener. Im persönlichen 1:1-Unterricht via Zoom oder WhatsApp entwickeln wir deine Wahrnehmung, sichere Jenseitskontakte und ethische Praxis Schritt für Schritt – für dein persönliches Wachstum oder die Begleitung anderer Menschen.</source>
+  <target>In my certified 25-module 1:1 training, I meet you right where you are – whether you are a complete beginner or already experienced. Through personal one-to-one tuition via Zoom or WhatsApp, we develop your awareness, confident spirit contact and ethical practice step by step – for your own personal growth or for supporting others.</target>
+</trans-unit>
+<trans-unit id="sb359c78ace05e836">
+  <source>In meiner zertifizierten medialen Einzelausbildung hole ich dich genau dort ab, wo du geradestehst. Durch den persönlichen 1:1-Einzelunterricht via Zoom oder WhatsApp richtet sich die Ausbildung an jeden – ganz egal, ob Neuling, feinfühliger Suchender oder bereits Fortgeschrittener, der seine Wahrnehmung schärfen und professionalisieren möchte – ob für dein eigenes persönliches Wachstum im Alltag oder für die Begleitung anderer Menschen.</source>
+  <target>In my certified 1:1 mediumship training, I meet you right where you are. Through personal one-to-one tuition via Zoom or WhatsApp, the training is open to everyone – whether you are a newcomer, a sensitive seeker, or already experienced and looking to sharpen and professionalise your perception – whether for your own personal growth in everyday life or for supporting others.</target>
+</trans-unit>
+<trans-unit id="s91f16e10d4a9b908">
+  <source>2.500 €</source>
+  <target>2,500 €</target>
+</trans-unit>
+<trans-unit id="s83d8d3c1355601c2">
+  <source>Besonderes Einführungsangebot</source>
+  <target>Special introductory offer</target>
+</trans-unit>
+<trans-unit id="s50132df3f5f65f98">
+  <source>2.250 €</source>
+  <target>2,250 €</target>
+</trans-unit>
+<trans-unit id="s6e824cc6af49ff05">
+  <source>10 % Rabatt – du sparst 250 €</source>
+  <target>10% off – save 250 €</target>
+</trans-unit>
+<trans-unit id="s6f8ca6c3d1c97b8e">
+  <source>Die ersten 3 Anmeldungen erhalten 10 % Rabatt! Damit sicherst du dir die komplette 1:1-Ausbildung zum Einführungspreis von nur 2.250 € (du sparst 250 €).</source>
+  <target>The first 3 enrolments receive 10% off! Secure the complete 1:1 training at the introductory price of just 2,250 € (you save 250 €).</target>
+</trans-unit>
+<trans-unit id="sbf7e03492dbf0681">
+  <source>Du hast noch keine Vorkenntnisse? Kein Problem – wir bauen deine Wahrnehmung Schritt für Schritt und leicht verständlich auf.</source>
+  <target>No prior experience? No problem at all – we build your awareness step by step in a clear, easy-to-follow way.</target>
+</trans-unit>
+<trans-unit id="scef41ff9de0a2605">
+  <source>Du bringst schon Vorwissen oder erste Erfahrungen mit? Im 1:1-Unterricht vertiefen wir gezielt Beweisführung, inneren Fokus, Abgrenzung und Sitzungssicherheit.</source>
+  <target>Already bringing prior knowledge or initial experience? In 1:1 sessions we specifically deepen evidential mediumship, inner focus, healthy boundaries and session confidence.</target>
+</trans-unit>
+<trans-unit id="sd50a58d334bb3b5d">
+  <source>25 aufeinander aufbauende, praxisorientierte Module (jeweils 60 Minuten).</source>
+  <target>25 progressive, practice-focused modules (60 minutes each).</target>
+</trans-unit>
+<trans-unit id="s967f164c0e6580b6">
+  <source>100 % persönlicher 1:1-Einzelunterricht online via Zoom oder WhatsApp.</source>
+  <target>100% personal one-to-one tuition online via Zoom or WhatsApp.</target>
+</trans-unit>
+<trans-unit id="s7bc93e240ab47201">
+  <source>Wähle flexibel zwischen Option A (6 Monate) oder Option B (12 Monate).</source>
+  <target>Choose flexibly between Option A (6 months) or Option B (12 months).</target>
+</trans-unit>
+<trans-unit id="s6aa94a7270f352f5">
+  <source>Offizielles Ausbildungszertifikat nach allen 25 Modulen &amp; begleitetem Abschluss-Jenseitskontakt.</source>
+  <target>Official training certificate after completing all 25 modules and your guided final spirit contact.</target>
+</trans-unit>
+<trans-unit id="sb0f5e6750313addd">
+  <source>Nach erfolgreichem Abschluss aller 25 Module und deines begleiteten Abschluss-Jenseitskontakts erhältst du dein offizielles Ausbildungszertifikat, das deine mediale Ausbildung bestätigt.</source>
+  <target>Upon successfully completing all 25 modules and your final guided spirit contact, you will receive your official training certificate confirming your mediumship training.</target>
+</trans-unit>
+<trans-unit id="s5c151433b17311ac">
+  <source>In der Regel 1 Sitzung pro Woche inkl. kleinem Puffer für Urlaub oder Pausen.</source>
+  <target>Typically 1 session per week, including a small buffer for holidays or breaks.</target>
+</trans-unit>
+<trans-unit id="s9d4ef7fc31f94795">
+  <source>entspannter Rhythmus</source>
+  <target>relaxed pace</target>
+</trans-unit>
+<trans-unit id="sba0f4c10cba51daf">
+  <source>Mit entspanntem Rhythmus und viel Raum zum Integrieren zwischen den Sitzungen.</source>
+  <target>At a relaxed pace with plenty of space for integration between sessions.</target>
+</trans-unit>
+<trans-unit id="s1a23d1b28bac4ac1">
+  <source>Praktisches Üben im geschützten 1:1-Rahmen – mit gezielten Wahrnehmungs-, Reading- und Jenseitskontakt-Übungen.</source>
+  <target>Hands-on practice in a safe 1:1 setting – with focused perception, reading and spirit-contact exercises.</target>
+</trans-unit>
+<trans-unit id="s11d9dcc7b158b638">
+  <source>Besonderheit in Modul 24: Für deinen begleiteten Abschluss-Jenseitskontakt inklusive ausführlichem Mentoring-Feedback sind volle 60 Minuten Praxis eingeplant.</source>
+  <target>Special format in Module 24: a full 60 minutes of practice is dedicated to your guided final spirit contact, including detailed mentoring feedback.</target>
+</trans-unit>
+<trans-unit id="s0d8c08b224bdf611">
+  <source>Wir aktivieren und überprüfen deine Hellsinne (Hellsehen, Hellhören, Hellfühlen, Hellwissen), üben sanften energetischen Schutz und Erdung, erspüren das menschliche Energiefeld (Aura), trainieren fokussierte Konzentration (inklusive theoretischer Einführung in Bewusstseinszustände und Trance) und lesen erste Energien über Gegenstände (Psychometrie).</source>
+  <target>We activate and explore your clairsenses (clairvoyance, clairaudience, clairsentience, claircognizance), practise gentle energetic protection and grounding, sense the human energy field (aura), train focused concentration (including a theoretical introduction to states of consciousness and trance) and read initial energies through objects (psychometry).</target>
+</trans-unit>
+<trans-unit id="s72933a7c2b543a27">
+  <source>Fokussierte Konzentration &amp; Bewusstseinszustände</source>
+  <target>Focused concentration and states of consciousness</target>
+</trans-unit>
+<trans-unit id="sf773936f3f2e0535">
+  <source>Innere Stille und fokussierten Empfangsmodus trainieren – inklusive theoretischer Einführung in Bewusstseinszustände und Trance.</source>
+  <target>Train inner stillness and a focused receptive state – including a theoretical introduction to states of consciousness and trance.</target>
+</trans-unit>
+<trans-unit id="sd49be6b5161a609b">
+  <source>Strukturiertes Aura-Reading</source>
+  <target>Structured aura reading</target>
+</trans-unit>
+<trans-unit id="s93055f4468ff9ffa">
+  <source>Die sieben Hauptchakren und ihre Lebensthemen feinstofflich wahrnehmen und sanfte, alltagstaugliche Impulse ohne Diagnosen ableiten.</source>
+  <target>Subtly perceive the seven main chakras and their life themes, and derive gentle, practical insights without making diagnoses.</target>
+</trans-unit>
+<trans-unit id="s961fecc1810aa76d">
+  <source>Die subtile Signatur deines persönlichen Geistführers kennenlernen und echte geistige Impulse zuverlässig von eigenem Wunschdenken unterscheiden.</source>
+  <target>Get to know the subtle signature of your personal spirit guide and reliably distinguish genuine spiritual impressions from wishful thinking.</target>
+</trans-unit>
+<trans-unit id="s0715c09a04e61960">
+  <source>Behutsamer Ablauf eines Jenseitskontakts: Präsenz einladen, erste Eindrücke wahrnehmen, dankbar verabschieden und das Energiefeld wieder sauber schließen.</source>
+  <target>Mindful structure of a spirit contact: inviting a presence, perceiving initial impressions, saying a grateful farewell and cleanly closing your energy field again.</target>
+</trans-unit>
+<trans-unit id="s5819896fb175e719">
+  <source>Hier wird deine Arbeit greifbar und klar: Du übst, eindeutige Beweise aus der Geistigen Welt zu empfangen, den roten Faden auch bei Unsicherheit ruhig zu halten, tröstende und stärkende Botschaften liebevoll zu überbringen, mehrere Kontakte sauber zu trennen und über inspiriertes (mediales) Schreiben in den Fluss zu kommen.</source>
+  <target>Here your work becomes tangible and clear: you practise receiving unmistakable evidence from the Spirit World, holding the thread calmly even in moments of uncertainty, lovingly delivering comforting and empowering messages, cleanly separating multiple communicators and entering flow through inspired (mediumistic) writing.</target>
+</trans-unit>
+<trans-unit id="sf84a1918088c3d5d">
+  <source>Konkrete, überprüfbare Details zu Charakter, Vorlieben, Erinnerungen und Lebensumfeld strukturiert empfangen, bevor die Botschaft folgt.</source>
+  <target>Receive specific, verifiable details about personality, preferences, memories and life circumstances in a structured way before moving on to the message.</target>
+</trans-unit>
+<trans-unit id="sf23da6aaf2c1e44d">
+  <source>Auch bei Unsicherheit ruhig und souverän bleiben und den Kanal entspannt über einen anderen Hellsinn neu justieren.</source>
+  <target>Remain calm and composed even in moments of uncertainty, and smoothly re-attune your connection through another clairsense.</target>
+</trans-unit>
+<trans-unit id="s6ae2769d826d7f49">
+  <source>Tröstende &amp; stärkende Botschaften überbringen</source>
+  <target>Delivering comforting and empowering messages</target>
+</trans-unit>
+<trans-unit id="s7ee00246f1b84de2">
+  <source>Persönliche Herzensbotschaften liebevoll, ruhig und wertfrei formulieren, sodass sie Trost und innere Stärke schenken.</source>
+  <target>Express personal heartfelt messages lovingly, calmly and without judgement so they bring comfort and inner strength.</target>
+</trans-unit>
+<trans-unit id="s0c91fb9629d563d9">
+  <source>Mehrere Kontakte sauber trennen (Double-Link)</source>
+  <target>Cleanly separating multiple communicators (double-link)</target>
+</trans-unit>
+<trans-unit id="sb2fc0ddc9690b900">
+  <source>Den Überblick behalten und Energien klar voneinander abgrenzen, wenn sich während einer Sitzung mehr als eine verstorbene Person zeigt.</source>
+  <target>Keep a clear overview and cleanly distinguish energies when more than one loved one in spirit steps forward during a session.</target>
+</trans-unit>
+<trans-unit id="sac4efa083921b166">
+  <source>Inspiriertes (mediales) Schreiben</source>
+  <target>Inspired (mediumistic) writing</target>
+</trans-unit>
+<trans-unit id="s15c4ebf51854cd32">
+  <source>In ruhiger Entspannung im freien Schreibfluss Impulse aus der Geistigen Welt empfangen, ohne Sätze im Kopf vorzuformulieren.</source>
+  <target>Receive impressions from the Spirit World in calm relaxation through free-flowing writing, without pre-forming sentences in your head.</target>
+</trans-unit>
+<trans-unit id="saa3da7d7a9273150">
+  <source>Medialität, Professionalität &amp; Jenseitskontakt-Abschluss</source>
+  <target>Mediumship, professionalism and final spirit contact</target>
+</trans-unit>
+<trans-unit id="s93f1e1ac645a23c5">
+  <source>Du vertiefst deine mediale Präsenz, erhältst einen fundierten Überblick über Trance-Medialität und ihre Techniken, lernst den souveränen Umgang mit herausfordernden oder emotional intensiven Sitzungen und rundest deine Ausbildung mit deinem begleiteten Abschluss-Jenseitskontakt ab. Nach dem gemeinsamen Ethik- &amp; Praxischeck erhältst du dein Zertifikat und einen persönlichen Ausblick für deinen weiteren Weg.</source>
+  <target>You deepen your mediumistic presence, gain a grounded overview of trance mediumship and its techniques, learn how to handle challenging or emotionally intense sessions with poise, and round off your training with your guided final spirit contact. After our joint ethics and practice review, you receive your certificate and a personal outlook for your path ahead.</target>
+</trans-unit>
+<trans-unit id="seeef642e0f8bfa92">
+  <source>Vertiefung deiner medialen Präsenz</source>
+  <target>Deepening your mediumistic presence</target>
+</trans-unit>
+<trans-unit id="se54553cf58827085">
+  <source>Deine Wahrnehmung weiter verfeinern, Stabilität in der Verbindung halten und deiner eigenen medialen Führung noch tiefer vertrauen.</source>
+  <target>Further refine your perception, maintain stability in the connection and deepen trust in your own mediumistic guidance.</target>
+</trans-unit>
+<trans-unit id="sc487b25b902b3e30">
+  <source>Überblick über Trance-Medialität &amp; ihre Techniken</source>
+  <target>Overview of trance mediumship and its techniques</target>
+</trans-unit>
+<trans-unit id="s9f03463d97e70927">
+  <source>Fundierter Überblick über die verschiedenen Formen, Bewusstseinsebenen und Techniken der Trance-Medialität im Vergleich zur mentalen Medialität.</source>
+  <target>A grounded overview of the different forms, levels of awareness and techniques of trance mediumship compared with mental mediumship.</target>
+</trans-unit>
+<trans-unit id="sfd70d4c631455a0b">
+  <source>Umgang mit herausfordernden oder emotionalen Sitzungen</source>
+  <target>Handling challenging or emotional sessions</target>
+</trans-unit>
+<trans-unit id="sc032b8e37390c178">
+  <source>In herausfordernden, skeptischen oder emotional intensiven Momenten ruhig bleiben, klare Grenzen wahren und einfühlsam begleiten.</source>
+  <target>Stay calm in challenging, sceptical or emotionally intense moments, maintain clear boundaries and offer compassionate support.</target>
+</trans-unit>
+<trans-unit id="s9509b89ca7ba8ba6">
+  <source>Begleiteter Abschluss-Jenseitskontakt (60 Min.)</source>
+  <target>Guided final spirit contact (60 min)</target>
+</trans-unit>
+<trans-unit id="s1dcd8f7bbe03c901">
+  <source>Durchführung deines zusammenhängenden, begleiteten Abschluss-Jenseitskontakts mit wertschätzendem Mentoring-Feedback.</source>
+  <target>Conduct your complete, guided final spirit contact accompanied by supportive mentoring feedback.</target>
+</trans-unit>
+<trans-unit id="s5f6563818dc33a24">
+  <source>Ethik- &amp; Praxischeck, Zertifikat &amp; persönlicher Ausblick</source>
+  <target>Ethics and practice review, certificate and personal outlook</target>
+</trans-unit>
+<trans-unit id="s0e8c33dcc23c4aaf">
+  <source>Gemeinsamer Ethik- &amp; Praxischeck zum Abschluss, feierliche Übergabe deines Ausbildungszertifikats und ein persönlicher Ausblick für deinen weiteren Weg.</source>
+  <target>Joint closing ethics and practice review, celebratory presentation of your training certificate and a personal outlook for your path ahead.</target>
+</trans-unit>
+<trans-unit id="sfabe4d6fea86b2ea">
+  <source>Hinweis:</source>
+  <target>Note:</target>
 </trans-unit>
 </body>
 </file>

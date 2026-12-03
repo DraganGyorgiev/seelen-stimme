@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit'
+import { LitElement, html, css } from 'lit'
 import { customElement } from 'lit/decorators.js'
 import { localized, msg } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
@@ -68,61 +68,61 @@ export class CustomerReview extends LitElement {
 		const featuredTestimonial = getFeaturedTestimonial()
 
 		return html`
-			<div class="relative isolate overflow-hidden bg-white pt-24 pb-24 sm:pt-32 sm:pb-32">
-				<div
-					class="pointer-events-none absolute inset-x-0 top-0 -z-10 flex transform-gpu overflow-hidden pt-32 opacity-25 blur-3xl sm:pt-40 xl:justify-end"					aria-hidden="true"
-				>
-					<div
-						class="ml-[-22rem] aspect-1313/771 w-[82.0625rem] flex-none origin-top-right rotate-[30deg] bg-linear-to-tr from-[#008080] to-[#4bc0f2] xl:mr-[calc(50%-12rem)] xl:ml-0"
-						style="clip-path: ${backdropClipPath}"
-					></div>
+			<section class="relative isolate overflow-hidden bg-linear-to-b from-white via-amber-50/35 to-white py-20 sm:py-28">
+				<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 flex transform-gpu overflow-hidden pt-24 opacity-35 blur-3xl sm:pt-32 xl:justify-end" aria-hidden="true">
+					<div class="ml-[-22rem] aspect-1313/771 w-[82.0625rem] flex-none origin-top-right rotate-[30deg] bg-linear-to-tr from-teal-300/70 to-amber-200/80 xl:mr-[calc(50%-12rem)] xl:ml-0" style="clip-path: ${backdropClipPath}"></div>
 				</div>
-				<div
-					class="pointer-events-none absolute inset-y-0 bottom-40 -z-10 translate-y-1/4 transform-gpu overflow-hidden opacity-30 blur-3xl"					aria-hidden="true"
-				>
-					<div
-						class="mr-[max(50%,38rem)] aspect-1313/771 w-[82.0625rem] bg-linear-to-tr from-[#008080] to-[#4bc0f2]"
-						style="clip-path: ${backdropClipPath}"
-					></div>
+				<div class="pointer-events-none absolute inset-y-0 bottom-32 -z-10 translate-y-1/4 transform-gpu overflow-hidden opacity-35 blur-3xl" aria-hidden="true">
+					<div class="mr-[max(50%,38rem)] aspect-1313/771 w-[82.0625rem] bg-linear-to-tr from-amber-200/70 to-teal-200/70" style="clip-path: ${backdropClipPath}"></div>
 				</div>
 
 				<div class="mx-auto max-w-7xl px-6 lg:px-8">
 					<div class="mx-auto max-w-2xl text-center">
-						<h2 class="text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">
+						<p class="text-m font-semibold tracking-wide text-teal-700 uppercase">
+							${msg('Echte Erfahrungen')}
+						</p>
+						<h2 class="mt-2 text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">
 							${msg('Was sagen die Klienten')}
 						</h2>
 					</div>
 
-					<figure class="mx-auto mt-16 max-w-2xl rounded-2xl bg-white shadow-lg ring-1 ring-gray-900/5 sm:mt-20 xl:max-w-3xl">
-						<blockquote class="p-6 text-lg font-semibold tracking-tight text-gray-900 sm:p-12 sm:text-xl/8">
-							<p>“${featuredTestimonial.quote}”</p>
+					<figure class="mx-auto mt-14 max-w-2xl rounded-3xl bg-white shadow-lg ring-1 ring-amber-500/20 sm:mt-16 xl:max-w-3xl">
+						<blockquote class="p-6 text-lg font-semibold tracking-tight text-gray-900 sm:p-10 sm:text-xl/8">
+							<div class="mb-3 text-sm tracking-widest text-amber-500" aria-hidden="true">★★★★★</div>
+							<p>„${featuredTestimonial.quote}“</p>
 						</blockquote>
-						<figcaption class="border-t border-gray-900/10 px-6 py-4 font-semibold text-gray-900">
+						<figcaption class="border-t border-amber-500/15 bg-amber-50/30 px-6 py-4 font-semibold text-gray-900 rounded-b-3xl sm:px-10">
 							${featuredTestimonial.author}
 						</figcaption>
 					</figure>
 
 					<div class="mx-auto mt-8 max-w-2xl columns-1 gap-8 text-sm/6 text-gray-900 sm:columns-2 xl:max-w-none xl:columns-3">
 						${getTestimonials().map((testimonial) => html`
-							<figure class="mb-8 break-inside-avoid rounded-2xl bg-white shadow-lg ring-1 ring-gray-900/5">
-								<blockquote class="p-6 text-gray-900"><p>“${testimonial.quote}”</p></blockquote>
-								<figcaption class="border-t border-gray-900/10 px-6 py-4 font-semibold text-gray-900">
+							<figure class="mb-8 break-inside-avoid rounded-2xl bg-white shadow-md ring-1 ring-teal-900/10">
+								<blockquote class="p-6 text-gray-700"><p>„${testimonial.quote}“</p></blockquote>
+								<figcaption class="border-t border-teal-900/10 px-6 py-4 font-semibold text-gray-900">
 									${testimonial.author}
 								</figcaption>
 							</figure>
-						`,
-		)}
+						`)}
 					</div>
 				</div>
-			</div>
+			</section>
 		`
 	}
 
-	static override styles = tailwindCss
+	static override styles = [
+		tailwindCss,
+		css`
+			:host {
+				display: block;
+			}
+		`,
+	]
 }
 
 declare global {
 	interface HTMLElementTagNameMap {
-		'customer-review': CustomerReview;
+		'customer-review': CustomerReview
 	}
 }

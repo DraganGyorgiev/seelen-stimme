@@ -16,6 +16,7 @@ const pages: Page[] = [
 	{ path: '/', component: 'main-page', load: () => import('../pages/app/subpages/main-page.ts') },
 	{ path: '/about', component: 'about-page', load: () => import('../pages/app/subpages/about-page.ts') },
 	{ path: '/services', component: 'services-page', load: () => import('../pages/app/subpages/services-page.ts') },
+	{ path: '/trainings', component: 'trainings-page', load: () => import('../pages/app/subpages/trainings-page.ts') },
 	{ path: '/faq', component: 'faq-page', load: () => import('../pages/app/subpages/faq-page.ts') },
 	{ path: '/contact', component: 'contact-page', load: () => import('../features/contact/contact-page.ts') },
 	{
