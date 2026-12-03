@@ -62,10 +62,6 @@ export class WelcomeSection extends LitElement {
 						</div>
 
 						<div class="text-center md:col-span-7 md:text-left">
-							<span class="inline-flex items-center rounded-full bg-teal-600/10 px-3.5 py-1 text-sm font-semibold text-teal-800 ring-1 ring-teal-600/20 ring-inset sm:px-5 sm:py-2 sm:text-base">
-								${msg('Mediale Begleitung & 1:1-Ausbildungen')}
-							</span>
-
 							<h1 class="mt-4 text-3xl font-bold tracking-tight text-balance text-gray-900 sm:text-4xl lg:text-5xl lg:leading-tight">
 								${msg('Klarheit, neue Kraft und Vertrauen auf deinem Seelenweg.')}
 							</h1>

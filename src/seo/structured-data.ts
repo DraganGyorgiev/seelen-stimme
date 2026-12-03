@@ -18,7 +18,7 @@ export function applyStructuredData(pathname = window.location.pathname) {
 		'@id': `${siteOrigin}/#business`,
 		name: 'Seelen-Stimme',
 		description: msg(
-			'Stefana Gyorgiev begleitet dich medial und einfühlsam: Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung.',
+			'Stefana Gyorgiev begleitet dich medial und einfühlsam: Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Begleitung.',
 		),
 		founder: { '@type': 'Person', name: 'Stefana Gyorgiev' },
 		url: homeUrl,

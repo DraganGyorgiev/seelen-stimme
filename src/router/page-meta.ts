@@ -10,7 +10,7 @@ export function getPageMeta(): Record<string, PageMeta> {
 		'/': {
 			title: msg('Seelen-Stimme – Stefana Gyorgiev'),
 			description: msg(
-				'Stefana Gyorgiev begleitet dich medial und einfühlsam: Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung.',
+				'Stefana Gyorgiev begleitet dich medial und einfühlsam: Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Begleitung.',
 			),
 		},
 		'/about': {
@@ -20,7 +20,7 @@ export function getPageMeta(): Record<string, PageMeta> {
 		'/services': {
 			title: msg('Leistungen – Seelen-Stimme'),
 			description: msg(
-				'Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung – mit Dauer und Preisen.',
+				'Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Begleitung – mit Dauer und Preisen.',
 			),
 		},
 		'/trainings': {
@@ -38,7 +38,7 @@ export function getPageMeta(): Record<string, PageMeta> {
 		'/contact': {
 			title: msg('Kontakt & Terminanfrage – Seelen-Stimme'),
 			description: msg(
-				'Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung, mediale Beratung oder Ausbildungen.',
+				'Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung, mediale Begleitung oder Ausbildungen.',
 			),
 		},
 		'/impressum': {

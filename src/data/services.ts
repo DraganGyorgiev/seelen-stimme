@@ -2,7 +2,7 @@ import { msg } from '@lit/localize'
 import AR from '../assets/Aura-Reading.webp'
 import EH from '../assets/Energieheilung.webp'
 import OZ from '../assets/Medialer-Uebungszirkel.webp'
-import MB from '../assets/Mediale-Beratung.webp'
+import MB from '../assets/Mediale-Begleitung.webp'
 
 export type DurationOption = {
 	value: string
@@ -54,10 +54,10 @@ export function getServices(): Service[] {
 		},
 		{
 			id: 'mb',
-			title: msg('Mediale Beratung'),
+			title: msg('Mediale Begleitung'),
 			subtitle: msg('Klarheit und Impulse aus der Geistigen Welt.'),
 			image: MB,
-			description: msg('Die mediale Beratung bietet dir Antworten, Impulse und Orientierung zu aktuellen Lebensfragen – empathisch, achtsam und lösungsorientiert.'),
+			description: msg('Die mediale Begleitung bietet dir Antworten, Impulse und Orientierung zu aktuellen Lebensfragen – empathisch, achtsam und lösungsorientiert.'),
 			duration: msg('30 – 90 Minuten'),
 			price: msg('ab 75 EUR'),
 			durationOptions: [

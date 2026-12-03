@@ -158,17 +158,9 @@
   <source>90 Minuten</source>
   <target>90 minutes</target>
 </trans-unit>
-<trans-unit id="s62441d58864cf0e0">
-  <source>Mediale Beratung</source>
-  <target>Psychic Guidance</target>
-</trans-unit>
 <trans-unit id="sdeefc1ef8e85a678">
   <source>Klarheit und Impulse aus der Geistigen Welt.</source>
   <target>Clarity and insight from the Spirit World.</target>
-</trans-unit>
-<trans-unit id="s66c1bad16edf83cd">
-  <source>Die mediale Beratung bietet dir Antworten, Impulse und Orientierung zu aktuellen Lebensfragen – empathisch, achtsam und lösungsorientiert.</source>
-  <target>A psychic guidance session offers you answers, insight and a clearer sense of direction on whatever life is asking of you right now – warm, unhurried and always practical.</target>
 </trans-unit>
 <trans-unit id="s5df88d0908342808">
   <source>30 Minuten</source>
@@ -708,14 +700,6 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
   <source>Seelen-Stimme – Stefana Gyorgiev</source>
   <target>Seelen-Stimme – Stefana Gyorgiev</target>
 </trans-unit>
-<trans-unit id="s4e20c8ae9cfcde10">
-  <source>Stefana Gyorgiev begleitet dich medial und einfühlsam: Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung.</source>
-  <target>Stefana Gyorgiev offers compassionate spiritual guidance: aura readings, mediumship development circle, energy healing and psychic guidance.</target>
-</trans-unit>
-<trans-unit id="sae432d180eea3ed0">
-  <source>Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung – mit Dauer und Preisen.</source>
-  <target>Aura readings, mediumship development circle, energy healing and psychic guidance – with times and prices.</target>
-</trans-unit>
 <trans-unit id="sab5fb25873e41173">
   <source>Hier findest du Antworten rund um Ablauf, Leistungen und Rahmenbedingungen.</source>
   <target>Here you will find answers about how sessions work, my services and what to expect.</target>
@@ -827,10 +811,6 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
 <trans-unit id="sd9fc7b6a71dbbbfc">
   <source>Über viele Jahre durfte ich zahlreiche berührende Jenseitskontakte begleiten, die mein Vertrauen und meine Verbindung zur Geistigen Welt tief geprägt haben. Heute fließt all diese Erfahrung in ein neues Kapitel ein: Ich begleite Menschen mitten im Leben dabei, Klarheit bei persönlichen Fragen zu gewinnen, energetische Blockaden zu lösen und die eigene Intuition sowie innere Kraft zu stärken.</source>
   <target>Over many years I was privileged to facilitate countless moving spirit contacts, which deeply shaped my trust in and connection with the Spirit World. Today, all of that experience flows into a new chapter: supporting people right in the midst of life to find clarity on personal questions, release energetic blockages, and strengthen their own intuition and inner resilience.</target>
-</trans-unit>
-<trans-unit id="s13d13cab16457726">
-  <source>Ob im Aura-Reading, in der Energieheilung, in der medialen Beratung oder gemeinsam im Übungszirkel – mir ist es eine Herzensangelegenheit, dir bodenständig, ehrlich und auf Augenhöhe zu begegnen, damit du deinen eigenen Weg gestärkt und mit Vertrauen weitergehen kannst.</source>
-  <target>Whether in an aura reading, energy healing, psychic guidance or together in the development circle, what matters most to me is meeting you with honesty, warmth and groundedness – so you can continue on your own path feeling strengthened and confident.</target>
 </trans-unit>
 <trans-unit id="s61551cf67cc01d31">
   <source>Personenbezogene Daten werden nur erhoben, wenn Sie diese freiwillig über das Kontaktformular, per E-Mail, telefonisch oder über WhatsApp mitteilen. Beim Anklicken des WhatsApp-Links verlassen Sie diese Website; es gelten dann ergänzend die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited).</source>
@@ -1356,10 +1336,6 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
   <source>Zertifizierte mediale Ausbildung im 1:1-Einzelunterricht online: 25 Praxis-Module für Einsteiger &amp; Fortgeschrittene in 6 oder 12 Monaten.</source>
   <target>Certified 1:1 online mediumship training: 25 practical modules for beginners and advanced students, completed in 6 or 12 months.</target>
 </trans-unit>
-<trans-unit id="s435cc0cc41f68e7a">
-  <source>Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung, mediale Beratung oder Ausbildungen.</source>
-  <target>Send a no-obligation enquiry for an aura reading, mediumship development circle, energy healing, psychic guidance or training.</target>
-</trans-unit>
 <trans-unit id="s59fc9de2a3cafd92">
   <source>Hallo Stefana, ich interessiere mich für „<x id="0" equiv-text="${serviceTitle}"/>“ und würde gerne einen Termin anfragen.</source>
   <target>Hello Stefana, I’m interested in “<x id="0" equiv-text="${serviceTitle}"/>” and would like to enquire about an appointment.</target>
@@ -1391,10 +1367,6 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
 <trans-unit id="s939444b1be651c38">
   <source>Kundenstimmen lesen</source>
   <target>Read client testimonials</target>
-</trans-unit>
-<trans-unit id="sbd7f3833db011f3e">
-  <source>Mediale Begleitung &amp; 1:1-Ausbildungen</source>
-  <target>Spiritual guidance and 1:1 training</target>
 </trans-unit>
 <trans-unit id="sc3d0aa55811a4550">
   <source>Klarheit, neue Kraft und Vertrauen auf deinem Seelenweg.</source>
@@ -1699,6 +1671,30 @@ Wenn du magst, kannst du dir vorher Fragen notieren – nötig ist das aber nich
 <trans-unit id="sfabe4d6fea86b2ea">
   <source>Hinweis:</source>
   <target>Note:</target>
+</trans-unit>
+<trans-unit id="sbb97ca68277d73d4">
+  <source>Mediale Begleitung</source>
+  <target>Mediumship guidance</target>
+</trans-unit>
+<trans-unit id="se04d28e1231e1251">
+  <source>Die mediale Begleitung bietet dir Antworten, Impulse und Orientierung zu aktuellen Lebensfragen – empathisch, achtsam und lösungsorientiert.</source>
+  <target>Mediumship guidance offers you answers, insight and a clearer sense of direction on whatever life is asking of you right now – warm, mindful and solution-focused.</target>
+</trans-unit>
+<trans-unit id="s1a61718e3651ffe2">
+  <source>Ob im Aura-Reading, in der Energieheilung, in der medialen Begleitung oder gemeinsam im Übungszirkel – mir ist es eine Herzensangelegenheit, dir bodenständig, ehrlich und auf Augenhöhe zu begegnen, damit du deinen eigenen Weg gestärkt und mit Vertrauen weitergehen kannst.</source>
+  <target>Whether in an aura reading, energy healing, mediumship guidance or together in the development circle, what matters most to me is meeting you with honesty, warmth and groundedness – so you can continue on your own path feeling strengthened and confident.</target>
+</trans-unit>
+<trans-unit id="s227659c108c377dc">
+  <source>Stefana Gyorgiev begleitet dich medial und einfühlsam: Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Begleitung.</source>
+  <target>Stefana Gyorgiev offers compassionate spiritual guidance: aura readings, mediumship development circle, energy healing and mediumship guidance.</target>
+</trans-unit>
+<trans-unit id="s06bb5c349c7f9a84">
+  <source>Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Begleitung – mit Dauer und Preisen.</source>
+  <target>Aura readings, mediumship development circle, energy healing and mediumship guidance – with times and prices.</target>
+</trans-unit>
+<trans-unit id="sf054461054e0c1f6">
+  <source>Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung, mediale Begleitung oder Ausbildungen.</source>
+  <target>Send a no-obligation enquiry for an aura reading, mediumship development circle, energy healing, mediumship guidance or training.</target>
 </trans-unit>
 </body>
 </file>

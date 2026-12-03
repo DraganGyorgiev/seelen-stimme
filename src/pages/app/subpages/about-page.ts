@@ -120,7 +120,7 @@ export class AboutPage extends LitElement {
 										${msg('Über viele Jahre durfte ich zahlreiche berührende Jenseitskontakte begleiten, die mein Vertrauen und meine Verbindung zur Geistigen Welt tief geprägt haben. Heute fließt all diese Erfahrung in ein neues Kapitel ein: Ich begleite Menschen mitten im Leben dabei, Klarheit bei persönlichen Fragen zu gewinnen, energetische Blockaden zu lösen und die eigene Intuition sowie innere Kraft zu stärken.')}
 									</p>
 									<p>
-										${msg('Ob im Aura-Reading, in der Energieheilung, in der medialen Beratung oder gemeinsam im Übungszirkel – mir ist es eine Herzensangelegenheit, dir bodenständig, ehrlich und auf Augenhöhe zu begegnen, damit du deinen eigenen Weg gestärkt und mit Vertrauen weitergehen kannst.')}
+										${msg('Ob im Aura-Reading, in der Energieheilung, in der medialen Begleitung oder gemeinsam im Übungszirkel – mir ist es eine Herzensangelegenheit, dir bodenständig, ehrlich und auf Augenhöhe zu begegnen, damit du deinen eigenen Weg gestärkt und mit Vertrauen weitergehen kannst.')}
 									</p>
 								</div>
 							</div>
