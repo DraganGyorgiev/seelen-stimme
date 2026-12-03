@@ -1,5 +1,6 @@
 import { msg } from '@lit/localize'
 import { getServices } from '../data/services.ts'
+import { getTrainings } from '../data/trainings.ts'
 import { getFaqTopics } from '../data/faqs.ts'
 import { getLocale, localizedPath, stripLocale, type Locale } from '../i18n/locale.ts'
 
@@ -10,6 +11,7 @@ export function applyStructuredData(pathname = window.location.pathname) {
 	const locale = getLocale() as Locale
 	const homeUrl = `${siteOrigin}${localizedPath('/', locale)}`
 	const servicesUrl = `${siteOrigin}${localizedPath('/services', locale)}`
+	const trainingsUrl = `${siteOrigin}${localizedPath('/trainings', locale)}`
 
 	const business = {
 		'@type': 'LocalBusiness',
@@ -46,9 +48,29 @@ export function applyStructuredData(pathname = window.location.pathname) {
 		url: `${servicesUrl}#${service.id}`,
 	}))
 
+	const courses = getTrainings().map((training) => ({
+		'@type': 'Course',
+		name: training.title,
+		description: training.subtitle,
+		inLanguage: locale,
+		provider: { '@id': `${siteOrigin}/#business` },
+		url: `${trainingsUrl}#${training.id}`,
+		offers: {
+			'@type': 'Offer',
+			price: training.numericPrice,
+			priceCurrency: 'EUR',
+			availability: 'https://schema.org/LimitedAvailability',
+		},
+		hasCourseInstance: {
+			'@type': 'CourseInstance',
+			courseMode: 'online',
+			instructor: { '@type': 'Person', name: 'Stefana Gyorgiev' },
+		},
+	}))
+
 	const graph = {
 		'@context': 'https://schema.org',
-		'@graph': [business, ...offers, ...faqPageFor(pathname, locale)],
+		'@graph': [business, ...offers, ...courses, ...faqPageFor(pathname, locale)],
 	}
 
 	const existing = document.getElementById(scriptId)
@@ -63,6 +85,7 @@ function faqPageFor(pathname: string, locale: Locale) {
 	if (stripLocale(pathname) !== '/faq') return []
 
 	const faqUrl = `${siteOrigin}${localizedPath('/faq', locale)}`
+
 	return [
 		{
 			'@type': 'FAQPage',

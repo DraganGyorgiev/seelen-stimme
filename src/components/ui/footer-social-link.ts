@@ -1,48 +1,51 @@
-import { LitElement, html } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
-import tailwindCss from '../../tailwind/tailwindCss.ts';
+import { LitElement, html, nothing } from 'lit'
+import { customElement, property } from 'lit/decorators.js'
+import tailwindCss from '../../tailwind/tailwindCss.ts'
+import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
 
 @customElement('footer-social-link')
 export class FooterSocialLink extends LitElement {
-	@property({ type: String }) href = '';
-	@property({ type: String }) label = '';
+	@property({ type: String }) href = ''
+	@property({ type: String }) route = ''
+	@property({ type: String }) label = ''
+	@property({ type: String }) colorClass = 'text-gray-600 hover:bg-gray-900 hover:text-white hover:ring-gray-900'
 
 	override render() {
+		const linkClasses = `inline-flex size-11 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-gray-900/10 transition-all duration-200 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 ${this.colorClass}`
+
+		if (this.route) {
+			return html`
+				<a
+					href=${currentLocalePath(this.route)}
+					@click=${(event: MouseEvent) => navigateFromLinkClick(event, this.route)}
+					aria-label=${this.label}
+					class=${linkClasses}
+				>
+					<slot></slot>
+				</a>
+			`
+		}
+
+		const isExternal = this.href.startsWith('http')
+
 		return html`
 			<a
 				href=${this.href}
-				target="_blank"
-				rel="noopener noreferrer"
+				target=${isExternal ? '_blank' : nothing}
+				rel=${isExternal ? 'noopener noreferrer' : nothing}
 				aria-label=${this.label}
-				class="
-          group relative inline-flex items-center justify-center
-          text-gray-600 hover:text-gray-900
-          transition-all duration-200 ease-out
-          motion-safe:hover:-translate-y-1
-          focus-visible:outline-none
-          focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2
-        "
+				class=${linkClasses}
 			>
 				<slot></slot>
-
-				<span
-					class="
-            pointer-events-none
-            absolute -bottom-1 left-0 h-px w-full
-            origin-left scale-x-0 bg-gray-800/70
-            transition-transform duration-300
-            group-hover:scale-x-100
-          "
-				></span>
 			</a>
-		`;
+		`
 	}
 
-	static override styles = tailwindCss;
+	static override styles = tailwindCss
 }
 
 declare global {
 	interface HTMLElementTagNameMap {
-		'footer-social-link': FooterSocialLink;
+		'footer-social-link': FooterSocialLink
 	}
 }

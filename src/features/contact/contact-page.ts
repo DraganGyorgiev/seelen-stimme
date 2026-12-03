@@ -3,6 +3,7 @@ import { customElement, state } from 'lit/decorators.js'
 import { localized, msg, str } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 import { defaultService, findService, getServices } from '../../data/services.ts'
+import { findTrainingOffering, getTrainings } from '../../data/trainings.ts'
 import { getLocale } from '../../i18n/locale.ts'
 import '../../components/ui/app-toast.ts'
 import { currentLocalePath } from '../../router/navigate.ts'
@@ -10,8 +11,9 @@ import { buildWhatsAppUrl } from '../../utils/whatsapp.ts'
 
 const netlifyFormName = 'contact'
 const toastDurationMs = 8000
+const defaultPaceValue = 'Noch offen – gerne im Kennenlerngespräch klären'
 const inputClasses =
-	'block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-sky-600'
+	'block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-teal-600'
 
 const showRequiredMessage = (event: Event, message: string) =>
 	(event.currentTarget as HTMLInputElement).setCustomValidity(message)
@@ -30,8 +32,9 @@ type TextField = {
 @localized()
 @customElement('contact-page')
 export class ContactPage extends LitElement {
-	@state() private selectedServiceId = ''
+	@state() private selectedOfferingId = ''
 	@state() private selectedDuration = ''
+	@state() private selectedPace = defaultPaceValue
 	@state() private isSubmitting = false
 	@state() private toastOpen = false
 	@state() private privacyError = false
@@ -43,9 +46,12 @@ export class ContactPage extends LitElement {
 	override connectedCallback() {
 		super.connectedCallback()
 
-		const requested = findService(new URLSearchParams(window.location.search).get('service'))
-		this.hasExplicitService = Boolean(requested)
-		this.selectService((requested ?? defaultService()).id)
+		const requestedId = new URLSearchParams(window.location.search).get('service')
+		const requestedService = findService(requestedId)
+		const requestedTraining = requestedService ? undefined : findTrainingOffering(requestedId)
+
+		this.hasExplicitService = Boolean(requestedService || requestedTraining)
+		this.selectOffering(requestedService?.id ?? requestedTraining?.optionId ?? defaultService().id)
 	}
 
 	override disconnectedCallback() {
@@ -53,13 +59,20 @@ export class ContactPage extends LitElement {
 		super.disconnectedCallback()
 	}
 
-	private get selectedService() {
-		return findService(this.selectedServiceId)
-	}
-
-	private selectService(id: string) {
-		this.selectedServiceId = id
+	private selectOffering(id: string) {
+		this.selectedOfferingId = id
 		this.selectedDuration = findService(id)?.durationOptions?.[0].value ?? ''
+
+		const trainingMatch = findTrainingOffering(id)
+		if (!trainingMatch || trainingMatch.isIntroCall) {
+			this.selectedPace = defaultPaceValue
+			return
+		}
+
+		const hasConcretePace = trainingMatch.training.paceOptions.some((pace) => pace.value === this.selectedPace)
+		if (!hasConcretePace) {
+			this.selectedPace = trainingMatch.training.paceOptions[0].value
+		}
 	}
 
 	private async handleSubmit(event: Event) {
@@ -84,7 +97,7 @@ export class ContactPage extends LitElement {
 		this.privacyError = false
 		this.hasExplicitService = false
 		form.reset()
-		this.selectService(defaultService().id)
+		this.selectOffering(defaultService().id)
 	}
 
 	private showToast(type: 'success' | 'error') {
@@ -97,7 +110,7 @@ export class ContactPage extends LitElement {
 
 	private handleServiceChange(event: Event) {
 		this.hasExplicitService = true
-		this.selectService((event.target as HTMLSelectElement).value)
+		this.selectOffering((event.target as HTMLSelectElement).value)
 	}
 
 	private scrollToDirectContact() {
@@ -105,8 +118,13 @@ export class ContactPage extends LitElement {
 	}
 
 	override render() {
-		const service = this.selectedService!
-		const durationOptions = service.durationOptions
+		const service = findService(this.selectedOfferingId)
+		const trainingMatch = service ? undefined : findTrainingOffering(this.selectedOfferingId)
+		const durationOptions = service?.durationOptions
+		const activeTitle = service?.title ?? trainingMatch?.title ?? defaultService().title
+		const activePrice = durationOptions
+			? (durationOptions.find((option) => option.value === this.selectedDuration)?.price ?? '')
+			: (service?.price ?? trainingMatch?.priceLabel ?? '')
 
 		return html`
 			<app-toast
@@ -114,18 +132,19 @@ export class ContactPage extends LitElement {
 				.type=${this.toastType}
 				.heading=${this.toastType === 'success' ? msg('Nachricht gesendet') : msg('Sendefehler')}
 				.message=${this.toastType === 'success'
-			? msg('Vielen Dank! Ich habe deine Nachricht erhalten und melde mich in Kürze.')
-			: msg(
-				'Hoppla! Etwas ist schiefgelaufen. Bitte überprüfe deine Internetverbindung oder schreibe mir direkt per E-Mail.',
-			)}
+					? msg('Vielen Dank! Ich habe deine Nachricht erhalten und melde mich in Kürze.')
+					: msg('Hoppla! Etwas ist schiefgelaufen. Bitte überprüfe deine Internetverbindung oder schreibe mir direkt per E-Mail.')}
 				@close=${() => (this.toastOpen = false)}
 			></app-toast>
 
 			<div class="relative isolate bg-white">
 				<div class="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
-					<div class="px-6 pt-24 pb-6 sm:pt-32 lg:col-start-1 lg:row-start-1 lg:px-8 lg:pt-48 lg:pb-0">
+					<div class="px-6 pt-16 pb-6 sm:pt-24 lg:col-start-1 lg:row-start-1 lg:px-8 lg:pt-36 lg:pb-0">
 						<div class="mx-auto max-w-xl lg:mx-0 lg:max-w-lg">
-							<h1 class="text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl">
+							<span class="inline-flex items-center rounded-full bg-teal-600/10 px-3.5 py-1 text-xs font-semibold text-teal-800 ring-1 ring-teal-600/20 ring-inset">
+								${msg('Kontakt & Terminanfrage')}
+							</span>
+							<h1 class="mt-4 text-3xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl">
 								${msg('Sende mir einfach eine Nachricht')}
 							</h1>
 							<p class="mt-3 text-sm/6 text-gray-600 lg:hidden">
@@ -145,16 +164,14 @@ export class ContactPage extends LitElement {
 						name=${netlifyFormName}
 						method="post"
 						@submit=${this.handleSubmit}
-						class="px-6 pt-4 pb-20 sm:pb-28 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:px-8 lg:py-48"
+						class="px-6 pt-4 pb-20 sm:pb-28 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:px-8 lg:py-36"
 					>
 						<div class="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
 							<div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
 								${this.textFields().map((field) => this.renderTextField(field))}
 
 								<div class="sm:col-span-2">
-									<label for="service" class="required-field block text-sm/6 font-semibold text-gray-900">
-										${msg('Leistung')}
-									</label>
+									<label for="service" class="required-field block text-sm/6 font-semibold text-gray-900">${msg('Leistung')}</label>
 									<div class="mt-2.5">
 										<select
 											required
@@ -164,24 +181,25 @@ export class ContactPage extends LitElement {
 											@input=${clearRequiredMessage}
 											@change=${this.handleServiceChange}
 										>
-											${getServices().map((option) => html`
-												<option
-													value=${option.id}
-													.selected=${option.id === this.selectedServiceId}
-												>
-													${option.title}
-												</option>
-											`)}
+											<optgroup label=${msg('Einzelsitzungen & Zirkel')}>
+												${getServices().map((option) => html`
+													<option value=${option.id} .selected=${option.id === this.selectedOfferingId}>${option.title}</option>
+												`)}
+											</optgroup>
+											<optgroup label=${msg('Ausbildungen')}>
+												${getTrainings().map((training) => html`
+													<option value=${training.introId} .selected=${training.introId === this.selectedOfferingId}>${training.introOptionTitle}</option>
+													<option value=${training.id} .selected=${training.id === this.selectedOfferingId}>${training.title}</option>
+												`)}
+											</optgroup>
 										</select>
-										<input type="hidden" name="service" .value=${service.title} />
+										<input type="hidden" name="service" .value=${activeTitle} />
 									</div>
 								</div>
 
 								${durationOptions ? html`
 									<div class="sm:col-span-2">
-										<label for="duration" class="required-field block text-sm/6 font-semibold text-gray-900">
-											${msg('Dauer')}
-										</label>
+										<label for="duration" class="required-field block text-sm/6 font-semibold text-gray-900">${msg('Dauer')}</label>
 										<div class="mt-2.5">
 											<select
 												required
@@ -194,20 +212,14 @@ export class ContactPage extends LitElement {
 											>
 												<option value="" disabled hidden>${msg('Bitte auswählen')}</option>
 												${durationOptions.map((option) => html`
-													<option value=${option.value} .selected=${option.value === this.selectedDuration}>
-														${option.label} – ${option.price}
-													</option>`)}
+													<option value=${option.value} .selected=${option.value === this.selectedDuration}>${option.label} – ${option.price}</option>
+												`)}
 											</select>
 										</div>
-										<input
-											type="hidden"
-											name="preis"
-											.value=${durationOptions.find((option) => option.value === this.selectedDuration)?.price ?? ''}
-										/>
 									</div>
 								` : nothing}
 
-								${service.id === 'oz' ? html`
+								${service?.id === 'oz' ? html`
 									<div class="sm:col-span-2">
 										<label for="zirkel-level" class="block text-sm/6 font-semibold text-gray-900">
 											${msg('Erfahrungsniveau')}
@@ -216,6 +228,36 @@ export class ContactPage extends LitElement {
 											<select id="zirkel-level" name="zirkel-level" class=${inputClasses}>
 												<option value="Einsteiger">${msg('Einsteiger')}</option>
 												<option value="Fortgeschritten">${msg('Fortgeschritten')}</option>
+											</select>
+										</div>
+									</div>
+								` : nothing}
+
+								${trainingMatch ? html`
+									<div class="sm:col-span-2">
+										<label
+											for="ausbildung-zeitmodell"
+											class="${trainingMatch.isIntroCall ? '' : 'required-field '}block text-sm/6 font-semibold text-gray-900">
+											${msg('Gewünschtes Zeitmodell')}
+										</label>
+										<div class="mt-2.5">
+											<select
+												?required=${!trainingMatch.isIntroCall}
+												id="ausbildung-zeitmodell"
+												name="ausbildung-zeitmodell"
+												class=${inputClasses}
+												@invalid=${(event: Event) => showRequiredMessage(event, msg('Bitte wähle ein Zeitmodell aus!'))}
+												@input=${clearRequiredMessage}
+												@change=${(event: Event) => (this.selectedPace = (event.target as HTMLSelectElement).value)}
+											>
+												${trainingMatch.isIntroCall ? html`
+													<option value=${defaultPaceValue} .selected=${this.selectedPace === defaultPaceValue}>
+														${msg('Noch offen – gerne im Kennenlerngespräch klären')}
+													</option>
+												` : nothing}
+												${trainingMatch.training.paceOptions.map((pace) => html`
+													<option value=${pace.value} .selected=${this.selectedPace === pace.value}>${pace.title} (${pace.schedule})</option>
+												`)}
 											</select>
 										</div>
 									</div>
@@ -249,13 +291,10 @@ export class ContactPage extends LitElement {
 												}}
 											/>
 										</div>
-										<label
-											for="privacy-consent"
-											class="required-field text-sm/6 ${this.privacyError ? 'text-red-600' : 'text-gray-600'}"
-										>
+										<label for="privacy-consent" class="required-field text-sm/6 ${this.privacyError ? 'text-red-600' : 'text-gray-600'}">
 											${msg(html`Ich habe die
 											<a href=${currentLocalePath('/datenschutz')} target="_blank" rel="noopener" class="font-semibold text-teal-700 underline">Datenschutzerklärung</a>
-											 gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.`)}
+											gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.`)}
 										</label>
 									</div>
 									${this.privacyError ? html`
@@ -276,7 +315,7 @@ export class ContactPage extends LitElement {
 								</button>
 							</div>
 
-							<div class="mt-10 space-y-3 rounded-md border-l-4 border-amber-400 bg-amber-50 p-4 text-sm text-gray-700">
+							<div class="mt-10 space-y-3 rounded-md border-l-4 border-amber-400 bg-amber-50/80 p-4 text-sm text-gray-700">
 								<h2 class="text-sm font-semibold text-gray-900">${msg('Wichtige Hinweise:')}</h2>
 								<p>
 									<strong class="font-semibold text-gray-800">${msg('Terminabsage:')}</strong>
@@ -290,30 +329,23 @@ export class ContactPage extends LitElement {
 						</div>
 
 						<input type="hidden" name="form-name" value=${netlifyFormName} />
-						<input type="hidden" name="subject" .value=${msg(str`Neue Anfrage: ${service.title}`)} />
+						<input type="hidden" name="preis" .value=${activePrice} />
+						<input type="hidden" name="subject" .value=${msg(str`Neue Anfrage: ${activeTitle}`)} />
 						<input type="hidden" name="sprache" .value=${getLocale()} />
 						<input type="text" name="bot-field" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 					</form>
 
-					<div
-						id="direct-contact"
-						class="relative scroll-mt-24 px-6 py-16 sm:py-20 lg:static lg:col-start-1 lg:row-start-2 lg:px-8 lg:pt-10 lg:pb-48"
-					>
+					<div id="direct-contact" class="relative scroll-mt-24 px-6 py-16 sm:py-20 lg:static lg:col-start-1 lg:row-start-2 lg:px-8 lg:pt-10 lg:pb-36">
 						<div class="mx-auto max-w-xl lg:mx-0 lg:max-w-lg">
-							<div
-								class="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full overflow-hidden bg-gray-100 ring-1 ring-gray-900/10 lg:w-1/2"
-								aria-hidden="true"
-							>
-								<svg
-									class="absolute inset-0 size-full stroke-gray-200 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
-								>
+							<div class="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full overflow-hidden bg-linear-to-b from-teal-50/60 via-teal-50/25 to-amber-50/35 ring-1 ring-teal-900/10 lg:w-1/2" aria-hidden="true">
+								<svg class="absolute inset-0 size-full stroke-teal-200/60 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]">
 									<defs>
 										<pattern id="contact-grid" width="200" height="200" x="100%" y="-1" patternUnits="userSpaceOnUse">
 											<path d="M130 200V.5M.5 .5H200" fill="none" />
 										</pattern>
 									</defs>
-									<rect width="100%" height="100%" stroke-width="0" fill="white" />
-									<svg x="100%" y="-1" class="overflow-visible fill-gray-50">
+									<rect width="100%" height="100%" stroke-width="0" fill="transparent" />
+									<svg x="100%" y="-1" class="overflow-visible fill-teal-100/35">
 										<path d="M-470.5 0h201v201h-201Z" stroke-width="0" />
 									</svg>
 									<rect width="100%" height="100%" stroke-width="0" fill="url(#contact-grid)" />
@@ -327,7 +359,7 @@ export class ContactPage extends LitElement {
 									<dt class="flex-none">
 										<span class="sr-only">${msg('Adresse')}</span>
 										<svg
-											class="h-7 w-6 text-gray-400"
+											class="h-7 w-6 text-teal-600/80"
 											fill="none"
 											viewBox="0 0 24 24"
 											stroke-width="1.5"
@@ -347,7 +379,7 @@ export class ContactPage extends LitElement {
 									<dt class="flex-none">
 										<span class="sr-only">${msg('Telefon')}</span>
 										<svg
-											class="h-7 w-6 text-gray-400"
+											class="h-7 w-6 text-teal-600/80"
 											fill="none"
 											viewBox="0 0 24 24"
 											stroke-width="1.5"
@@ -361,13 +393,13 @@ export class ContactPage extends LitElement {
 											/>
 										</svg>
 									</dt>
-									<dd><a class="hover:text-gray-900" href="tel:+436602562563">+43 660 2562563</a></dd>
+									<dd><a class="hover:text-teal-800" href="tel:+436602562563">+43 660 2562563</a></dd>
 								</div>
 								<div class="flex gap-x-4">
 									<dt class="flex-none">
 										<span class="sr-only">${msg('E-Mail')}</span>
 										<svg
-											class="h-7 w-6 text-gray-400"
+											class="h-7 w-6 text-teal-600/80"
 											fill="none"
 											viewBox="0 0 24 24"
 											stroke-width="1.5"
@@ -381,24 +413,18 @@ export class ContactPage extends LitElement {
 											/>
 										</svg>
 									</dt>
-									<dd>
-										<a class="hover:text-gray-900" href="mailto:office.seelenstimme@gmail.com"
-											>office.seelenstimme@gmail.com</a
-										>
-									</dd>
+									<dd><a class="hover:text-teal-800" href="mailto:office.seelenstimme@gmail.com">office.seelenstimme@gmail.com</a></dd>
 								</div>
 							</dl>
 
 							<a
-								href=${buildWhatsAppUrl(this.hasExplicitService ? service.title : undefined)}
+								href=${buildWhatsAppUrl(this.hasExplicitService ? activeTitle : undefined)}
 								target="_blank"
 								rel="noopener"
 								class="mt-8 inline-flex items-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1da851] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
 							>
 								<svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-									<path
-										d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.896 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"
-									/>
+									<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.896 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/>
 								</svg>
 								${msg('Direkt über WhatsApp schreiben')}
 							</a>

@@ -42,7 +42,7 @@ describe('services catalogue', () => {
 	})
 
 	it('finds services by id and reports unknown ids as missing', () => {
-		expect(findService('sw')?.title).toBe('Seelenweg')
+		expect(findService('ar')?.title).toBe('Aura-Reading')
 		expect(findService('does-not-exist')).toBeUndefined()
 		expect(findService(null)).toBeUndefined()
 	})

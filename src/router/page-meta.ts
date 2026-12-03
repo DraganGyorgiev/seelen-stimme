@@ -23,6 +23,12 @@ export function getPageMeta(): Record<string, PageMeta> {
 				'Aura-Reading, Medialer Übungszirkel, Energieheilung und mediale Beratung – mit Dauer und Preisen.',
 			),
 		},
+		'/trainings': {
+			title: msg('Ausbildungen – Seelen-Stimme'),
+			description: msg(
+				'Zertifizierte mediale Ausbildung im 1:1-Einzelunterricht online: 25 Praxis-Module für Einsteiger & Fortgeschrittene in 6 oder 12 Monaten.',
+			),
+		},
 		'/faq': {
 			title: msg('Häufig gestellte Fragen – Seelen-Stimme'),
 			description: msg(
@@ -32,7 +38,7 @@ export function getPageMeta(): Record<string, PageMeta> {
 		'/contact': {
 			title: msg('Kontakt & Terminanfrage – Seelen-Stimme'),
 			description: msg(
-				'Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung oder mediale Beratung – ich melde mich in Kürze bei dir.',
+				'Sende eine unverbindliche Terminanfrage für Aura-Reading, Medialer Übungszirkel, Energieheilung, mediale Beratung oder Ausbildungen.',
 			),
 		},
 		'/impressum': {
