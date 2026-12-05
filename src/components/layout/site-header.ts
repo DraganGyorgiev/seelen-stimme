@@ -234,13 +234,13 @@ export class SiteHeader extends LitElement {
 			
 			@media (prefers-reduced-motion: no-preference) {
 				.mobile-drawer-root:not(.is-instant) .mobile-backdrop {
-					transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+					transition: opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1);
 				}
 				
 				.mobile-drawer-root:not(.is-instant) .mobile-panel {
 					transition:
-						transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-						box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+						transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+						box-shadow 1000ms cubic-bezier(0.22, 1, 0.36, 1);
 				}
 			}
 		`,

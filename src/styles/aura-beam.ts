@@ -55,7 +55,7 @@ export const auraBeamCss = css`
 	@container (min-width: 360px) {
 		.aura-beam::before,
 		.aura-beam-hover::before {
-			--aura-auto-duration: 6.5s;
+			--aura-auto-duration: 11s;
 		}
 	}
 	
