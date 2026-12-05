@@ -4,6 +4,7 @@ import { localized, msg } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 import Logo from '../../assets/Logo-cropped.webp'
 import { stripLocale } from '../../i18n/locale.ts'
+import { opensInNewBrowsingContext } from '../../router/link-click.ts'
 import '../links/app-link.ts'
 import './language-switcher.ts'
 
@@ -11,27 +12,67 @@ import './language-switcher.ts'
 @customElement('site-header')
 export class SiteHeader extends LitElement {
 	@state() private isMenuOpen = false
+	@state() private instantClose = false
 	@state() private currentPath = stripLocale(window.location.pathname)
 
+	private lastPathname = window.location.pathname
+
+	private setMenuOpen(open: boolean, instant = false) {
+		this.instantClose = open ? false : instant
+		this.isMenuOpen = open
+		document.body.style.overflow = open ? 'hidden' : ''
+	}
+
 	private readonly onLocationChanged = () => {
-		this.currentPath = stripLocale(window.location.pathname)
-		this.isMenuOpen = false
+		const nextPathname = window.location.pathname
+		const pathnameChanged = nextPathname !== this.lastPathname
+		this.lastPathname = nextPathname
+		this.currentPath = stripLocale(nextPathname)
+
+		if (this.isMenuOpen) {
+			this.setMenuOpen(false, pathnameChanged)
+		}
 	}
 
 	private readonly onKeyDown = (event: KeyboardEvent) => {
-		if (event.key === 'Escape') this.isMenuOpen = false
+		if (event.key === 'Escape' && this.isMenuOpen) {
+			this.setMenuOpen(false)
+		}
+	}
+
+	private readonly onResize = () => {
+		if (this.isMenuOpen && window.innerWidth >= 1024) {
+			this.setMenuOpen(false, true)
+		}
+	}
+
+	private handleMobilePanelClick(event: MouseEvent) {
+		if (opensInNewBrowsingContext(event)) return
+
+		const appLink = event
+		.composedPath()
+		.find(
+			(node): node is HTMLElement & { to: string } => node instanceof HTMLElement && node.localName === 'app-link'
+		)
+
+		if (appLink && appLink.to === this.currentPath) {
+			this.setMenuOpen(false, false)
+		}
 	}
 
 	override connectedCallback() {
 		super.connectedCallback()
 		window.addEventListener('vaadin-router-location-changed', this.onLocationChanged)
 		window.addEventListener('keydown', this.onKeyDown)
+		window.addEventListener('resize', this.onResize)
 	}
 
 	override disconnectedCallback() {
+		super.disconnectedCallback()
 		window.removeEventListener('vaadin-router-location-changed', this.onLocationChanged)
 		window.removeEventListener('keydown', this.onKeyDown)
-		super.disconnectedCallback()
+		window.removeEventListener('resize', this.onResize)
+		document.body.style.overflow = ''
 	}
 
 	override render() {
@@ -65,8 +106,8 @@ export class SiteHeader extends LitElement {
 							type="button"
 							aria-expanded=${this.isMenuOpen}
 							aria-controls="mobile-menu"
-							class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-							@click=${() => (this.isMenuOpen = true)}
+							class="-m-2.5 inline-flex cursor-pointer items-center justify-center rounded-md p-2.5 text-gray-700 transition-transform motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+							@click=${() => this.setMenuOpen(true)}
 						>
 							<span class="sr-only">${msg('Menü öffnen')}</span>
 							<svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -76,17 +117,15 @@ export class SiteHeader extends LitElement {
 					</div>
 
 					<div class="hidden items-center lg:flex lg:gap-x-5 xl:gap-x-6">
-						${pages.map(
-							(page) => html`
-								<app-link
-									to=${page.route}
-									class="box-border px-1 pt-1 pb-2 text-lg font-medium whitespace-nowrap xl:text-xl"
-									.active=${this.currentPath === page.route}
-								>
-									${page.label}
-								</app-link>
-							`,
-						)}
+						${pages.map((page) => html`
+							<app-link
+								to=${page.route}
+								class="box-border px-1 pt-1 pb-2 text-lg font-medium whitespace-nowrap xl:text-xl"
+								.active=${this.currentPath === page.route}
+							>
+								${page.label}
+							</app-link>
+						`)}
 
 						<language-switcher></language-switcher>
 					</div>
@@ -94,24 +133,32 @@ export class SiteHeader extends LitElement {
 
 				<div
 					id="mobile-menu"
-					class="lg:hidden ${this.isMenuOpen ? '' : 'hidden'}"
+					class="mobile-drawer-root fixed inset-0 z-50 overflow-hidden lg:hidden ${this.isMenuOpen ? 'is-open' : ''} ${this.instantClose ? 'is-instant' : ''}"
 					role="dialog"
 					aria-modal="true"
+					aria-hidden=${this.isMenuOpen ? 'false' : 'true'}
+					?inert=${!this.isMenuOpen}
 					aria-label=${msg('Menü')}
 				>
-					<div class="fixed inset-0 z-10 bg-black/20" @click=${() => (this.isMenuOpen = false)}></div>
+					<div
+						class="mobile-backdrop fixed inset-0 z-10 bg-teal-950/25"
+						@click=${() => this.setMenuOpen(false)}
+					></div>
 
-					<div class="fixed inset-y-0 right-0 z-20 w-full max-w-sm overflow-y-auto bg-white px-6 py-6 ring-1 ring-gray-900/10">
+					<div
+						class="mobile-panel fixed inset-y-0 right-0 z-20 w-full max-w-sm overflow-y-auto bg-white px-6 py-6"
+						@click=${this.handleMobilePanelClick}
+					>
 						<div class="flex items-center justify-between">
-							<app-link to="/" variant="logo" @click=${() => (this.isMenuOpen = false)}>
+							<app-link to="/" variant="logo">
 								<span class="sr-only">${msg('Seelen-Stimme – zur Startseite')}</span>
 								<img class="h-20 w-auto pr-2.5" src=${Logo} alt="Seelen-Stimme" width="240" height="100" />
 							</app-link>
 
 							<button
 								type="button"
-								class="-m-2.5 rounded-md p-2.5 text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-								@click=${() => (this.isMenuOpen = false)}
+								class="-m-2.5 cursor-pointer rounded-md p-2.5 text-gray-700 transition-transform motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+								@click=${() => this.setMenuOpen(false)}
 							>
 								<span class="sr-only">${msg('Menü schließen')}</span>
 								<svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -121,18 +168,15 @@ export class SiteHeader extends LitElement {
 						</div>
 
 						<div class="mt-6 space-y-4">
-							${pages.map(
-								(page) => html`
-									<app-link
-										to=${page.route}
-										.active=${this.currentPath === page.route}
-										class="block py-2 text-lg font-medium"
-										@click=${() => (this.isMenuOpen = false)}
-									>
-										${page.label}
-									</app-link>
-								`,
-							)}
+							${pages.map((page) => html`
+								<app-link
+									to=${page.route}
+									.active=${this.currentPath === page.route}
+									class="block py-2 text-lg font-medium"
+								>
+									${page.label}
+								</app-link>
+							`)}
 						</div>
 
 						<div class="mt-6 border-t border-gray-900/10 pt-6">
@@ -152,6 +196,52 @@ export class SiteHeader extends LitElement {
 				position: sticky;
 				top: 0;
 				z-index: 50;
+			}
+			
+			.mobile-drawer-root {
+				pointer-events: none;
+			}
+			
+			.mobile-drawer-root.is-open {
+				pointer-events: auto;
+			}
+			
+			.mobile-backdrop {
+				opacity: 0;
+				pointer-events: none;
+				will-change: opacity;
+			}
+			
+			.mobile-drawer-root.is-open .mobile-backdrop {
+				opacity: 1;
+				pointer-events: auto;
+			}
+			
+			.mobile-panel {
+				transform: translate3d(100%, 0, 0);
+				box-shadow: none;
+				pointer-events: none;
+				will-change: transform;
+			}
+			
+			.mobile-drawer-root.is-open .mobile-panel {
+				transform: translate3d(0, 0, 0);
+				box-shadow:
+					0 25px 50px -12px rgb(15 23 42 / 0.22),
+					0 0 0 1px rgb(17 24 39 / 0.08);
+				pointer-events: auto;
+			}
+			
+			@media (prefers-reduced-motion: no-preference) {
+				.mobile-drawer-root:not(.is-instant) .mobile-backdrop {
+					transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+				}
+				
+				.mobile-drawer-root:not(.is-instant) .mobile-panel {
+					transition:
+						transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+						box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+				}
 			}
 		`,
 	]

@@ -4,6 +4,7 @@ import { localized, msg } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 import { getTrainings, type TrainingProgram } from '../../data/trainings.ts'
 import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
+import {auraBeamCss} from "../../styles/aura-beam.ts";
 
 @localized()
 @customElement('training-section-main')
@@ -43,7 +44,8 @@ export class TrainingSectionMain extends LitElement {
 		const contactHref = `/contact?service=${training.introId}`
 
 		return html`
-			<div class="mx-auto max-w-2xl overflow-hidden rounded-3xl bg-white shadow-xl shadow-teal-950/5 ring-1 ring-teal-950/10 transition-shadow duration-300 hover:shadow-2xl lg:max-w-none">
+			<div class="relative mx-auto max-w-2xl overflow-hidden rounded-3xl bg-white shadow-xl shadow-teal-950/5 ring-1 ring-teal-950/10 transition-shadow duration-300 hover:shadow-2xl lg:max-w-none">
+				<span class="aura-beam" aria-hidden="true"></span>
 				<div class=${training.image ? 'grid grid-cols-1 lg:grid-cols-12 lg:items-center' : 'mx-auto max-w-3xl p-8 sm:p-12'}>
 					${training.image ? html`
 						<div class="lg:col-span-6 lg:p-6">
@@ -145,6 +147,7 @@ export class TrainingSectionMain extends LitElement {
 
 	static override styles = [
 		tailwindCss,
+		auraBeamCss,
 		css`
 			:host {
 				display: block;

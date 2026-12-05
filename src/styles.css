@@ -1,4 +1,5 @@
 html {
+	scrollbar-gutter: stable;
 	scrollbar-color: #cbd5e1 #ffffff;
 }
 

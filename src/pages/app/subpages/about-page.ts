@@ -117,7 +117,7 @@ export class AboutPage extends LitElement {
 
 								<div class="mt-4 space-y-4 text-base/7 text-pretty text-gray-700 sm:text-lg/8">
 									<p>
-										${msg('Über viele Jahre durfte ich zahlreiche berührende Jenseitskontakte begleiten, die mein Vertrauen und meine Verbindung zur Geistigen Welt tief geprägt haben. Heute fließt all diese Erfahrung in ein neues Kapitel ein: Ich begleite Menschen mitten im Leben dabei, Klarheit bei persönlichen Fragen zu gewinnen, energetische Blockaden zu lösen und die eigene Intuition sowie innere Kraft zu stärken.')}
+										${msg('Durch unzählige, tief berührende Jenseitskontakte durfte ich wertvolle Erfahrungen sammeln, die ich nun von Herzen weitergeben möchte. Heute fließt all dieses Wissen in ein neues Kapitel meines Weges ein: Ich begleite Menschen mitten im Leben dabei, Klarheit bei persönlichen Fragen zu gewinnen, energetische Blockaden zu lösen und die eigene Intuition sowie innere Kraft zu stärken.')}
 									</p>
 									<p>
 										${msg('Ob im Aura-Reading, in der Energieheilung, in der medialen Begleitung oder gemeinsam im Übungszirkel – mir ist es eine Herzensangelegenheit, dir bodenständig, ehrlich und auf Augenhöhe zu begegnen, damit du deinen eigenen Weg gestärkt und mit Vertrauen weitergehen kannst.')}

@@ -4,6 +4,7 @@ import { localized, msg, str } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 import { getServices } from '../../data/services.ts'
 import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
+import {auraBeamCss} from "../../styles/aura-beam.ts";
 
 @localized()
 @customElement('service-section-main')
@@ -66,8 +67,9 @@ export class ServiceSectionMain extends LitElement {
 									<a
 										href=${currentLocalePath(serviceHref)}
 										@click=${(event: MouseEvent) => navigateFromLinkClick(event, serviceHref)}
-										class="group flex w-full flex-col items-center rounded-3xl bg-white/95 p-7 text-center shadow-md ring-1 ring-teal-900/10 transition-all duration-300 hover:bg-teal-50/25 hover:shadow-lg hover:ring-teal-500/40 sm:p-8 motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+										class="group relative flex w-full flex-col items-center rounded-3xl bg-white/95 p-7 text-center shadow-md ring-1 ring-teal-900/10 transition-all duration-300 hover:bg-teal-50/25 hover:shadow-lg hover:ring-teal-500/40 sm:p-8 motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
 									>
+										<span class="aura-beam-hover" aria-hidden="true"></span>
 										<img
 											class="mx-auto size-32 rounded-full object-cover shadow-md ring-4 ring-teal-50 transition-transform duration-300 sm:size-36 lg:size-40 motion-safe:group-hover:scale-105"
 											src=${service.image}
@@ -108,6 +110,7 @@ export class ServiceSectionMain extends LitElement {
 
 	static override styles = [
 		tailwindCss,
+		auraBeamCss,
 		css`
 			:host {
 				display: block;

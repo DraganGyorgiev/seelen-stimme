@@ -4,6 +4,7 @@ import { localized, msg } from '@lit/localize'
 import { navigateTo } from '../../router/navigate.ts'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 import '../../components/ui/app-button.ts'
+import {auraBeamCss} from "../../styles/aura-beam.ts";
 
 @localized()
 @customElement('service-card')
@@ -18,7 +19,8 @@ export class ServiceCard extends LitElement {
 
 	override render() {
 		return html`
-			<article class="group mx-auto max-w-5xl rounded-3xl bg-white p-6 shadow-lg shadow-teal-950/5 ring-1 ring-teal-950/10 transition-all duration-300 hover:shadow-xl hover:ring-teal-600/30 sm:p-10">
+			<article class="group relative mx-auto max-w-5xl rounded-3xl bg-white p-6 shadow-lg shadow-teal-950/5 ring-1 ring-teal-950/10 transition-all duration-300 hover:shadow-xl hover:ring-teal-600/30 sm:p-10">
+				<span class="aura-beam-hover" aria-hidden="true"></span>
 				<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12">
 					<div class="relative isolate mx-auto aspect-square w-48 shrink-0 sm:w-56 lg:mx-0 lg:w-64 xl:w-72">
 						<div class="pointer-events-none absolute -inset-2 -z-10 rounded-3xl bg-linear-to-tr from-teal-200/45 via-teal-50/25 to-amber-100/55 blur-sm" aria-hidden="true"></div>
@@ -75,6 +77,7 @@ export class ServiceCard extends LitElement {
 
 	static override styles = [
 		tailwindCss,
+		auraBeamCss,
 		css`
 			:host {
 				display: block;

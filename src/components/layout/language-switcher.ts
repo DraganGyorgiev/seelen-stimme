@@ -6,6 +6,7 @@ import tailwindCss from '../../tailwind/tailwindCss.ts'
 import { getLocale, localeLabels, localizedPath, otherLocale, stripLocale, type Locale } from '../../i18n/locale.ts'
 import { opensInNewBrowsingContext } from '../../router/link-click.ts'
 import { keepScrollOnNextNavigation } from '../../router/scroll-restoration.ts'
+import { runWithEnergyWave } from '../../utils/energy-wave.ts'
 
 @localized()
 @customElement('language-switcher')
@@ -23,8 +24,8 @@ export class LanguageSwitcher extends LitElement {
 	}
 
 	override disconnectedCallback() {
-		window.removeEventListener('vaadin-router-location-changed', this.onLocationChanged)
 		super.disconnectedCallback()
+		window.removeEventListener('vaadin-router-location-changed', this.onLocationChanged)
 	}
 
 	override render() {
@@ -60,11 +61,13 @@ export class LanguageSwitcher extends LitElement {
 	}
 
 	private switchLanguage(event: MouseEvent, target: string) {
-		if(opensInNewBrowsingContext(event)) return
+		if (opensInNewBrowsingContext(event)) return
 
 		event.preventDefault()
-		keepScrollOnNextNavigation()
-		Router.go(target)
+		runWithEnergyWave(() => {
+			keepScrollOnNextNavigation()
+			Router.go(target)
+		})
 	}
 
 	static override styles = tailwindCss
@@ -72,12 +75,12 @@ export class LanguageSwitcher extends LitElement {
 
 function splitLocation(location: string): [string, string] {
 	const queryStart = location.indexOf('?')
-	if(queryStart === -1) return [location, '']
+	if (queryStart === -1) return [location, '']
 	return [location.slice(0, queryStart), location.slice(queryStart)]
 }
 
 declare global {
 	interface HTMLElementTagNameMap {
-		'language-switcher': LanguageSwitcher;
+		'language-switcher': LanguageSwitcher
 	}
 }

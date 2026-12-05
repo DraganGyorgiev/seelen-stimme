@@ -6,6 +6,7 @@ import { getTrainings, type TrainingProgram } from '../../data/trainings.ts'
 import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
 import { buildWhatsAppUrl } from '../../utils/whatsapp.ts'
 import './mediumship-training.ts'
+import {auraBeamCss} from "../../styles/aura-beam.ts";
 
 @localized()
 @customElement('trainings-section')
@@ -252,7 +253,8 @@ export class TrainingsSection extends LitElement {
 					<mediumship-training .blocks=${training.blocks}></mediumship-training>
 				</section>
 
-				<section class="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-white px-6 py-10 shadow-xl ring-1 ring-gray-900/10 sm:px-10 sm:py-12">
+				<section class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-white px-6 py-10 shadow-xl ring-1 ring-gray-900/10 sm:px-10 sm:py-12">
+					<span class="aura-beam" aria-hidden="true"></span>
 					<div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
 						<div class="lg:col-span-7">
 							<h3 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
@@ -329,6 +331,7 @@ export class TrainingsSection extends LitElement {
 
 	static override styles = [
 		tailwindCss,
+		auraBeamCss,
 		css`
 			:host {
 				display: block;

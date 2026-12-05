@@ -1,6 +1,7 @@
 import { Router } from '@vaadin/router'
 import { opensInNewBrowsingContext } from './link-click.ts'
 import { getLocale, localizedPath, type Locale } from '../i18n/locale.ts'
+import { runWithEnergyWave } from '../utils/energy-wave.ts'
 
 /**
  * Call sites use the German path as the canonical name of a page; the locale prefix is applied here so
@@ -13,12 +14,22 @@ export function currentLocalePath(path: string) {
 }
 
 export function navigateTo(path: string) {
-	Router.go(currentLocalePath(path))
+	runWithEnergyWave(() => Router.go(currentLocalePath(path)))
 }
 
 export function navigateFromLinkClick(event: MouseEvent, to: string) {
-	if(opensInNewBrowsingContext(event)) return
+	if (opensInNewBrowsingContext(event)) return
 
 	event.preventDefault()
-	navigateTo(to)
+	const target = currentLocalePath(to)
+	const targetUrl = new URL(target, window.location.origin)
+
+	if (targetUrl.pathname === window.location.pathname) {
+		Router.go(target)
+		return
+	}
+
+	runWithEnergyWave(() => {
+		Router.go(target)
+	})
 }

@@ -6,12 +6,15 @@ import { defaultService, findService, getServices } from '../../data/services.ts
 import { findTrainingOffering, getTrainings } from '../../data/trainings.ts'
 import { getLocale } from '../../i18n/locale.ts'
 import '../../components/ui/app-toast.ts'
+import '../../components/ui/app-select.ts'
+import type { AppSelect, AppSelectGroup, AppSelectOption } from '../../components/ui/app-select.ts'
 import { currentLocalePath } from '../../router/navigate.ts'
 import { buildWhatsAppUrl } from '../../utils/whatsapp.ts'
 
 const netlifyFormName = 'contact'
 const toastDurationMs = 8000
 const defaultPaceValue = 'Noch offen – gerne im Kennenlerngespräch klären'
+const defaultZirkelLevel = 'Einsteiger'
 const inputClasses =
 	'block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-teal-600'
 
@@ -34,6 +37,7 @@ type TextField = {
 export class ContactPage extends LitElement {
 	@state() private selectedOfferingId = ''
 	@state() private selectedDuration = ''
+	@state() private selectedZirkelLevel = defaultZirkelLevel
 	@state() private selectedPace = defaultPaceValue
 	@state() private isSubmitting = false
 	@state() private toastOpen = false
@@ -96,6 +100,7 @@ export class ContactPage extends LitElement {
 		this.showToast('success')
 		this.privacyError = false
 		this.hasExplicitService = false
+		this.selectedZirkelLevel = defaultZirkelLevel
 		form.reset()
 		this.selectOffering(defaultService().id)
 	}
@@ -110,7 +115,11 @@ export class ContactPage extends LitElement {
 
 	private handleServiceChange(event: Event) {
 		this.hasExplicitService = true
-		this.selectOffering((event.target as HTMLSelectElement).value)
+		this.selectOffering((event.currentTarget as AppSelect).value)
+	}
+
+	private focusSelect(id: string) {
+		this.renderRoot.querySelector<AppSelect>(`#${id}`)?.focusTrigger(true)
 	}
 
 	private scrollToDirectContact() {
@@ -126,14 +135,57 @@ export class ContactPage extends LitElement {
 			? (durationOptions.find((option) => option.value === this.selectedDuration)?.price ?? '')
 			: (service?.price ?? trainingMatch?.priceLabel ?? '')
 
+		const serviceGroups: AppSelectGroup[] = [
+			{
+				label: msg('Einzelsitzungen & Zirkel'),
+				options: getServices().map((option) => ({
+					value: option.id,
+					label: option.title,
+				})),
+			},
+			{
+				label: msg('Ausbildungen'),
+				options: getTrainings().flatMap((training) => [
+					{ value: training.introId, label: training.introOptionTitle },
+					{ value: training.id, label: training.title },
+				]),
+			},
+		]
+
+		const durationSelectOptions: AppSelectOption[] = durationOptions
+			? durationOptions.map((option) => ({
+				value: option.value,
+				label: option.label,
+				badge: option.price,
+			}))
+			: []
+
+		const zirkelSelectOptions: AppSelectOption[] = [
+			{ value: 'Einsteiger', label: msg('Einsteiger') },
+			{ value: 'Fortgeschritten', label: msg('Fortgeschritten') },
+		]
+
+		const paceSelectOptions: AppSelectOption[] = trainingMatch
+			? [
+				...(trainingMatch.isIntroCall
+					? [{ value: defaultPaceValue, label: msg('Noch offen – gerne im Kennenlerngespräch klären') }]
+					: []),
+				...trainingMatch.training.paceOptions.map((pace) => ({
+					value: pace.value,
+					label: pace.title,
+					sublabel: pace.schedule,
+				})),
+			]
+			: []
+
 		return html`
 			<app-toast
 				.open=${this.toastOpen}
 				.type=${this.toastType}
 				.heading=${this.toastType === 'success' ? msg('Nachricht gesendet') : msg('Sendefehler')}
 				.message=${this.toastType === 'success'
-					? msg('Vielen Dank! Ich habe deine Nachricht erhalten und melde mich in Kürze.')
-					: msg('Hoppla! Etwas ist schiefgelaufen. Bitte überprüfe deine Internetverbindung oder schreibe mir direkt per E-Mail.')}
+			? msg('Vielen Dank! Ich habe deine Nachricht erhalten und melde mich in Kürze.')
+			: msg('Hoppla! Etwas ist schiefgelaufen. Bitte überprüfe deine Internetverbindung oder schreibe mir direkt per E-Mail.')}
 				@close=${() => (this.toastOpen = false)}
 			></app-toast>
 
@@ -171,97 +223,87 @@ export class ContactPage extends LitElement {
 								${this.textFields().map((field) => this.renderTextField(field))}
 
 								<div class="sm:col-span-2">
-									<label for="service" class="required-field block text-sm/6 font-semibold text-gray-900">${msg('Leistung')}</label>
+									<label
+										@click=${() => this.focusSelect('service')}
+										class="required-field block cursor-pointer text-sm/6 font-semibold text-gray-900"
+									>
+										${msg('Leistung')}
+									</label>
 									<div class="mt-2.5">
-										<select
-											required
+										<app-select
 											id="service"
-											class=${inputClasses}
-											@invalid=${(event: Event) => showRequiredMessage(event, msg('Bitte wähle eine Leistung aus!'))}
-											@input=${clearRequiredMessage}
+											.label=${msg('Leistung')}
+											.value=${this.selectedOfferingId}
+											.groups=${serviceGroups}
 											@change=${this.handleServiceChange}
-										>
-											<optgroup label=${msg('Einzelsitzungen & Zirkel')}>
-												${getServices().map((option) => html`
-													<option value=${option.id} .selected=${option.id === this.selectedOfferingId}>${option.title}</option>
-												`)}
-											</optgroup>
-											<optgroup label=${msg('Ausbildungen')}>
-												${getTrainings().map((training) => html`
-													<option value=${training.introId} .selected=${training.introId === this.selectedOfferingId}>${training.introOptionTitle}</option>
-													<option value=${training.id} .selected=${training.id === this.selectedOfferingId}>${training.title}</option>
-												`)}
-											</optgroup>
-										</select>
+										></app-select>
 										<input type="hidden" name="service" .value=${activeTitle} />
 									</div>
 								</div>
 
 								${durationOptions ? html`
-									<div class="sm:col-span-2">
-										<label for="duration" class="required-field block text-sm/6 font-semibold text-gray-900">${msg('Dauer')}</label>
-										<div class="mt-2.5">
-											<select
-												required
-												id="duration"
-												name="duration"
-												class=${inputClasses}
-												@invalid=${(event: Event) => showRequiredMessage(event, msg('Bitte wähle eine Dauer aus!'))}
-												@input=${clearRequiredMessage}
-												@change=${(event: Event) => (this.selectedDuration = (event.target as HTMLSelectElement).value)}
-											>
-												<option value="" disabled hidden>${msg('Bitte auswählen')}</option>
-												${durationOptions.map((option) => html`
-													<option value=${option.value} .selected=${option.value === this.selectedDuration}>${option.label} – ${option.price}</option>
-												`)}
-											</select>
-										</div>
-									</div>
-								` : nothing}
+			<div class="conditional-field sm:col-span-2">
+				<label
+					@click=${() => this.focusSelect('duration')}
+					class="required-field block cursor-pointer text-sm/6 font-semibold text-gray-900"
+				>
+					${msg('Dauer')}
+				</label>
+				<div class="mt-2.5">
+					<app-select
+						id="duration"
+						.label=${msg('Dauer')}
+						.placeholder=${msg('Bitte auswählen')}
+						.value=${this.selectedDuration}
+						.options=${durationSelectOptions}
+						@change=${(event: Event) => (this.selectedDuration = (event.currentTarget as AppSelect).value)}
+					></app-select>
+					<input type="hidden" name="duration" .value=${this.selectedDuration} />
+				</div>
+			</div>
+		` : nothing}
 
 								${service?.id === 'oz' ? html`
-									<div class="sm:col-span-2">
-										<label for="zirkel-level" class="block text-sm/6 font-semibold text-gray-900">
-											${msg('Erfahrungsniveau')}
-										</label>
-										<div class="mt-2.5">
-											<select id="zirkel-level" name="zirkel-level" class=${inputClasses}>
-												<option value="Einsteiger">${msg('Einsteiger')}</option>
-												<option value="Fortgeschritten">${msg('Fortgeschritten')}</option>
-											</select>
-										</div>
-									</div>
-								` : nothing}
+			<div class="conditional-field sm:col-span-2">
+				<label
+					@click=${() => this.focusSelect('zirkel-level')}
+					class="block cursor-pointer text-sm/6 font-semibold text-gray-900"
+				>
+					${msg('Erfahrungsniveau')}
+				</label>
+				<div class="mt-2.5">
+					<app-select
+						id="zirkel-level"
+						.label=${msg('Erfahrungsniveau')}
+						.value=${this.selectedZirkelLevel}
+						.options=${zirkelSelectOptions}
+						@change=${(event: Event) => (this.selectedZirkelLevel = (event.currentTarget as AppSelect).value)}
+					></app-select>
+					<input type="hidden" name="zirkel-level" .value=${this.selectedZirkelLevel} />
+				</div>
+			</div>
+		` : nothing}
 
 								${trainingMatch ? html`
-									<div class="sm:col-span-2">
-										<label
-											for="ausbildung-zeitmodell"
-											class="${trainingMatch.isIntroCall ? '' : 'required-field '}block text-sm/6 font-semibold text-gray-900">
-											${msg('Gewünschtes Zeitmodell')}
-										</label>
-										<div class="mt-2.5">
-											<select
-												?required=${!trainingMatch.isIntroCall}
-												id="ausbildung-zeitmodell"
-												name="ausbildung-zeitmodell"
-												class=${inputClasses}
-												@invalid=${(event: Event) => showRequiredMessage(event, msg('Bitte wähle ein Zeitmodell aus!'))}
-												@input=${clearRequiredMessage}
-												@change=${(event: Event) => (this.selectedPace = (event.target as HTMLSelectElement).value)}
-											>
-												${trainingMatch.isIntroCall ? html`
-													<option value=${defaultPaceValue} .selected=${this.selectedPace === defaultPaceValue}>
-														${msg('Noch offen – gerne im Kennenlerngespräch klären')}
-													</option>
-												` : nothing}
-												${trainingMatch.training.paceOptions.map((pace) => html`
-													<option value=${pace.value} .selected=${this.selectedPace === pace.value}>${pace.title} (${pace.schedule})</option>
-												`)}
-											</select>
-										</div>
-									</div>
-								` : nothing}
+			<div class="conditional-field sm:col-span-2">
+				<label
+					@click=${() => this.focusSelect('ausbildung-zeitmodell')}
+					class="${trainingMatch.isIntroCall ? '' : 'required-field '}block cursor-pointer text-sm/6 font-semibold text-gray-900"
+				>
+					${msg('Gewünschtes Zeitmodell')}
+				</label>
+				<div class="mt-2.5">
+					<app-select
+						id="ausbildung-zeitmodell"
+						.label=${msg('Gewünschtes Zeitmodell')}
+						.value=${this.selectedPace}
+						.options=${paceSelectOptions}
+						@change=${(event: Event) => (this.selectedPace = (event.currentTarget as AppSelect).value)}
+					></app-select>
+					<input type="hidden" name="ausbildung-zeitmodell" .value=${this.selectedPace} />
+				</div>
+			</div>
+		` : nothing}
 
 								<div class="sm:col-span-2">
 									<label for="message" class="block text-sm/6 font-semibold text-gray-900">${msg('Nachricht')}</label>
@@ -282,26 +324,26 @@ export class ContactPage extends LitElement {
 												aria-invalid=${this.privacyError ? 'true' : 'false'}
 												class="size-4 rounded text-teal-600 focus:ring-teal-500 ${this.privacyError ? 'border-red-500 ring-2 ring-red-500/40' : 'border-gray-300'}"
 												@invalid=${(event: Event) => {
-													this.privacyError = true
-													showRequiredMessage(event, msg('Bitte stimme der Datenschutzerklärung zu!'))
-												}}
+			this.privacyError = true
+			showRequiredMessage(event, msg('Bitte stimme der Datenschutzerklärung zu!'))
+		}}
 												@change=${(event: Event) => {
-													this.privacyError = false
-													clearRequiredMessage(event)
-												}}
+			this.privacyError = false
+			clearRequiredMessage(event)
+		}}
 											/>
 										</div>
 										<label for="privacy-consent" class="required-field text-sm/6 ${this.privacyError ? 'text-red-600' : 'text-gray-600'}">
 											${msg(html`Ich habe die
-											<a href=${currentLocalePath('/datenschutz')} target="_blank" rel="noopener" class="font-semibold text-teal-700 underline">Datenschutzerklärung</a>
-											gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.`)}
+		<a href=${currentLocalePath('/datenschutz')} target="_blank" rel="noopener" class="font-semibold text-teal-700 underline">Datenschutzerklärung</a>
+		gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage zu.`)}
 										</label>
 									</div>
 									${this.privacyError ? html`
-										<p role="alert" class="mt-1.5 text-sm text-red-600">
-											${msg('Bitte stimme der Datenschutzerklärung zu, um die Nachricht zu senden.')}
-										</p>
-									` : nothing}
+			<p role="alert" class="mt-1.5 text-sm text-red-600">
+				${msg('Bitte stimme der Datenschutzerklärung zu, um die Nachricht zu senden.')}
+			</p>
+		` : nothing}
 								</div>
 							</div>
 
@@ -309,9 +351,16 @@ export class ContactPage extends LitElement {
 								<button
 									type="submit"
 									?disabled=${this.isSubmitting}
-									class="inline-flex items-center justify-center rounded-md bg-teal-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-teal-700 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.02] motion-safe:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+									aria-busy=${this.isSubmitting ? 'true' : 'false'}
+									class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-teal-700 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-80"
 								>
-									${this.isSubmitting ? msg('Wird gesendet …') : msg('Nachricht senden')}
+									${this.isSubmitting
+			? html`<svg class="size-4 animate-spin text-white" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+				<circle class="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+				<path class="opacity-95" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V1C5.925 1 1 5.925 1 12h3Z"></path>
+			</svg>`
+			: nothing}
+									<span>${this.isSubmitting ? msg('Wird gesendet …') : msg('Nachricht senden')}</span>
 								</button>
 							</div>
 
@@ -421,7 +470,7 @@ export class ContactPage extends LitElement {
 								href=${buildWhatsAppUrl(this.hasExplicitService ? activeTitle : undefined)}
 								target="_blank"
 								rel="noopener"
-								class="mt-8 inline-flex items-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1da851] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+								class="mt-8 inline-flex items-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1da851] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
 							>
 								<svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 									<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.896 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/>
@@ -471,9 +520,26 @@ export class ContactPage extends LitElement {
 			:host {
 				display: block;
 			}
-			
+
 			.required-field::after {
 				content: ' *';
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				.conditional-field {
+					animation: field-reveal 220ms cubic-bezier(0.22, 1, 0.36, 1);
+				}
+			}
+
+			@keyframes field-reveal {
+				from {
+					opacity: 0;
+					transform: translateY(-6px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
 			}
 		`,
 	]
