@@ -1,16 +1,17 @@
 import { LitElement, html, css } from 'lit'
-import { customElement, state } from 'lit/decorators.js'
+import { customElement, eventOptions, state } from 'lit/decorators.js'
 import { localized, msg, str } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 import { getServices } from '../../data/services.ts'
 import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
-import {auraBeamCss} from "../../styles/aura-beam.ts";
+import { auraBeamCss } from '../../styles/aura-beam.ts'
 
 @localized()
 @customElement('service-section-main')
 export class ServiceSectionMain extends LitElement {
 	@state() private activeSlide = 0
 
+	@eventOptions({ passive: true })
 	private handleCarouselScroll(event: Event) {
 		const list = event.currentTarget as HTMLElement
 		const firstCard = list.querySelector('li')
@@ -29,7 +30,14 @@ export class ServiceSectionMain extends LitElement {
 		const target = cards?.[index]
 		if (!list || !target) return
 
-		list.scrollTo({ left: target.offsetLeft - 24, behavior: 'smooth' })
+		const prefersReducedMotion =
+			typeof window.matchMedia === 'function' &&
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+		list.scrollTo({
+			left: Math.max(0, target.offsetLeft - 24),
+			behavior: prefersReducedMotion ? 'auto' : 'smooth',
+		})
 		this.activeSlide = index
 	}
 
@@ -58,7 +66,7 @@ export class ServiceSectionMain extends LitElement {
 					<ul
 						role="list"
 						@scroll=${this.handleCarouselScroll}
-						class="services-carousel -mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 sm:mx-auto sm:mt-16 sm:grid sm:max-w-2xl sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:mx-0 lg:max-w-none ${lgGridCols}"
+						class="services-carousel -mx-6 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pt-3 pb-6 sm:mx-auto sm:mt-16 sm:grid sm:max-w-2xl sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 lg:mx-0 lg:max-w-none ${lgGridCols}"
 					>
 						${services.map((service) => {
 							const serviceHref = `/services#${service.id}`
@@ -67,7 +75,7 @@ export class ServiceSectionMain extends LitElement {
 									<a
 										href=${currentLocalePath(serviceHref)}
 										@click=${(event: MouseEvent) => navigateFromLinkClick(event, serviceHref)}
-										class="group relative flex w-full flex-col items-center rounded-3xl bg-white/95 p-7 text-center shadow-md ring-1 ring-teal-900/10 transition-all duration-300 hover:bg-teal-50/25 hover:shadow-lg hover:ring-teal-500/40 sm:p-8 motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+										class="group relative flex w-full flex-col items-center rounded-3xl bg-white p-7 text-center shadow-md ring-1 ring-teal-900/10 transition-all duration-300 hover:bg-teal-50/25 hover:shadow-lg hover:ring-teal-500/40 sm:p-8 motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
 									>
 										<span class="aura-beam-hover" aria-hidden="true"></span>
 										<img
@@ -85,11 +93,12 @@ export class ServiceSectionMain extends LitElement {
 										</span>
 									</a>
 								</li>
-							`})}
+							`
+						})}
 					</ul>
 
 					<div
-						class="mt-4 flex items-center justify-center gap-2 sm:hidden"
+						class="mt-2 flex items-center justify-center gap-2 sm:hidden"
 						role="group"
 						aria-label=${msg('Leistungen durchblättern')}
 					>
@@ -115,12 +124,12 @@ export class ServiceSectionMain extends LitElement {
 			:host {
 				display: block;
 			}
-			
+
 			.services-carousel {
 				scrollbar-width: none;
 				-ms-overflow-style: none;
 			}
-			
+
 			.services-carousel::-webkit-scrollbar {
 				display: none;
 			}
