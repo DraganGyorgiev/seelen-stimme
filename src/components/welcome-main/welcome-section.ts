@@ -5,6 +5,7 @@ import tailwindCss from '../../tailwind/tailwindCss.ts'
 import imgMain from '../../assets/about_me_main.webp'
 import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
 import '../home/cta-buttons.ts'
+import '../ui/voice-greeting.ts
 
 export type HomeSectionTarget = 'services' | 'trainings' | 'reviews'
 
@@ -69,12 +70,11 @@ export class WelcomeSection extends LitElement {
 							<p class="mx-auto mt-4 max-w-xl text-base/7 text-pretty text-gray-700 sm:mt-5 sm:text-lg/8 md:mx-0">
 								${msg(html`Schön, dass du hier bist. Ich bin <strong>Stefana Gyorgiev</strong> und begleite dich einfühlsam,
 										bodenständig und auf Augenhöhe – bei persönlichen Lebensfragen, energetischer Balance und der
-										Entfaltung deiner eigenen Hellsinne.`
-								)}
+										Entfaltung deiner eigenen Hellsinne.`)}
 							</p>
 
 							<p class="mx-auto mt-3 hidden max-w-xl text-base/7 text-gray-600 sm:block md:mx-0">
-								${msg('Aus der Erfahrung vieler berührender Jenseitskontakte und medialer Sitzungen biete ich dir einen geschützten Raum, in dem du dich sicher, verstanden und vollkommen angenommen fühlst.')}
+								${msg('Aus der Erfahrung zahlreicher medialer Sitzungen und energetischer Begleitungen biete ich dir einen geschützten Raum, in dem du dich sicher, verstanden und vollkommen angenommen fühlst.')}
 								<a
 									href=${currentLocalePath('/about')}
 									@click=${(event: MouseEvent) => navigateFromLinkClick(event, '/about')}
@@ -85,7 +85,7 @@ export class WelcomeSection extends LitElement {
 								</a>
 							</p>
 
-							<div class="mt-6 flex justify-center sm:mt-8 md:justify-start">
+							<div class="mt-6 flex justify-center sm:mt-7 md:justify-start">
 								<cta-buttons></cta-buttons>
 							</div>
 
@@ -100,7 +100,7 @@ export class WelcomeSection extends LitElement {
 								</a>
 							</div>
 
-							<div class="mt-6 flex justify-center md:justify-start">
+							<div class="mt-5 flex justify-center md:justify-start">
 								<button
 									type="button"
 									@click=${() => this.scrollToSection('reviews')}
