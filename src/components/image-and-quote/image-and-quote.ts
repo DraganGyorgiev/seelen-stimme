@@ -28,8 +28,9 @@ export class ImageAndQuote extends LitElement {
 						<div class="absolute inset-x-0 bottom-0 flex justify-center px-6 pb-8 text-center sm:px-10 sm:pb-12 [text-shadow:0_2px_12px_rgb(0_0_0/0.7)]">
 							<figure class="max-w-3xl">
 								<blockquote class="text-lg font-semibold text-balance text-white italic sm:text-2xl lg:text-3xl">
-									<p>${msg(html`„Was man tief in seinem Herzen besitzt,<br />kann man nicht durch den Tod verlieren.“`)}</p>
-								</blockquote>
+								    <p>${msg(html`„Sobald du dir vertraust,<br />sobald weißt du zu leben.“`)}</p>
+							    </blockquote>
+
 								<figcaption class="mt-2.5 text-xs font-medium tracking-wide text-amber-100/95 sm:mt-4 sm:text-base">Johann Wolfgang von Goethe</figcaption>
 							</figure>
 						</div>
