@@ -16,8 +16,7 @@ const toastDurationMs = 8000
 const unsureOfferingId = 'unsure'
 const defaultPaceValue = 'Noch offen – gerne im Kennenlerngespräch klären'
 const defaultZirkelLevel = 'Einsteiger'
-const inputClasses =
-	'block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-teal-600'
+const inputClasses = 'block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-teal-600'
 
 const showRequiredMessage = (event: Event, message: string) =>
 	(event.currentTarget as HTMLInputElement).setCustomValidity(message)
@@ -156,6 +155,8 @@ export class ContactPage extends LitElement {
 				? (durationOptions.find((option) => option.value === this.selectedDuration)?.price ?? '')
 				: (service?.price ?? trainingMatch?.priceLabel ?? '')
 
+		const addressRequired = !isUnsure && !trainingMatch?.isIntroCall
+
 		const serviceGroups: AppSelectGroup[] = [
 			{
 				label: msg('Einzelsitzungen & Zirkel'),
@@ -245,7 +246,7 @@ export class ContactPage extends LitElement {
 					>
 						<div class="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
 							<div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-								${this.textFields().map((field) => this.renderTextField(field))}
+								${this.textFields(addressRequired).map((field) => this.renderTextField(field))}
 
 								<div class="sm:col-span-2">
 									<label
@@ -518,12 +519,13 @@ export class ContactPage extends LitElement {
 		`
 	}
 
-	private textFields(): TextField[] {
+	private textFields(addressRequired: boolean): TextField[] {
 		return [
 			{ name: 'first-name', label: msg('Vorname'), type: 'text', autocomplete: 'given-name', fullWidth: false, required: true },
 			{ name: 'last-name', label: msg('Nachname'), type: 'text', autocomplete: 'family-name', fullWidth: false, required: true },
 			{ name: 'email', label: msg('E-Mail'), type: 'email', autocomplete: 'email', fullWidth: true, required: true },
 			{ name: 'phone-number', label: msg('Telefonnummer'), type: 'tel', autocomplete: 'tel', fullWidth: true, required: false },
+			{ name: 'address', label: msg('Anschrift'), type: 'text', autocomplete: 'street-address', fullWidth: true, required: addressRequired },
 		]
 	}
 
