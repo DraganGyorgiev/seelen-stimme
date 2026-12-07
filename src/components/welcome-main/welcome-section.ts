@@ -5,7 +5,6 @@ import tailwindCss from '../../tailwind/tailwindCss.ts'
 import imgMain from '../../assets/about_me_main.webp'
 import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
 import '../home/cta-buttons.ts'
-import '../ui/voice-greeting.ts
 
 export type HomeSectionTarget = 'services' | 'trainings' | 'reviews'
 
