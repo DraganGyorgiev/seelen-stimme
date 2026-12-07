@@ -8,7 +8,6 @@ const googleReviewsUrl = 'https://maps.app.goo.gl/DBwXMkc1PNy9HAT96'
 type Testimonial = {
 	author: string
 	initials: string
-	tag: string
 	highlight: string
 	quote: string
 	source: 'google' | 'direct'
@@ -19,7 +18,6 @@ function getTestimonials(): Testimonial[] {
 		{
 			author: 'Andrea Schönen',
 			initials: 'AS',
-			tag: msg('Aura-Reading'),
 			highlight: msg('Mit Leib und Seele bei ihrer Arbeit dabei'),
 			quote: msg(
 				'Stefana ist so ein Herzensmensch. Ich hab schon fast alles bei ihr gebucht. Das Nächste, was ich noch buchen werde, ist ein Aura-Reading. Sie ist mit Leib und Seele bei ihrer Arbeit dabei. Es tut gut, so einen lieben Menschen an seiner Seite zu haben. Ich kann sie jedem wirklich nur empfehlen.',
@@ -29,7 +27,6 @@ function getTestimonials(): Testimonial[] {
 		{
 			author: 'Stef_anie',
 			initials: 'S',
-			tag: msg('Mediale Begleitung'),
 			highlight: msg('Ganz viel Feingefühl, Herz und Humor'),
 			quote: msg(
 				'Stefi ist ein absolut empfehlenswertes Medium. Mittlerweile hat sie mir schon in den unterschiedlichsten Situationen geholfen – ich hab mich zu jeder Zeit bestens aufgehoben gefühlt! Sie hat eine wahnsinnige Gabe! Ihre Arbeit ist Gold wert und mit Geld kaum aufzuwiegen. Für mich ein absoluter Profi, mit ganz viel Feingefühl, aber auch sehr viel Herz und Humor.',
@@ -39,7 +36,6 @@ function getTestimonials(): Testimonial[] {
 		{
 			author: 'Martina Klein',
 			initials: 'MK',
-			tag: msg('Mediale Begleitung'),
 			highlight: msg('Leichtigkeit und innere Ruhe zurückbekommen'),
 			quote: msg(
 				'Ich hatte ja schließlich die verschiedensten Sitzungen bei dir … und ich muss sagen, ich bin immer noch völlig begeistert und tief berührt. Durch deine wundervolle Arbeit habe ich so viel Leichtigkeit, innere Ruhe und vor allem Trost in meinem Leben zurückbekommen. Danke von Herzen für deine einfühlsame Begleitung und dafür, dass du mich auf diesem Weg so unterstützt hast!',
@@ -49,7 +45,6 @@ function getTestimonials(): Testimonial[] {
 		{
 			author: 'Bianca B.',
 			initials: 'BB',
-			tag: msg('Übungszirkel & Ausbildung'),
 			highlight: msg('Liebevoll ausgearbeitet und individuell fördernd'),
 			quote: msg(
 				'Stefana ist ein außergewöhnlich tolles Medium mit einer ganz besonderen Gabe. In den liebevoll ausgearbeiteten Übungszirkeln, die mediale Menschen mit tollen Übungen so viel weiterbringen, bin ich unheimlich gerne dabei. Ich bin mir ziemlich sicher, so wie ich Stefi kenne, dass ihre neu herausgebrachte Ausbildung von gleicher Qualität ist und die Menschen ganz individuell sehr stark fördert.',
@@ -59,7 +54,6 @@ function getTestimonials(): Testimonial[] {
 		{
 			author: 'Petra',
 			initials: 'P',
-			tag: msg('Medialer Übungszirkel'),
 			highlight: msg('Ansprechende Meditationen, die viel Wissen vermitteln'),
 			quote: msg(
 				'Liebe Stefana, auch ich möchte mich von Herzen bei dir bedanken für deine liebevolle Begleitung und für deine Arbeit mit dem Zirkel. Diese Zirkel sind toll ausgearbeitet, mit ansprechenden Meditationen und Themen, die viel Wissen vermitteln.',
@@ -69,7 +63,6 @@ function getTestimonials(): Testimonial[] {
 		{
 			author: 'Iris Hoffner',
 			initials: 'IH',
-			tag: msg('Einzelsitzung'),
 			highlight: msg('Alles hat zu 100 Prozent gepasst'),
 			quote: msg(
 				'1000 Dank nochmal … Ich habe sowas noch nie erlebt. Es hat alles gestimmt, so viele Informationen, das hättest du niemals von irgendjemandem wissen können. Alles hat zu 100 Prozent gepasst – es war magisch! Ich danke dir von ganzem Herzen!',
@@ -138,6 +131,16 @@ export class CustomerReview extends LitElement {
 					`,
 				)}
 			</div>
+		`
+	}
+
+	private renderQuoteMark() {
+		return html`
+			<svg class="size-6 shrink-0 text-teal-600/20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849H0V3h9.983Zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849H14V3h10Z"
+				/>
+			</svg>
 		`
 	}
 
@@ -226,7 +229,7 @@ export class CustomerReview extends LitElement {
 					<div
 						data-review-track
 						@scroll=${this.handleTrackScroll}
-						class="review-track -mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:mt-16 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-8"
+						class="review-track -mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pt-2 pb-6 md:mx-0 md:mt-16 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pt-0 md:pb-0 lg:grid-cols-3 lg:gap-8"
 					>
 						${testimonials.map(
 							(item) => html`
@@ -239,14 +242,10 @@ export class CustomerReview extends LitElement {
 											<div role="img" aria-label=${msg('5 von 5 Sternen')}>
 												${this.renderStars()}
 											</div>
-											<span
-												class="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 ring-1 ring-teal-600/15 ring-inset"
-											>
-												${item.tag}
-											</span>
+											${this.renderQuoteMark()}
 										</div>
 
-										<p class="mt-5 text-base/6 font-semibold tracking-tight text-pretty text-gray-900 sm:text-lg/7">
+										<p class="mt-4 text-base/6 font-semibold tracking-tight text-pretty text-gray-900 sm:text-lg/7">
 											${item.highlight}
 										</p>
 
@@ -279,7 +278,7 @@ export class CustomerReview extends LitElement {
 						<div class="w-1 shrink-0 md:hidden" aria-hidden="true"></div>
 					</div>
 
-					<div class="mt-4 flex items-center justify-between px-1 md:hidden">
+					<div class="mt-2 flex items-center justify-between px-1 md:hidden">
 						<div class="flex items-center gap-2" role="tablist" aria-label=${msg('Erfahrungsberichte durchblättern')}>
 							${testimonials.map(
 								(item, index) => html`
