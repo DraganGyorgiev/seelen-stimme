@@ -232,7 +232,7 @@ export class ContactPage extends LitElement {
 									@click=${this.scrollToDirectContact}
 									class="cursor-pointer rounded-sm font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
 								>
-									${msg('direkt per WhatsApp & Telefon ↓')}
+									${msg('direkt per WhatsApp & Email ↓')}
 								</button>
 							</p>
 						</div>
