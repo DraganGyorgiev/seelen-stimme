@@ -11,7 +11,7 @@ export class CtaSection extends LitElement {
 	override render() {
 		const reassurances = [
 			msg('Kein Vorwissen nötig'),
-			msg('Online & vor Ort in Neuberg'),
+			msg('Online'),
 			msg('100 % unverbindliche Anfrage'),
 		]
 
