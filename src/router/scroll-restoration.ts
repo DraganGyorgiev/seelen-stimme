@@ -104,16 +104,21 @@ export function restoreScrollPosition() {
 	}
 
 	if (document.body) {
+		if (document.body) {
 		document.body.style.overflow = ''
 	}
 
+	const target = decideScrollTarget(context)
+	if (target.type === 'none') {
+		isNavigating = false
+		return
+	}
+
 	if (target.type === 'top') {
-		if (document.activeElement?.localName === 'site-footer') {
-			;(document.activeElement as HTMLElement).blur()
-		}
+		blurPersistentFooterFocus()
 		scrollPositions.set(currentEntryKey, 0)
 		scrollToInstant(0)
-		settleScrollTowards(0, topVerifyFrames, generation, true)
+		settleScrollTowards(0, 4, generation, true)
 		return
 	}
 
@@ -168,4 +173,18 @@ function stampEntryKey() {
 	const key = nextEntryKey++
 	history.replaceState({ ...(history.state as object), scrollKey: key }, '')
 	return key
+}
+
+function blurPersistentFooterFocus() {
+	let active: Element | null = document.activeElement
+	let insideFooter = false
+	while (active) {
+		if (active.localName === 'site-footer') insideFooter = true
+		const next: Element | null = active.shadowRoot?.activeElement ?? null
+		if (!next) break
+		active = next
+	}
+	if (insideFooter && active instanceof HTMLElement) {
+		active.blur()
+	}
 }
