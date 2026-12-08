@@ -4,7 +4,7 @@ import { localized, msg } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 import imgMain from '../../assets/about_me_main.webp'
 import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
-import '../home/cta-buttons.ts'
+import '../ui/voice-greeting.ts'
 
 export type HomeSectionTarget = 'services' | 'trainings' | 'reviews'
 
@@ -84,33 +84,19 @@ export class WelcomeSection extends LitElement {
 								</a>
 							</p>
 
-							<div class="mt-6 flex justify-center sm:mt-7 md:justify-start">
-								<cta-buttons></cta-buttons>
-							</div>
-
-							<div class="mt-4 sm:hidden">
+							<div class="mt-3 sm:hidden">
 								<a
 									href=${currentLocalePath('/about')}
 									@click=${(event: MouseEvent) => navigateFromLinkClick(event, '/about')}
-									class="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-600"
+									class="inline-flex items-center gap-1 text-sm font-semibold text-teal-700 hover:text-teal-600"
 								>
 									${msg('Mehr über meinen Weg erfahren')}
 									<span aria-hidden="true">→</span>
 								</a>
 							</div>
 
-							<div class="mt-5 flex justify-center md:justify-start">
-								<button
-									type="button"
-									@click=${() => this.scrollToSection('reviews')}
-									class="group inline-flex cursor-pointer flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl bg-amber-50/75 px-3.5 py-2 text-xs text-gray-700 ring-1 ring-amber-500/20 transition hover:bg-amber-50 md:justify-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-								>
-									<span class="tracking-tight text-amber-500" aria-hidden="true">★★★★★</span>
-									<span class="italic">„${msg('Es hat alles gestimmt – einfach magisch & berührend.')}“</span>
-									<span class="font-semibold text-teal-700 group-hover:text-teal-600">
-										${msg('Stimmen lesen')} ↓
-									</span>
-								</button>
+							<div class="voice-slot mt-6 flex justify-center md:justify-start">
+								<voice-greeting></voice-greeting>
 							</div>
 						</div>
 					</div>
@@ -150,6 +136,10 @@ export class WelcomeSection extends LitElement {
 		css`
 			:host {
 				display: block;
+			}
+
+			.voice-slot:has(voice-greeting[hidden]) {
+				display: none;
 			}
 		`,
 	]
