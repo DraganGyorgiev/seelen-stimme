@@ -1,7 +1,30 @@
+export const ROUTE_READY_EVENT = 'ss:route-ready'
+
 let cancelActivePortal: (() => void) | null = null
+let cachedFreezeSheet: CSSStyleSheet | null | undefined
 
 const SKIP_TAGS = new Set(['script', 'noscript', 'template'])
+const IMAGE_HANDLED_ATTRS = new Set(['src', 'srcset', 'sizes', 'loading', 'decoding', 'fetchpriority'])
 const SVG_NS = 'http://www.w3.org/2000/svg'
+const FREEZE_CSS = '*, *::before, *::after { animation: none !important; transition: none !important; }'
+
+type ScrolledPair = {
+	clone: HTMLElement
+	left: number
+	top: number
+}
+
+function getFreezeSheet(): CSSStyleSheet | null {
+	if (cachedFreezeSheet !== undefined) return cachedFreezeSheet
+	try {
+		const sheet = new CSSStyleSheet()
+		sheet.replaceSync(FREEZE_CSS)
+		cachedFreezeSheet = sheet
+	} catch {
+		cachedFreezeSheet = null
+	}
+	return cachedFreezeSheet
+}
 
 export function runWithEnergyWave(applyNavigation: () => void, durationMs = 1500) {
 	if (import.meta.env.MODE === 'test') {
@@ -24,6 +47,7 @@ export function runWithEnergyWave(applyNavigation: () => void, durationMs = 1500
 
 	const viewportWidth = document.documentElement.clientWidth || window.innerWidth
 	const viewportHeight = window.innerHeight
+	const scrollbarWidth = Math.max(0, window.innerWidth - viewportWidth)
 	const savedScrollX = window.scrollX
 	const savedScrollY = window.scrollY
 
@@ -31,14 +55,14 @@ export function runWithEnergyWave(applyNavigation: () => void, durationMs = 1500
 	const cy = Math.round(viewportHeight / 2)
 	const cornerDist = Math.ceil(Math.hypot(cx, cy))
 	const maxFeather = 44
-	// Extend past cornerDist + maxFeather so even the 4 corners fully clear before removal
 	const endPortalRadius = cornerDist + maxFeather + 16
 
+	const scrolledPairs: ScrolledPair[] = []
 	const frozenOldPage = buildFrozenViewport(
 		viewportWidth,
 		viewportHeight,
-		savedScrollX,
-		savedScrollY,
+		scrollbarWidth,
+		scrolledPairs,
 	)
 
 	const baseRingRadius = Math.max(180, Math.min(cornerDist, 560))
@@ -47,16 +71,23 @@ export function runWithEnergyWave(applyNavigation: () => void, durationMs = 1500
 	document.body.appendChild(frozenOldPage)
 	document.body.appendChild(portalRing)
 
-	// Sync programmatic scroll after mounting so sticky headers & scrolled pages match pixel-for-pixel
+	// Sync window and nested carousel scroll positions after mounting
 	frozenOldPage.scrollTop = savedScrollY
 	frozenOldPage.scrollLeft = savedScrollX
+	for (const pair of scrolledPairs) {
+		pair.clone.scrollLeft = pair.left
+		pair.clone.scrollTop = pair.top
+	}
 
 	let rafId = 0
 	let finished = false
+	let cancelWait: (() => void) | null = null
 
 	const cleanup = () => {
 		if (finished) return
 		finished = true
+		cancelWait?.()
+		cancelWait = null
 		window.cancelAnimationFrame(rafId)
 		frozenOldPage.remove()
 		portalRing.remove()
@@ -66,11 +97,21 @@ export function runWithEnergyWave(applyNavigation: () => void, durationMs = 1500
 	}
 	cancelActivePortal = cleanup
 
-	const routeSettled = waitForRouterLocationChange(160)
-	// Swap the live DOM immediately underneath while frozenOldPage still covers 100% of the screen
-	applyNavigation()
+	let routerGoFired = false
+	const onRouterGo = () => {
+		routerGoFired = true
+	}
+	window.addEventListener('vaadin-router-go', onRouterGo, { once: true })
 
-	void routeSettled.then(() => {
+	const waitHandle = waitForRouteReady(() => (routerGoFired ? 2500 : 80))
+	cancelWait = waitHandle.cancel
+
+	// Swap the live DOM underneath while frozenOldPage still covers 100% of the screen
+	applyNavigation()
+	window.removeEventListener('vaadin-router-go', onRouterGo)
+	waitHandle.armTimeout()
+
+	void waitHandle.promise.then(() => {
 		if (finished) return
 
 		let startTime: number | null = null
@@ -122,8 +163,8 @@ export function runWithEnergyWave(applyNavigation: () => void, durationMs = 1500
 function buildFrozenViewport(
 	width: number,
 	height: number,
-	_scrollX: number,
-	_scrollY: number,
+	scrollbarWidth: number,
+	scrolledPairs: ScrolledPair[],
 ): HTMLDivElement {
 	const container = document.createElement('div')
 	container.setAttribute('data-aura-portal', 'old-page')
@@ -142,9 +183,12 @@ function buildFrozenViewport(
 		position: 'fixed',
 		top: '0',
 		left: '0',
+		boxSizing: 'content-box',
 		width: `${width}px`,
 		height: `${height}px`,
+		borderRight: scrollbarWidth > 0 ? `${scrollbarWidth}px solid ${opaqueBg}` : '0',
 		overflow: 'hidden',
+		contain: 'paint',
 		backgroundColor: opaqueBg,
 		pointerEvents: 'none',
 		userSelect: 'none',
@@ -152,15 +196,27 @@ function buildFrozenViewport(
 		willChange: 'mask-image, -webkit-mask-image',
 	})
 
+	const freezeStyle = document.createElement('style')
+	freezeStyle.textContent = FREEZE_CSS
+	container.appendChild(freezeStyle)
+
 	for (const child of Array.from(document.body.childNodes)) {
-		const cloned = cloneInertNode(child)
+		const cloned = cloneInertNode(child, scrolledPairs)
 		if (cloned) container.appendChild(cloned)
 	}
+
+	// Guarantees scrollHeight >= savedScrollY + height so scrollTop never clamps near the footer
+	const scrollRunway = document.createElement('div')
+	Object.assign(scrollRunway.style, {
+		height: `${height}px`,
+		pointerEvents: 'none',
+	})
+	container.appendChild(scrollRunway)
 
 	return container
 }
 
-function cloneInertNode(node: Node): Node | null {
+function cloneInertNode(node: Node, scrolledPairs: ScrolledPair[]): Node | null {
 	if (node.nodeType === Node.TEXT_NODE) {
 		return document.createTextNode(node.textContent ?? '')
 	}
@@ -188,18 +244,29 @@ function cloneInertNode(node: Node): Node | null {
 		: tag
 
 	const clone = document.createElement(targetTag)
+	const isImg = el instanceof HTMLImageElement && clone instanceof HTMLImageElement
 
 	for (const attr of Array.from(el.attributes)) {
 		if (attr.name === 'id' || attr.name === 'autofocus' || attr.name.startsWith('on')) {
 			continue
 		}
+		if (isImg && IMAGE_HANDLED_ATTRS.has(attr.name)) {
+			continue
+		}
 		clone.setAttribute(attr.name, attr.value)
 	}
 
-	if (el instanceof HTMLImageElement && clone instanceof HTMLImageElement) {
-		if (el.currentSrc) clone.src = el.currentSrc
-		clone.loading = 'eager'
-		clone.decoding = 'sync'
+	if (isImg) {
+		if (el.complete && el.naturalWidth > 0) {
+			if (!clone.hasAttribute('width')) clone.setAttribute('width', String(el.naturalWidth))
+			if (!clone.hasAttribute('height')) clone.setAttribute('height', String(el.naturalHeight))
+			clone.decoding = 'sync'
+			clone.loading = 'eager'
+			const resolvedSrc = el.currentSrc || el.getAttribute('src') || ''
+			if (resolvedSrc) clone.src = resolvedSrc
+		} else if (el.offsetHeight > 0) {
+			clone.style.minHeight = `${el.offsetHeight}px`
+		}
 	} else if (el instanceof HTMLInputElement && clone instanceof HTMLInputElement) {
 		clone.value = el.value
 		clone.checked = el.checked
@@ -209,14 +276,20 @@ function cloneInertNode(node: Node): Node | null {
 		clone.selectedIndex = el.selectedIndex
 	}
 
+	if (el instanceof HTMLElement && clone instanceof HTMLElement && (el.scrollLeft > 0 || el.scrollTop > 0)) {
+		scrolledPairs.push({ clone, left: el.scrollLeft, top: el.scrollTop })
+	}
+
 	if (el.shadowRoot) {
 		try {
 			const shadow = clone.attachShadow({ mode: 'open' })
-			if (el.shadowRoot.adoptedStyleSheets.length > 0) {
-				shadow.adoptedStyleSheets = [...el.shadowRoot.adoptedStyleSheets]
+			const freezeSheet = getFreezeSheet()
+			const sheets = el.shadowRoot.adoptedStyleSheets
+			if (sheets.length > 0 || freezeSheet) {
+				shadow.adoptedStyleSheets = freezeSheet ? [...sheets, freezeSheet] : [...sheets]
 			}
 			for (const shadowChild of Array.from(el.shadowRoot.childNodes)) {
-				const clonedShadowChild = cloneInertNode(shadowChild)
+				const clonedShadowChild = cloneInertNode(shadowChild, scrolledPairs)
 				if (clonedShadowChild) shadow.appendChild(clonedShadowChild)
 			}
 		} catch {
@@ -226,7 +299,7 @@ function cloneInertNode(node: Node): Node | null {
 
 	if (!(el instanceof HTMLTextAreaElement)) {
 		for (const child of Array.from(el.childNodes)) {
-			const clonedChild = cloneInertNode(child)
+			const clonedChild = cloneInertNode(child, scrolledPairs)
 			if (clonedChild) clone.appendChild(clonedChild)
 		}
 	}
@@ -259,18 +332,37 @@ function buildPortalRing(cx: number, cy: number, baseRadius: number): HTMLDivEle
 	return ring
 }
 
-function waitForRouterLocationChange(timeoutMs: number): Promise<void> {
-	return new Promise((resolve) => {
-		let settled = false
-		const finish = () => {
-			if (settled) return
-			settled = true
-			window.removeEventListener('vaadin-router-location-changed', finish)
-			window.clearTimeout(timer)
-			window.setTimeout(resolve, 0)
-		}
+function waitForRouteReady(getTimeoutMs: () => number) {
+	let settled = false
+	let timer = 0
+	let resolvePromise!: () => void
 
-		const timer = window.setTimeout(finish, timeoutMs)
-		window.addEventListener('vaadin-router-location-changed', finish, { once: true })
+	const cleanupListeners = () => {
+		window.removeEventListener(ROUTE_READY_EVENT, finish)
+		window.clearTimeout(timer)
+	}
+
+	const finish = () => {
+		if (settled) return
+		settled = true
+		cleanupListeners()
+		resolvePromise()
+	}
+
+	const promise = new Promise<void>((resolve) => {
+		resolvePromise = resolve
+		window.addEventListener(ROUTE_READY_EVENT, finish, { once: true })
 	})
+
+	return {
+		promise,
+		armTimeout: () => {
+			if (settled) return
+			timer = window.setTimeout(finish, getTimeoutMs())
+		},
+		cancel: () => {
+			settled = true
+			cleanupListeners()
+		},
+	}
 }
