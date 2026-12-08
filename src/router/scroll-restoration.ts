@@ -5,13 +5,12 @@ let nextEntryKey = 1
 let isHistoryNavigation = false
 let isNavigating = false
 let restoreGeneration = 0
-let listenersAttached = false
 let carriedPosition: number | undefined
 
 // Vaadin Router renders the new page before this fires, but lazily-loaded chunks and images can still
 // settle a frame later, so the restore is retried until the page is tall enough to hold the position.
 const restoreAttempts = 10
-const topVerifyFrames = 2
+const topVerifyFrames = 4
 
 export type ScrollTarget = { type: 'none' } | { type: 'top' } | { type: 'position'; y: number }
 
@@ -20,6 +19,26 @@ export type ScrollContext = {
 	carriedPosition?: number
 	savedPosition?: number
 	isHistoryNavigation: boolean
+}
+
+const cancelActiveRestore = () => {
+	restoreGeneration++
+	isNavigating = false
+}
+
+const onRouterGo = () => {
+	scrollPositions.set(currentEntryKey, window.scrollY)
+	isNavigating = true
+}
+
+const onPopState = () => {
+	isHistoryNavigation = true
+	isNavigating = true
+}
+
+const onWindowScroll = () => {
+	if (isNavigating) return
+	scrollPositions.set(currentEntryKey, window.scrollY)
 }
 
 export function decideScrollTarget(context: ScrollContext): ScrollTarget {
@@ -39,38 +58,15 @@ export function startScrollRestoration() {
 	currentEntryKey = readEntryKey() ?? stampEntryKey()
 	scrollPositions.set(currentEntryKey, window.scrollY)
 
-	if (listenersAttached) return
-	listenersAttached = true
-
-	const cancelActiveRestore = () => {
-		restoreGeneration++
-		isNavigating = false
-	}
-
-	window.addEventListener('vaadin-router-go', () => {
-		scrollPositions.set(currentEntryKey, window.scrollY)
-		isNavigating = true
-	})
-
-	window.addEventListener('popstate', () => {
-		isHistoryNavigation = true
-		isNavigating = true
-	})
-
+	window.addEventListener('vaadin-router-go', onRouterGo)
+	window.addEventListener('popstate', onPopState)
 	window.addEventListener('touchstart', cancelActiveRestore, { passive: true })
 	window.addEventListener('pointerdown', cancelActiveRestore, { passive: true })
 	window.addEventListener('keydown', cancelActiveRestore, { passive: true })
 
 	// Recording on every scroll keeps the position current for both directions: a forward click and a
 	// browser Back both leave the page without any event that reliably precedes the DOM swap.
-	window.addEventListener(
-		'scroll',
-		() => {
-			if (isNavigating) return
-			scrollPositions.set(currentEntryKey, window.scrollY)
-		},
-		{ passive: true },
-	)
+	window.addEventListener('scroll', onWindowScroll, { passive: true })
 }
 
 /**
@@ -97,14 +93,7 @@ export function restoreScrollPosition() {
 	currentEntryKey = readEntryKey() ?? stampEntryKey()
 	context.savedPosition = scrollPositions.get(currentEntryKey)
 
-	const target = decideScrollTarget(context)
-	if (target.type === 'none') {
-		isNavigating = false
-		return
-	}
-
-	if (document.body) {
-		if (document.body) {
+	if (typeof document !== 'undefined' && document.body) {
 		document.body.style.overflow = ''
 	}
 
@@ -118,7 +107,7 @@ export function restoreScrollPosition() {
 		blurPersistentFooterFocus()
 		scrollPositions.set(currentEntryKey, 0)
 		scrollToInstant(0)
-		settleScrollTowards(0, 4, generation, true)
+		settleScrollTowards(0, topVerifyFrames, generation, true)
 		return
 	}
 
@@ -128,14 +117,16 @@ export function restoreScrollPosition() {
 }
 
 function scrollToInstant(target: number) {
-	const root = document.documentElement
-	const prevBehavior = root.style.scrollBehavior
-	root.style.scrollBehavior = 'auto'
+	const root = typeof document !== 'undefined' ? document.documentElement : null
+	const prevBehavior = root?.style.scrollBehavior ?? ''
+	if (root) root.style.scrollBehavior = 'auto'
 	window.scrollTo({ top: target, left: 0, behavior: 'auto' })
-	if (prevBehavior) {
-		root.style.scrollBehavior = prevBehavior
-	} else {
-		root.style.removeProperty('scroll-behavior')
+	if (root) {
+		if (prevBehavior) {
+			root.style.scrollBehavior = prevBehavior
+		} else {
+			root.style.removeProperty('scroll-behavior')
+		}
 	}
 }
 
@@ -176,6 +167,7 @@ function stampEntryKey() {
 }
 
 function blurPersistentFooterFocus() {
+	if (typeof document === 'undefined') return
 	let active: Element | null = document.activeElement
 	let insideFooter = false
 	while (active) {
