@@ -2,7 +2,8 @@ import { Router, type Route } from '@vaadin/router'
 import { applyPageMeta } from './page-meta.ts'
 import { applyStructuredData } from '../seo/structured-data.ts'
 import { restoreScrollPosition, startScrollRestoration } from './scroll-restoration.ts'
-import { activateLocale, localeFromPath, localizedPath } from '../i18n/locale.ts'
+import { activateLocale, getLocale, localeFromPath, localizedPath } from '../i18n/locale.ts'
+import { ROUTE_READY_EVENT } from '../utils/energy-wave.ts'
 
 import '../pages/app/app-page.ts'
 
@@ -43,6 +44,29 @@ const pages: Page[] = [
 
 export const routablePaths = pages.map((page) => page.path)
 
+async function settleOutletRender(outlet: HTMLElement) {
+	const candidates = [
+		outlet.firstElementChild,
+		...Array.from(outlet.firstElementChild?.children ?? []),
+	]
+
+	const updates: Promise<unknown>[] = []
+	for (const el of candidates) {
+		if (el instanceof HTMLElement && 'updateComplete' in el) {
+			const pending = (el as HTMLElement & { updateComplete?: Promise<unknown> }).updateComplete
+			if (pending) updates.push(pending)
+		}
+	}
+
+	if (updates.length > 0) {
+		await Promise.all(updates)
+	}
+
+	if (typeof window.requestAnimationFrame === 'function') {
+		await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
+	}
+}
+
 export default class AppRouter extends Router {
 	constructor(outlet: HTMLElement) {
 		super(outlet)
@@ -72,10 +96,23 @@ export default class AppRouter extends Router {
 		startScrollRestoration()
 
 		window.addEventListener('vaadin-router-location-changed', async () => {
-			await activateLocale(localeFromPath(window.location.pathname))
+			const nextLocale = localeFromPath(window.location.pathname)
+			const localeChanged = getLocale() !== nextLocale
+
+			if (!localeChanged) {
+				restoreScrollPosition()
+			}
+
+			await activateLocale(nextLocale)
 			applyPageMeta(window.location.pathname)
 			applyStructuredData()
-			restoreScrollPosition()
+
+			if (localeChanged) {
+				restoreScrollPosition()
+			}
+
+			await settleOutletRender(outlet)
+			window.dispatchEvent(new CustomEvent(ROUTE_READY_EVENT))
 		})
 	}
 }
