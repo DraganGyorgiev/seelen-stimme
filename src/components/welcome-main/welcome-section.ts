@@ -4,7 +4,6 @@ import { localized, msg } from '@lit/localize'
 import tailwindCss from '../../tailwind/tailwindCss.ts'
 import imgMain from '../../assets/about_me_main.webp'
 import { currentLocalePath, navigateFromLinkClick } from '../../router/navigate.ts'
-import '../ui/voice-greeting.ts'
 
 export type HomeSectionTarget = 'services' | 'trainings' | 'reviews'
 
@@ -93,10 +92,6 @@ export class WelcomeSection extends LitElement {
 									${msg('Mehr über meinen Weg erfahren')}
 									<span aria-hidden="true">→</span>
 								</a>
-							</div>
-
-							<div class="voice-slot mt-6 flex justify-center md:justify-start">
-								<voice-greeting></voice-greeting>
 							</div>
 						</div>
 					</div>
