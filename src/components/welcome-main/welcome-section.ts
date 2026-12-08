@@ -62,7 +62,7 @@ export class WelcomeSection extends LitElement {
 
 						<div class="text-center md:col-span-7 md:text-left">
 							<h1 class="mt-4 text-3xl font-bold tracking-tight text-balance text-gray-900 sm:text-4xl lg:text-5xl lg:leading-tight">
-								${msg('Klarheit, neue Kraft und Vertrauen auf deinem Seelenweg.')}
+								${msg('Klarheit finden. Energie spüren. Wahrnehmung stärken.')}
 							</h1>
 
 							<p class="mx-auto mt-4 max-w-xl text-base/7 text-pretty text-gray-700 sm:mt-5 sm:text-lg/8 md:mx-0">
