@@ -46,18 +46,19 @@ export class SiteHeader extends LitElement {
 		}
 	}
 
-	private handleMobilePanelClick(event: MouseEvent) {
+		private handleMobilePanelClick(event: MouseEvent) {
 		if (opensInNewBrowsingContext(event)) return
 
 		const appLink = event
-		.composedPath()
-		.find(
-			(node): node is HTMLElement & { to: string } => node instanceof HTMLElement && node.localName === 'app-link'
-		)
+			.composedPath()
+			.find(
+				(node): node is HTMLElement & { to: string } =>
+					node instanceof HTMLElement && node.localName === 'app-link',
+			)
 
-		if (appLink && appLink.to === this.currentPath) {
-			this.setMenuOpen(false, false)
-		}
+		if (!appLink) return
+
+		this.setMenuOpen(false, appLink.to !== this.currentPath)
 	}
 
 	override connectedCallback() {
